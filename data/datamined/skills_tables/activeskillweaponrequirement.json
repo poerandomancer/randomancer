@@ -274,14 +274,43 @@
   },
   {
     "_rid": 30,
-    "Id": "Shield",
+    "Id": "Any ArmouredShield",
     "WieldableClasses": [
-      12
+      12,
+      28,
+      29
     ],
     "String": 8607
   },
   {
     "_rid": 31,
+    "Id": "Any ArmouredShield or ThrownShield",
+    "WieldableClasses": [
+      12,
+      28,
+      29,
+      27
+    ],
+    "String": 8607
+  },
+  {
+    "_rid": 32,
+    "Id": "Tower Shield",
+    "WieldableClasses": [
+      12
+    ],
+    "String": null
+  },
+  {
+    "_rid": 33,
+    "Id": "Crest Shield",
+    "WieldableClasses": [
+      29
+    ],
+    "String": null
+  },
+  {
+    "_rid": 34,
     "Id": "Buckler",
     "WieldableClasses": [
       21
@@ -289,25 +318,57 @@
     "String": null
   },
   {
-    "_rid": 32,
+    "_rid": 35,
+    "Id": "Targe",
+    "WieldableClasses": [
+      28
+    ],
+    "String": null
+  },
+  {
+    "_rid": 36,
+    "Id": "Buckler or Targe",
+    "WieldableClasses": [
+      21,
+      28
+    ],
+    "String": null
+  },
+  {
+    "_rid": 37,
+    "Id": "Buckler, Targe or ThrownShield ",
+    "WieldableClasses": [
+      21,
+      28,
+      27
+    ],
+    "String": null
+  },
+  {
+    "_rid": 38,
     "Id": "Any Shield",
     "WieldableClasses": [
       12,
-      21
+      21,
+      28,
+      29
     ],
-    "String": 9536
+    "String": 9539
   },
   {
-    "_rid": 33,
+    "_rid": 39,
     "Id": "Any Shield or ThrownShield",
     "WieldableClasses": [
       12,
+      21,
+      28,
+      29,
       27
     ],
-    "String": 9536
+    "String": 9539
   },
   {
-    "_rid": 34,
+    "_rid": 40,
     "Id": "Any Melee Weapon",
     "WieldableClasses": [
       3,
@@ -323,10 +384,10 @@
       20,
       26
     ],
-    "String": 8523
+    "String": 8528
   },
   {
-    "_rid": 35,
+    "_rid": 41,
     "Id": "Any Dual Wieldable Weapon",
     "WieldableClasses": [
       3,
@@ -341,7 +402,7 @@
     "String": null
   },
   {
-    "_rid": 36,
+    "_rid": 42,
     "Id": "Any Melee Weapon and Unarmed",
     "WieldableClasses": [
       3,
@@ -358,10 +419,10 @@
       20,
       26
     ],
-    "String": 8754
+    "String": 8755
   },
   {
-    "_rid": 37,
+    "_rid": 43,
     "Id": "Any Melee One Hand and Unarmed",
     "WieldableClasses": [
       3,
@@ -376,7 +437,7 @@
     "String": null
   },
   {
-    "_rid": 38,
+    "_rid": 44,
     "Id": "Any Martial Weapon",
     "WieldableClasses": [
       3,
@@ -392,12 +453,13 @@
       6,
       20,
       18,
-      26
+      26,
+      22
     ],
-    "String": 7384
+    "String": 7383
   },
   {
-    "_rid": 39,
+    "_rid": 45,
     "Id": "Any Martial Weapon and Unarmed",
     "WieldableClasses": [
       3,
@@ -414,12 +476,13 @@
       20,
       18,
       0,
-      26
+      26,
+      22
     ],
-    "String": 8181
+    "String": 8184
   },
   {
-    "_rid": 40,
+    "_rid": 46,
     "Id": "Nothing",
     "WieldableClasses": [
       23
@@ -427,7 +490,7 @@
     "String": null
   },
   {
-    "_rid": 41,
+    "_rid": 47,
     "Id": "Any Thrown Axe",
     "WieldableClasses": [
       24,
@@ -436,7 +499,7 @@
     "String": null
   },
   {
-    "_rid": 42,
+    "_rid": 48,
     "Id": "Old Energy Blade",
     "WieldableClasses": [
       14,
@@ -456,7 +519,7 @@
     "String": null
   },
   {
-    "_rid": 43,
+    "_rid": 49,
     "Id": "Old Puncture",
     "WieldableClasses": [
       6,
@@ -468,7 +531,7 @@
     "String": null
   },
   {
-    "_rid": 44,
+    "_rid": 50,
     "Id": "Old Sunder",
     "WieldableClasses": [
       5,
@@ -483,7 +546,7 @@
     "String": null
   },
   {
-    "_rid": 45,
+    "_rid": 51,
     "Id": "Old Endurance Charge Slam",
     "WieldableClasses": [
       5,
@@ -500,7 +563,7 @@
     "String": null
   },
   {
-    "_rid": 46,
+    "_rid": 52,
     "Id": "Talisman",
     "WieldableClasses": [
       26
@@ -508,15 +571,15 @@
     "String": null
   },
   {
-    "_rid": 47,
+    "_rid": 53,
     "Id": "Unborn Lich",
     "WieldableClasses": [
       7
     ],
-    "String": 9170
+    "String": 9172
   },
   {
-    "_rid": 48,
+    "_rid": 54,
     "Id": "Non-Talisman Melee Weapon",
     "WieldableClasses": [
       3,
@@ -531,10 +594,10 @@
       17,
       20
     ],
-    "String": 9183
+    "String": 9185
   },
   {
-    "_rid": 49,
+    "_rid": 55,
     "Id": "Non-Talisman Martial Weapon",
     "WieldableClasses": [
       3,
@@ -549,17 +612,88 @@
       17,
       6,
       20,
-      18
+      18,
+      22
     ],
-    "String": 9535
+    "String": 9538
   },
   {
-    "_rid": 50,
+    "_rid": 56,
     "Id": "Round Shields or Thrown Shield",
+    "WieldableClasses": [
+      21,
+      28,
+      27
+    ],
+    "String": null
+  },
+  {
+    "_rid": 57,
+    "Id": "Tower Shield or Thrown Shield",
     "WieldableClasses": [
       12,
       27
     ],
     "String": null
+  },
+  {
+    "_rid": 58,
+    "Id": "Dual or Two Hand Swords or Axes",
+    "WieldableClasses": [
+      3,
+      8,
+      4,
+      9
+    ],
+    "String": 9331
+  },
+  {
+    "_rid": 59,
+    "Id": "BladedWeapon",
+    "WieldableClasses": [
+      3,
+      8,
+      4,
+      9,
+      14,
+      1
+    ],
+    "String": 9653
+  },
+  {
+    "_rid": 60,
+    "Id": "Dual or Two Hand Swords",
+    "WieldableClasses": [
+      3,
+      8
+    ],
+    "String": 9330
+  },
+  {
+    "_rid": 61,
+    "Id": "Trap",
+    "WieldableClasses": [
+      22
+    ],
+    "String": null
+  },
+  {
+    "_rid": 62,
+    "Id": "Dagger and Parrying Offhand",
+    "WieldableClasses": [
+      1,
+      21,
+      28
+    ],
+    "String": 9750
+  },
+  {
+    "_rid": 63,
+    "Id": "Dual Swords",
+    "WieldableClasses": [
+      3,
+      8
+    ],
+    "String": 9813
   }
 ]
