@@ -13,21 +13,30 @@ const expected = {
     'Two Handed Mace / Sceptre', 'Two Handed Mace / Shield', 'Two Handed Mace / Unknown',
     'Dual Two Handed Mace', 'Unknown / Mace', 'Unknown / Two Handed Mace', 'Two Handed Mace / Mace'
   ],
+  Sword: [
+    'Sword', 'Sword / Buckler', 'Sword / Focus', 'Sword / Sceptre', 'Sword / Shield', 'Sword / Unknown',
+    'Dual Sword', 'Two Handed Sword', 'Two Handed Sword / Buckler', 'Two Handed Sword / Focus',
+    'Two Handed Sword / Sceptre', 'Two Handed Sword / Shield', 'Two Handed Sword / Unknown',
+    'Dual Two Handed Sword', 'Unknown / Sword', 'Unknown / Two Handed Sword', 'Two Handed Sword / Sword'
+  ],
   Quarterstaff: ['Quarterstaff'],
   Bow: ['Bow', 'Bow / Quiver', 'Bow / Unknown', 'Unknown / Quiver'],
   Crossbow: ['Crossbow'],
+  Trap: ['Trap'],
   Staff: ['Staff', 'Staff / Focus', 'Staff / Unknown'],
   Talisman: ['Talisman', 'Talisman / Sceptre'],
+  Dagger: [
+    'Dagger', 'Dagger / Buckler', 'Dagger / Focus', 'Dagger / Sceptre', 'Dagger / Shield', 'Dagger / Unknown',
+    'Dual Dagger', 'Unknown / Dagger'
+  ],
   Spear: ['Spear', 'Spear / Buckler', 'Spear / Focus', 'Spear / Sceptre', 'Spear / Shield', 'Spear / Unknown'],
   Wand: ['Wand', 'Wand / Buckler', 'Wand / Focus', 'Wand / Sceptre', 'Wand / Shield', 'Wand / Unknown'],
   Sceptre: [
     'Sceptre', 'Sceptre / Buckler', 'Sceptre / Focus', 'Sceptre / Shield', 'Sceptre / Unknown',
     'Unknown / Sceptre', 'Wand / Sceptre', 'Spear / Sceptre', 'Mace / Sceptre',
-    'Two Handed Mace / Sceptre', 'Talisman / Sceptre'
+    'Two Handed Mace / Sceptre', 'Talisman / Sceptre', 'Sword / Sceptre', 'Two Handed Sword / Sceptre',
+    'Dagger / Sceptre'
   ],
-  Sword: [],
-  Dagger: [],
-  Trap: [],
   Unarmed: []
 };
 
@@ -67,7 +76,20 @@ test('generated URL serializes every selected weapon mode and preserves route, l
   assert.equal(trap.pathname, `/poe2/builds/${league}`);
   assert.equal(trap.searchParams.get('class'), 'Infiltrator');
   assert.equal(trap.searchParams.get('allskills'), 'Poison Trap');
-  assert.equal(trap.searchParams.has('weaponmode'), false);
+  assert.equal(trap.searchParams.get('weaponmode'), 'Trap');
+});
+
+test('Sword aliases and Dagger serialize all modes for their respective families', () => {
+  const league = 'conquerorsofwraeclast';
+  for (const weapon of ['Sword', 'One-handed Sword', 'Two-handed Sword']) {
+    const url = new URL(buildPoeNinjaUrl({ weapon }, league));
+    assert.deepEqual(url.searchParams.get('weaponmode').split(','), expected.Sword);
+    assert.match(url.search, /[?&]weaponmode=Sword%2C/);
+    assert.match(url.search, /%2CTwo\+Handed\+Sword(?:%2C|&|$)/);
+  }
+
+  const dagger = new URL(buildPoeNinjaUrl({ weapon: 'Dagger' }, league));
+  assert.deepEqual(dagger.searchParams.get('weaponmode').split(','), expected.Dagger);
 });
 
 test('skill collection handles 0, 1, 2, and 3+ names in deterministic snapshot order', () => {

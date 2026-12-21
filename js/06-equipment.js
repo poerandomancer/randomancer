@@ -18,22 +18,31 @@ const poeNinjaModesByWeaponFamily = Object.freeze({
     'Two Handed Mace / Sceptre', 'Two Handed Mace / Shield', 'Two Handed Mace / Unknown',
     'Dual Two Handed Mace', 'Unknown / Mace', 'Unknown / Two Handed Mace', 'Two Handed Mace / Mace'
   ]),
+  Sword: Object.freeze([
+    'Sword', 'Sword / Buckler', 'Sword / Focus', 'Sword / Sceptre', 'Sword / Shield', 'Sword / Unknown',
+    'Dual Sword', 'Two Handed Sword', 'Two Handed Sword / Buckler', 'Two Handed Sword / Focus',
+    'Two Handed Sword / Sceptre', 'Two Handed Sword / Shield', 'Two Handed Sword / Unknown',
+    'Dual Two Handed Sword', 'Unknown / Sword', 'Unknown / Two Handed Sword', 'Two Handed Sword / Sword'
+  ]),
   Quarterstaff: Object.freeze(['Quarterstaff']),
   Bow: Object.freeze(['Bow', 'Bow / Quiver', 'Bow / Unknown', 'Unknown / Quiver']),
   Crossbow: Object.freeze(['Crossbow']),
+  Trap: Object.freeze(['Trap']),
   Staff: Object.freeze(['Staff', 'Staff / Focus', 'Staff / Unknown']),
   Talisman: Object.freeze(['Talisman', 'Talisman / Sceptre']),
+  Dagger: Object.freeze([
+    'Dagger', 'Dagger / Buckler', 'Dagger / Focus', 'Dagger / Sceptre', 'Dagger / Shield', 'Dagger / Unknown',
+    'Dual Dagger', 'Unknown / Dagger'
+  ]),
   Spear: Object.freeze(['Spear', 'Spear / Buckler', 'Spear / Focus', 'Spear / Sceptre', 'Spear / Shield', 'Spear / Unknown']),
   Wand: Object.freeze(['Wand', 'Wand / Buckler', 'Wand / Focus', 'Wand / Sceptre', 'Wand / Shield', 'Wand / Unknown']),
   Sceptre: Object.freeze([
     'Sceptre', 'Sceptre / Buckler', 'Sceptre / Focus', 'Sceptre / Shield', 'Sceptre / Unknown',
     'Unknown / Sceptre', 'Wand / Sceptre', 'Spear / Sceptre', 'Mace / Sceptre',
-    'Two Handed Mace / Sceptre', 'Talisman / Sceptre'
+    'Two Handed Mace / Sceptre', 'Talisman / Sceptre', 'Sword / Sceptre', 'Two Handed Sword / Sceptre',
+    'Dagger / Sceptre'
   ]),
   // Keep league, class and skill filters for families without verified modes.
-  Sword: Object.freeze([]),
-  Dagger: Object.freeze([]),
-  Trap: Object.freeze([]),
   Unarmed: Object.freeze([])
 });
 
