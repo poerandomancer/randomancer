@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from lib.recommendation_semantics import fact_matches, parse_evidence
+from lib.content_availability import STATUSES, UNAVAILABLE, load_availability
 
 
 HERE = Path(__file__).resolve().parent
@@ -99,6 +100,38 @@ def validate_catalog_assertions(catalog: dict[str, Any], fixtures: dict[str, Any
             )
             if present != expected_present:
                 errors.append(f"{label} failed for {entity_label}: {expected}")
+
+
+def validate_availability(catalog: dict[str, Any], errors: list[str]) -> None:
+    metadata, overrides, patch_grants = load_availability(DATA)
+    if catalog.get("_meta", {}).get("availability") != metadata:
+        errors.append("catalog availability metadata does not match the patch configuration")
+    entities = {entity["id"]: entity for entity in catalog["entities"]}
+    for entity_id, entity in entities.items():
+        record = entity.get("availability") or {}
+        if record.get("status") not in STATUSES or not record.get("source"):
+            errors.append(f"{entity_id}: missing availability status or evidence")
+        if entity_id in overrides and record != overrides[entity_id]:
+            errors.append(f"{entity_id}: catalog availability does not match its override")
+        if replacement := record.get("replacement"):
+            if entities.get(replacement, {}).get("availability", {}).get("status") != "available":
+                errors.append(f"{entity_id}: availability replacement must be available: {replacement}")
+
+    access = load_json(DATA / "enriched" / "recommendation_granted_skill_access_v3.json")["access_by_entity_id"]
+    for skill_id, provider_id in patch_grants.items():
+        kind, source_id = provider_id.split(":", 1)
+        field = "unique_id" if kind == "unique" else "passive_id"
+        sources = access.get(skill_id, {}).get("granted_sources", [])
+        if [source.get(field) for source in sources] != [source_id] or provider_id not in entities:
+            errors.append(f"{skill_id}: missing verified grant from {provider_id}")
+
+    pools = load_json(DATA / "enriched" / "challenge_generated_pools.json")
+    if pools.get("meta", {}).get("availabilityPatch") != metadata["patch"]:
+        errors.append("Challenge pools are out of date for the availability patch")
+    for row in pools.get("strictUniqueGrantedSkills", []):
+        for entity_id in (f"unique:{row.get('uniqueSourceKey')}", f"skill:{row.get('skillId')}"):
+            if entities.get(entity_id, {}).get("availability", {}).get("status") in UNAVAILABLE:
+                errors.append(f"Challenge pool references unavailable content: {entity_id}")
 
 
 def validate_entities(catalog: dict[str, Any], ontology: dict[str, Any], errors: list[str]) -> None:
@@ -322,6 +355,7 @@ def main() -> int:
         errors.append("recommendation catalog contains a cohesion key; cohesion belongs only to core Fate selection")
 
     validate_fixture_parsing(fixtures, errors)
+    validate_availability(catalog, errors)
     validate_entities(catalog, ontology, errors)
     validate_catalog_assertions(catalog, fixtures, errors)
     validate_source_parity(catalog, errors)

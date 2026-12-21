@@ -13,22 +13,20 @@ normalize-tags-strict:
 normalize-tags-audit:
 	$(PYTHON) data/helperScripts/audit_tag_vocab.py --json-out data/enriched/tag_vocab_audit.json
 
-recommendation-data:
-	$(PYTHON) data/helperScripts/generate_recommendation_catalog_v3.py
-	$(PYTHON) data/helperScripts/validate_recommendation_catalog_v3.py
-	node data/helperScripts/generate_recommendation_unique_semantics_v3.mjs
+recommendation-data: recommendation-v3
 
 recommendation-data-check:
 	$(PYTHON) data/helperScripts/validate_recommendation_catalog_v3.py
 
 recommendation-selector-check:
-	node --test tests/recommendation-v3-selector.test.mjs
+	node --test tests/recommendation-v3-selector.test.mjs tests/content-availability.test.mjs
 
 recommendation-critical-profiles:
 	$(PYTHON) data/helperScripts/scrape_skill_critical_profiles_v3.py --patch 1.0.0c
 
 recommendation-provenance:
 	$(PYTHON) data/helperScripts/generate_recommendation_catalog_v3.py --provenance-out data/enriched/debug/recommendation_catalog_v3_provenance.json
+	$(PYTHON) data/helperScripts/generate_challenge_pools.py
 	$(PYTHON) data/helperScripts/validate_recommendation_catalog_v3.py
 
 recommendation-v3:

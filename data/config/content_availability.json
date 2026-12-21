@@ -1,0 +1,212 @@
+{
+  "patch": "1.0.0c",
+  "league": "Conquerors of Wraeclast",
+  "sources": {
+    "release_notes": "https://pathofexile2.com/community/post/683",
+    "release_notes_mirror": "https://poe2db.tw/us/Version_1.0.0",
+    "patch_b": "https://poe2db.tw/us/Version_1.0.0B",
+    "patch_c": "https://poe2db.tw/us/Version_1.0.0C",
+    "passive_tree": "https://github.com/grindinggear/poe2-skilltree-export/tree/1.0.0",
+    "lineage_acquisition": "https://poe2db.tw/us/Ataluis_Bloodletting",
+    "unique_acquisition": "https://poe2db.tw/us/Unique_item"
+  },
+  "entries": [
+    {
+      "status": "legacy",
+      "source": "release_notes",
+      "reason": "Listed as no longer obtainable in the 1.0 support gem changes.",
+      "ids": [
+        "skill:Metadata/Items/Gem/SupportGemAdmixture",
+        "skill:Metadata/Items/Gem/SupportGemAlignment",
+        "skill:Metadata/Items/Gem/SupportGemAlignmentThree",
+        "skill:Metadata/Items/Gem/SupportGemAlignmentTwo",
+        "skill:Metadata/Items/Gem/SupportGemAncestralUrgencyThree",
+        "skill:Metadata/Items/Gem/SupportGemBarbsThree",
+        "skill:Metadata/Items/Gem/SupportGemBlindside",
+        "skill:Metadata/Items/Gem/SupportGemBranchingFissures",
+        "skill:Metadata/Items/Gem/SupportGemBranchingFissuresTwo",
+        "skill:Metadata/Items/Gem/SupportGemCathasBrilliance",
+        "skill:Metadata/Items/Gem/SupportGemCommiserate",
+        "skill:Metadata/Items/Gem/SupportGemCracklingBarrier",
+        "skill:Metadata/Items/Gem/SupportGemDomainThree",
+        "skill:Metadata/Items/Gem/SupportGemExcise",
+        "skill:Metadata/Items/Gem/SupportGemExecrate",
+        "skill:Metadata/Items/Gem/SupportGemIncision",
+        "skill:Metadata/Items/Gem/SupportGemInterludeThree",
+        "skill:Metadata/Items/Gem/SupportGemIronwood",
+        "skill:Metadata/Items/Gem/SupportGemIronwoodTwo",
+        "skill:Metadata/Items/Gem/SupportGemReach",
+        "skill:Metadata/Items/Gem/SupportGemSyzygy",
+        "skill:Metadata/Items/Gem/SupportGemUpwelling",
+        "skill:Metadata/Items/Gem/SupportGemUpwellingTwo",
+        "skill:Metadata/Items/Gems/SupportGemAccelerationThree",
+        "skill:Metadata/Items/Gems/SupportGemBountyTwo",
+        "skill:Metadata/Items/Gems/SupportGemBrutusBrain",
+        "skill:Metadata/Items/Gems/SupportGemEnvenom",
+        "skill:Metadata/Items/Gems/SupportGemEnvenomThree",
+        "skill:Metadata/Items/Gems/SupportGemEnvenomTwo",
+        "skill:Metadata/Items/Gems/SupportGemFirePenetrationTwo",
+        "skill:Metadata/Items/Gems/SupportGemInevitableCritical",
+        "skill:Metadata/Items/Gems/SupportGemInevitableCriticalTwo",
+        "skill:Metadata/Items/Gems/SupportGemLacerate",
+        "skill:Metadata/Items/Gems/SupportGemLacerateFour",
+        "skill:Metadata/Items/Gems/SupportGemLacerateThree",
+        "skill:Metadata/Items/Gems/SupportGemLacerateTwo",
+        "skill:Metadata/Items/Gems/SupportGemPinThree",
+        "skill:Metadata/Items/Gems/SupportGemPinTwo",
+        "skill:Metadata/Items/Gems/SupportGemPinpointCritical",
+        "skill:Metadata/Items/Gems/SupportGemPracticalMagicTwo",
+        "skill:Metadata/Items/Gems/SupportGemRendingApex"
+      ]
+    },
+    {
+      "status": "removed",
+      "source": "release_notes",
+      "reason": "GGG deletes Catharsis or removes the Volatility mechanic underlying these supports.",
+      "ids": [
+        "skill:Metadata/Items/Gem/SupportGemCatharsis",
+        "skill:Metadata/Items/Gem/SupportGemVolatilePower",
+        "skill:Metadata/Items/Gem/SupportGemVolatility"
+      ]
+    },
+    {
+      "status": "legacy",
+      "source": "release_notes",
+      "reason": "The old penetration gems convert into the new Elemental Penetration support.",
+      "ids": [
+        "skill:Metadata/Items/Gems/SupportGemColdPenetration",
+        "skill:Metadata/Items/Gems/SupportGemFirePenetration",
+        "skill:Metadata/Items/Gems/SupportGemLightningPenetration"
+      ],
+      "replacement": "skill:Metadata/Items/Gems/SupportGemElementalPenetration"
+    },
+    {
+      "status": "legacy",
+      "source": "release_notes",
+      "reason": "Existing Armour Break gems convert into the Break Endurance family.",
+      "ids": [
+        "skill:Metadata/Items/Gems/SupportGemSplinter",
+        "skill:Metadata/Items/Gems/SupportGemSplinterThree",
+        "skill:Metadata/Items/Gems/SupportGemSplinterTwo"
+      ],
+      "replacement": "skill:Metadata/Items/Gem/SupportGemBreakEndurance"
+    },
+    {
+      "status": "legacy",
+      "source": "release_notes",
+      "reason": "Refutation is no longer obtainable.",
+      "ids": [
+        "skill:Metadata/Items/Gems/SkillGemRefutation"
+      ]
+    },
+    {
+      "status": "legacy",
+      "source": "release_notes",
+      "reason": "The current Hinekora’s Sight no longer grants Future-Past. Existing copies retain the old effect.",
+      "ids": [
+        "skill:Metadata/Items/Gems/SkillGemFuturePast"
+      ]
+    },
+    {
+      "status": "removed",
+      "source": "release_notes",
+      "reason": "Dance with Death was removed in the final notes update. Existing item modifiers convert to Withering Disintegration.",
+      "ids": [
+        "passive:passive_keystone_dance_with_death"
+      ],
+      "replacement": "passive:passive_keystone_withering_disintegration"
+    },
+    {
+      "status": "legacy",
+      "source": "passive_tree",
+      "reason": "The client retains these Master at Arms rows outside the playable tree with no stats or granted skills.",
+      "ids": [
+        "passive:AscendancyDuelist1Style1Choice1Notable1",
+        "passive:AscendancyDuelist1Style1Choice2Notable1",
+        "passive:AscendancyDuelist1Style1Choice3Notable1",
+        "passive:AscendancyDuelist1Style1Choice3Notable2",
+        "passive:AscendancyDuelist1Style1Choice3Notable3"
+      ]
+    },
+    {
+      "status": "legacy",
+      "source": "release_notes",
+      "reason": "The cache contains the pre-1.0 Aerisvane’s Wings record as well as its renamed current item.",
+      "ids": [
+        "unique:Aerisvane's Wings||Burnished Gauntlets"
+      ],
+      "replacement": "unique:Pledge of Absolution||Burnished Gauntlets"
+    },
+    {
+      "status": "legacy",
+      "source": "release_notes",
+      "reason": "The cache contains the old Kingsguard record as well as its renamed current item.",
+      "ids": [
+        "unique:Kingsguard||Full Plate"
+      ],
+      "replacement": "unique:The Biting Gale||Full Plate"
+    },
+    {
+      "status": "available",
+      "source": "release_notes",
+      "reason": "GGG introduced Sin’s Lament as a Lineage support. Its crafting level is zero.",
+      "ids": [
+        "skill:Metadata/Items/Gem/SupportGemFreezefork"
+      ]
+    },
+    {
+      "status": "available",
+      "source": "lineage_acquisition",
+      "reason": "Atalui’s Bloodletting has a Lineage acquisition route independent of gemcutting.",
+      "ids": [
+        "skill:Metadata/Items/Gems/SupportGemAtaluiBloodletting"
+      ]
+    },
+    {
+      "status": "unverified",
+      "source": "release_notes",
+      "reason": "The notes both retire Rapid Attacks III and describe a rename to Frantic Rapid Attacks. The surviving ID has no crafting level; an acquisition route is unverified.",
+      "ids": [
+        "skill:Metadata/Items/Gems/SupportGemMartialTempoThree"
+      ]
+    },
+    {
+      "status": "unverified",
+      "source": "release_notes",
+      "reason": "The notes remove Convalescence from the Witch gemcutting page. The client still lists a crafting tier; another acquisition route is unverified.",
+      "ids": [
+        "skill:Metadata/Items/Gem/SkillGemConvalescence"
+      ]
+    },
+    {
+      "status": "available",
+      "source": "unique_acquisition",
+      "reason": "Current item pages and the same-patch cache agree on explicit chance to inflict Poison or Bleeding.",
+      "ids": [
+        "unique:Murkshaft||Toxic Quiver",
+        "unique:Plaguefinger||Gauze Wraps",
+        "unique:Snakebite||Spined Bracers",
+        "unique:The Empty Roar||Cultist Greathammer"
+      ]
+    },
+    {
+      "status": "available",
+      "source": "release_notes",
+      "reason": "Current cache records corroborate the renamed item or the granted skill in the 1.0 changes.",
+      "ids": [
+        "unique:Pledge of Absolution||Burnished Gauntlets",
+        "unique:The Biting Gale||Full Plate",
+        "unique:Molten Tenet||Plate Belt",
+        "unique:Apron of Emiran||Hermit Garb",
+        "unique:Quatl's Molt||Serpentscale Coat",
+        "unique:Sands of Silk||Shrouded Vest"
+      ]
+    }
+  ],
+  "granted_skill_links": {
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCommandFireDjinnFlameRunes": "passive:AscendancySorceress3Notable16",
+    "skill:Metadata/Items/Gem/SkillGemBlinkSandPlayer": "unique:Sands of Silk||Shrouded Vest",
+    "skill:Metadata/Items/Gem/SkillGemGuillotineDrop": "unique:Apron of Emiran||Hermit Garb",
+    "skill:Metadata/Items/Gems/SkillGemSerpentBearer": "unique:Quatl's Molt||Serpentscale Coat"
+  }
+}

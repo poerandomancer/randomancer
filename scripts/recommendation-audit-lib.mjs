@@ -10,6 +10,7 @@ import {
   validateRecommendationCatalogV3
 } from '../js/30-recommendation-v3-selector.js';
 import { mergeRecommendationUniqueSemanticsV3, selectNonSkillRecommendations } from '../js/31-non-skill-recommendation-selector.js';
+import { isUnavailable } from '../js/content-availability.js';
 
 export const AUDIT_SEED = 'randomancer-recommendation-audit-v1';
 export const AUDIT_REPETITIONS = 2;
@@ -57,9 +58,10 @@ const compactEvidence = (entry) => {
 
 function compactCase(id, input, recommendation, nonSkills) {
   const skills = (recommendation.pieces || []).map((skill) => ({
+    id: skill.entityId,
     name: skill.name,
     role: skill.assignedRole,
-    supports: (skill.supports || []).map((support) => ({ name: support.name, role: support.assignedRole })),
+    supports: (skill.supports || []).map((support) => ({ id: support.entityId, name: support.name, role: support.assignedRole })),
     fulfilledObligations: skill.fulfilledObligations || [],
     suppliedTargets: skill.suppliedTargets || []
   }));
@@ -83,10 +85,29 @@ function compactCase(id, input, recommendation, nonSkills) {
       skills,
       ascendancyPassives: compactEntries(nonSkills.passives?.ascendancyNodes),
       notables: compactEntries(nonSkills.passives?.notables),
+      keystones: compactEntries(nonSkills.passives?.keystones),
       uniques: compactEntries([...(nonSkills.recommendedUniques || []), ...(nonSkills.recommendedJewelryUniques || [])])
     },
     unresolved: recommendation.unresolved || []
   };
+}
+
+function assertSelectedContentAvailable(unavailableIds, recommendation, nonSkills, label) {
+  const pieces = recommendation.pieces || [];
+  const entries = [
+    ...pieces, ...pieces.flatMap((skill) => skill.supports || []),
+    ...(recommendation.supportAssignments || []).flatMap((assignment) => assignment.supports || []),
+    ...(recommendation.coreProviders || []),
+    ...(recommendation.diagnostics?.offenseCoverage || []),
+    ...(nonSkills.recommendedUniques || []), ...(nonSkills.recommendedJewelryUniques || []),
+    ...Object.values(nonSkills.passives || {}).flat()
+  ];
+  for (const entry of entries) {
+    const blocked = [entry.entityId, entry.sourceId, entry.id, entry.grantedSkillEntityId,
+      entry.providerEntityId, entry.providerSourceId]
+      .find((id) => unavailableIds.has(id));
+    if (blocked) throw new Error(`${label} selected unavailable content ${blocked}`);
+  }
 }
 
 function summarize(cases) {
@@ -152,6 +173,8 @@ export async function generateRecommendationAudit(options = {}) {
   const seed = options.seed || AUDIT_SEED;
   const repetitions = options.repetitions || AUDIT_REPETITIONS;
   const data = options.data || await loadProductionRecommendationData(options.root);
+  const unavailableIds = new Set(data.catalog.entities.filter((entity) => isUnavailable(entity.availability))
+    .flatMap((entity) => [entity.id, entity.source_id]));
   const weapons = deriveWeaponFamilies(data.core);
   const offenses = resolveRollableOffenseElements({ OffenseInventory: data.offenseInventory });
   const ascendancies = ascendanciesFrom(data.core);
@@ -177,6 +200,7 @@ export async function generateRecommendationAudit(options = {}) {
         });
         const adapted = { ...snapshot, ...adaptRecommendationPackageV3ToSnapshot(recommendation) };
         const nonSkills = selectNonSkillRecommendations(data.catalog, adapted, recommendation, { selectionSeed: caseSeed });
+        assertSelectedContentAvailable(unavailableIds, recommendation, nonSkills, caseSeed);
         cases.push(compactCase(`AUDIT-${String(caseNumber).padStart(3, '0')}`, {
           ascendancy: identity.ascendancy, className: identity.className, weapon: weapon.name,
           offense: offense.name, offenseId: offense.id, selectionSeed: caseSeed

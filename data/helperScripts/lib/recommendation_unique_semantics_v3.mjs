@@ -1,3 +1,5 @@
+import { isUnavailable } from '../../../js/content-availability.js';
+
 const TIERS = ['CONTRADICTION_PREVENTION', 'PAYOFF_CONTEXT', 'AFFINITY_AMPLIFICATION',
   'STRONG_SPECIALIZATION', 'BUILD_DEFINING_CAPABILITY'];
 const arr = (value) => Array.isArray(value) ? value : [];
@@ -58,7 +60,9 @@ function analyzeUnique(entity, offense, sources) {
   for (const fact of arr(entity.facts)) add(fact, 'item_fact', entity.name);
   for (const fact of arr(entity.granted_effects)) add(fact, 'granted_effect', entity.name);
   for (const name of [...new Set(arr(raw.granted_skills).map((skill) => skill.name))].sort()) {
-    for (const granted of arr(sources.entitiesByName.get(name))) {
+    const variants = arr(sources.entitiesByName.get(name));
+    const verified = variants.filter((skill) => sources.patchGrants[skill.id] === entity.id);
+    for (const granted of verified.length ? verified : variants.filter((skill) => !sources.patchGrants[skill.id])) {
       for (const fact of arr(granted.facts)) add(fact, 'granted_skill', granted.name, null, granted.id);
       for (const effect of arr(granted.source_evidence?.granted_effects)) {
         for (const fact of arr(effect.facts)) add(fact, 'granted_effect', granted.name, null, granted.id);
@@ -80,14 +84,15 @@ function analyzeUnique(entity, offense, sources) {
   return { records, bestTier, strength };
 }
 
-export function compactUniqueSemantics(catalog, rawItems, offenses) {
+export function compactUniqueSemantics(catalog, rawItems, offenses, patchGrants = {}) {
   const entitiesByName = new Map();
-  for (const entity of arr(catalog?.entities)) {
+  for (const entity of arr(catalog?.entities).filter((entry) => !isUnavailable(entry.availability))) {
     const entries = entitiesByName.get(entity.name) || []; entries.push(entity); entitiesByName.set(entity.name, entries);
   }
-  const sources = { entitiesByName, rawByKey: new Map(Object.values(rawItems || {}).map((item) => [item.key, item])) };
+  const sources = { entitiesByName, patchGrants, rawByKey: new Map(Object.values(rawItems || {}).map((item) => [item.key, item])) };
   const byUniqueId = {}; let promotedFactCount = 0; let enrichedUniqueCount = 0;
-  for (const entity of arr(catalog?.entities).filter((entry) => entry.content_type === 'unique')) {
+  for (const entity of arr(catalog?.entities).filter((entry) => entry.content_type === 'unique'
+    && !isUnavailable(entry.availability))) {
     const byOffense = {};
     for (const offense of offenses) {
       const result = analyzeUnique(entity, offense, sources);

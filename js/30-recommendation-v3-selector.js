@@ -1,3 +1,5 @@
+import { availabilityById, isUnavailable } from './content-availability.js';
+
 const RECOMMENDATION_CATALOG_V3_SCHEMA = 'recommendation-catalog-v3.0.0';
 const RECOMMENDATION_PACKAGE_V3_SCHEMA = 'recommendation-package-v3.0.0';
 const RECOMMENDATION_GRANTED_ACCESS_V3_SCHEMA = 'recommendation-granted-skill-access-v3.0.0';
@@ -222,6 +224,7 @@ function mergeRecommendationGrantedSkillAccessV3(catalog, accessPayload) {
   const validation = validateRecommendationGrantedSkillAccessV3(accessPayload);
   if (!validation.ok || !accessPayload) return catalog;
   const accessByEntityId = accessPayload.access_by_entity_id || {};
+  const availability = availabilityById(catalog);
   return {
     ...catalog,
     entities: asArray(catalog?.entities).map((entity) => {
@@ -234,7 +237,10 @@ function mergeRecommendationGrantedSkillAccessV3(catalog, accessPayload) {
           ...compatibility,
           access: {
             ...(compatibility.access || {}),
-            ...access
+            ...access,
+            granted_sources: asArray(access.granted_sources).filter((source) =>
+              !isUnavailable(source.availability) && !isUnavailable(availability.get(source.kind === 'unique'
+                ? `unique:${source.unique_id}` : `passive:${source.passive_id}`)))
           }
         }
       };
@@ -459,7 +465,7 @@ function authoritativeUniqueGrantedSources(entity) {
   const access = entity?.compatibility?.access || {};
   if (!access.requires_granted_source) return [];
   return asArray(access.granted_sources).filter((source) =>
-    normalizeToken(source?.kind) === 'unique'
+    !isUnavailable(source?.availability) && normalizeToken(source?.kind) === 'unique'
     && (source?.unique_name || source?.uniqueName)
     && (source?.unique_id || source?.uniqueId));
 }
@@ -486,7 +492,7 @@ function grantedSourceMatchesSnapshot(source, snapshot = {}) {
 
 function evaluateGrantedAccessV3(access = {}, snapshot = {}) {
   if (!access?.requires_granted_source) return { ok: true, reason: '' };
-  const sources = asArray(access.granted_sources);
+  const sources = asArray(access.granted_sources).filter((source) => !isUnavailable(source?.availability));
   if (sources.some((source) => grantedSourceMatchesSnapshot(source, snapshot))) {
     return { ok: true, reason: '' };
   }
@@ -512,6 +518,7 @@ function intersects(values, tags) {
 }
 
 function evaluateCompatibilityV3(entity, snapshot = {}) {
+  if (isUnavailable(entity?.availability)) return { ok: false, reason: 'unavailable in this patch' };
   const access = entity?.compatibility?.access || {};
   const grantedAccess = evaluateGrantedAccessV3(access, snapshot);
   if (!grantedAccess.ok) return grantedAccess;
@@ -657,11 +664,13 @@ function hasNormalActiveSkillCrafting(entity, snapshot = {}) {
       || (craftingTypeTokens(entity).size > 0 && !isDefaultOrBasicActiveSkill(entity)));
 }
 
-function weaponAccessProfilesV3(snapshot = {}) {
+function weaponAccessProfilesV3(snapshot = {}, catalog) {
   const rolledFamily = primaryWeaponFamily(snapshot);
   const native = [{ snapshot, accessBridge: null }];
   if (rolledFamily !== 'unarmed') return native;
-  return [...native, ...WEAPON_ACCESS_BRIDGES.map((rule) => ({
+  const availability = availabilityById(catalog);
+  return [...native, ...WEAPON_ACCESS_BRIDGES.filter(({ provider }) => !isUnavailable(availability.get(
+    `${provider.type === 'unique' ? 'unique' : 'passive'}:${provider.sourceId}`))).map((rule) => ({
     snapshot: { ...snapshot, weapon: rule.effectiveFamily, weaponFamily: rule.effectiveFamily,
       rolledWeapon: snapshot.weapon, rolledWeaponFamily: rolledFamily },
     accessBridge: { rolledWeapon: rolledFamily, effectiveSkillFamily: rule.effectiveFamily,
@@ -909,6 +918,7 @@ function isDirectlyUsableActive(entity, offenseObligations = [], snapshot = {}) 
 }
 
 function isRecommendationContentAllowedV3(entity) {
+  if (isUnavailable(entity?.availability)) return false;
   const sourceTags = new Set(asArray(entity?.provenance?.source_tags).map(normalizeToken));
   if (Array.from(RECOMMENDATION_EXCLUDED_SOURCE_TAGS).some((tag) => sourceTags.has(tag))) return false;
   if (sourceTags.has('derived_template')) return false;
@@ -963,6 +973,10 @@ function factMatchesObligation(fact, obligation, entity = null) {
   if (!HARD_CONFIDENCE.has(fact.confidence)) return false;
   if (!asArray(obligation.allowedRelations).includes(fact.relation)) return false;
   const allowedMechanics = new Set(asArray(obligation.mechanics).map(normalizeToken));
+  if ((allowedMechanics.has('poison') || allowedMechanics.has('bleed'))
+    && (entity?.availability?.status === 'unverified' || fact.relation !== 'inflicts'
+      || normalizeToken(fact.scope) === 'incoming' || normalizeToken(fact.target) === 'self'
+      || asArray(fact.evidence).some(({ value }) => value === 'reference only'))) return false;
   if (allowedMechanics.has('chaos') && entity && !isIndependentChaosEvidenceV3(entity, fact)) return false;
   return factMechanics(fact).some((mechanic) => allowedMechanics.has(mechanic));
 }
@@ -1730,7 +1744,7 @@ function analyzePackageCandidate(entity, offenseObligations, snapshot, criticalP
   };
 }
 
-function analyzePackageCandidateWithAccess(entity, offenseObligations, snapshot, criticalProfiles = {}, supportIndex = null) {
+function analyzePackageCandidateWithAccess(entity, offenseObligations, snapshot, criticalProfiles, supportIndex, catalog) {
   const providerProfiles = primaryWeaponFamily(snapshot) === 'unarmed'
     ? authoritativeUniqueGrantedSources(entity).map((source) => ({
       snapshot: { ...snapshot, recommendedUniques: [
@@ -1741,7 +1755,7 @@ function analyzePackageCandidateWithAccess(entity, offenseObligations, snapshot,
         sourceId: source.unique_id || source.uniqueId, relationship: 'grants_skill',
         grantedSkill: entity.name, grantedSkillEntityId: entity.id, slot: source.slot || null }
     })) : [];
-  const candidates = [...weaponAccessProfilesV3(snapshot), ...providerProfiles].map((profile) => {
+  const candidates = [...weaponAccessProfilesV3(snapshot, catalog), ...providerProfiles].map((profile) => {
     const candidate = analyzePackageCandidate(entity, offenseObligations, profile.snapshot, criticalProfiles, supportIndex);
     return candidate ? { ...candidate, accessBridge: profile.accessBridge,
       coreProvider: profile.coreProvider || null } : null;
@@ -1822,7 +1836,7 @@ function analyzeRecommendationCellV3(catalog, snapshot = {}, options = {}) {
   const index = supportIndexForCatalog(catalog);
   const legal = asArray(catalog?.entities)
     .filter((entity) => entity?.content_type === 'active_skill')
-    .map((entity) => analyzePackageCandidateWithAccess(entity, obligations, snapshot, options.criticalProfiles || {}, null))
+    .map((entity) => analyzePackageCandidateWithAccess(entity, obligations, snapshot, options.criticalProfiles || {}, null, catalog))
     .filter((candidate) => candidate?.primaryEligible);
   const rules = globalOffenseRules(catalog);
   const direct = legal.map((candidate) => {
@@ -1943,7 +1957,7 @@ function analyzeRecommendationCellV3(catalog, snapshot = {}, options = {}) {
 function buildViableSkillPool(catalog, offenseObligations, snapshot, criticalProfiles = {}) {
   const supportIndex = supportIndexForCatalog(catalog);
   const analyses = asArray(catalog?.entities)
-    .map((entity) => analyzePackageCandidateWithAccess(entity, offenseObligations, snapshot, criticalProfiles, supportIndex))
+    .map((entity) => analyzePackageCandidateWithAccess(entity, offenseObligations, snapshot, criticalProfiles, supportIndex, catalog))
     .filter(Boolean);
   const seedMechanics = new Set(offenseObligations.flatMap((obligation) => [
     ...asArray(obligation.mechanics),
@@ -2573,6 +2587,7 @@ function uniqueCoreBridgeCandidates(catalog, legal, obligation, snapshot) {
   const offenseId = normalizeToken(obligation?.mechanics?.[0] || obligation?.id?.replace(/^offense:/, ''));
   const rolledWeapon = normalizeToken(snapshot?.weaponFamily || snapshot?.weapon).replace(/^(one|two)_handed_/, '');
   if (!offenseId || !rolledWeapon) return [];
+  const availability = availabilityById(catalog);
   const output = [];
   for (const uniqueEntity of asArray(catalog?.entities).filter((entity) => entity?.content_type === 'unique'
     && isRecommendationContentAllowedV3(entity))) {
@@ -2582,12 +2597,16 @@ function uniqueCoreBridgeCandidates(catalog, legal, obligation, snapshot) {
     if (!facts.length || semantics?.tier !== 'BUILD_DEFINING_CAPABILITY') continue;
     const equipment = uniqueEntity.compatibility?.equipment || {};
     const equipmentText = normalizeToken(`${equipment.slot || ''} ${equipment.base || ''} ${equipment.weapon_family || ''}`);
+    if (equipmentText.includes('quiver') && rolledWeapon !== 'bow') continue;
     const otherWeapon = [...CORE_UNIQUE_WEAPON_FAMILIES].find((family) => equipmentText.includes(family));
     if (otherWeapon && otherWeapon !== rolledWeapon) continue;
     if (['shield', 'buckler', 'focus'].some((family) => equipmentText.includes(family))
       && !['mace', 'spear', 'wand', 'sceptre'].includes(rolledWeapon)) continue;
     for (const fact of facts) {
       const relation = normalizeToken(fact.r);
+      if (fact.e && isUnavailable(availability.get(fact.e))) continue;
+      if (['poison', 'bleed'].includes(offenseId) && (uniqueEntity.availability?.status === 'unverified'
+        || relation !== 'inflicts' || fact.s !== 'outgoing' || fact.a === 'self')) continue;
       const source = normalizeToken(fact.f || fact.m);
       const target = normalizeToken(fact.t || fact.m);
       if (target !== offenseId && !asArray(obligation.mechanics).map(normalizeToken).includes(target)) continue;
@@ -3301,11 +3320,11 @@ function selectedActiveProofForObligation(candidates, obligationId) {
     asArray(candidate?.fulfilled)
       .filter((proof) => proof.obligationId === obligationId && !proof.supportCount)
       .map((proof) => ({
-        ...proof,
         providerKind: 'active_skill',
         providerEntityId: candidate.entity.id,
         providerSourceId: candidate.entity.source_id,
-        providerName: candidate.entity.name
+        providerName: candidate.entity.name,
+        ...proof
       }))
   ).sort((a, b) =>
     proofScore(b) - proofScore(a)
@@ -3361,7 +3380,8 @@ function coverageDiagnosticEntry(obligation, state, proof = null, extra = {}) {
 
 function classifySelectedOffenseCoverage(obligation, selectedCandidates, winner, supportResolution) {
   const activeProof = selectedActiveProofForObligation(selectedCandidates, obligation.id);
-  if (activeProof) return coverageDiagnosticEntry(obligation, 'active_direct', activeProof);
+  if (activeProof) return coverageDiagnosticEntry(obligation,
+    activeProof.providerKind === 'unique' ? 'unique_assigned' : 'active_direct', activeProof);
 
   const supportProof = selectedSupportProofForObligation(supportResolution, obligation.id);
   if (supportProof) {
