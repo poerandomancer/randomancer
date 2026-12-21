@@ -5,6 +5,18 @@ const RECOMMENDATION_SKILL_CRAFTING_V3_SCHEMA = 'recommendation-skill-crafting-v
 const PRIMARY_QUALITY_BAND = 12;
 const COMPANION_QUALITY_BAND = 8;
 const PACKAGE_QUALITY_BAND = 12;
+// Construction complexity is deliberately small and bounded. It is applied only
+// after legality/completeness and never turns an incomplete route into a viable one.
+const SOLUTION_COMPLEXITY = Object.freeze({
+  coreProvider: 3,
+  requiredUnique: 2,
+  accessTransformation: 3,
+  requiredSupport: 2,
+  bridgeStep: 1,
+  maximumCost: 18,
+  semanticScoreScale: 1000,
+  selectionQualityBand: 17
+});
 const MAX_REQUIRED_SUPPORTS = 2;
 const MAX_OPTIMIZER_SUPPORTS = 3;
 const MAX_TOTAL_SUPPORTS = 3;
@@ -21,6 +33,7 @@ const DIRECT_USE_ALWAYS_BLOCKED_TYPES = new Set([
 const DIRECT_USE_PROXY_ALLOWED_TYPES = new Set(['hasreservation', 'persistent']);
 const STATEFUL_SETUP_MECHANICS = new Set([
   'armour_break',
+  'heavy_stun',
   'bleed',
   'charge',
   'corpse',
@@ -84,6 +97,8 @@ const OFFENSE_MECHANICS = Object.freeze({
   shock: ['shock'],
   electrocute: ['electrocute'],
   critical_hits: ['critical_hits'],
+  heavy_stun: ['heavy_stun'],
+  armour_break: ['armour_break'],
   minions: ['minion'],
   companions: ['companion'],
   totems: ['totem']
@@ -114,7 +129,7 @@ const DAMAGE_TYPE_AFFINITIES = Object.freeze({
 const CARRIER_RELATIONS = new Set(['fulfills', 'has_property', 'converts']);
 const PACKAGE_CANDIDATE_ROLES = new Set(['primary_damage', 'setup_control', 'payoff', 'enabler', 'utility']);
 const SUPPLY_RELATIONS = new Set(['fulfills', 'inflicts', 'creates', 'provides', 'generates']);
-const SUPPORT_ACTION_RELATIONS = new Set(['fulfills', 'inflicts', 'creates', 'provides', 'generates', 'converts']);
+const SUPPORT_ACTION_RELATIONS = new Set(['fulfills', 'inflicts', 'creates', 'provides', 'generates', 'converts', 'modifies']);
 const SUPPORT_UNCONDITIONAL_PROVISION_RELATIONS = new Set(['fulfills', 'provides', 'generates', 'converts']);
 const SUPPORT_INDEX_CACHE = new WeakMap();
 const CASTER_CRAFTING_SCHOOLS = new Set(['occult', 'elemental', 'primal']);
@@ -128,6 +143,13 @@ const DEFAULT_ACTIVE_SKILL_NAMES = new Set([
   'grenade',
   'punch',
   'spear_throw'
+]);
+const WEAPON_ACCESS_BRIDGES = Object.freeze([
+  Object.freeze({ rolledFamily: 'unarmed', effectiveFamily: 'quarterstaff',
+    provider: Object.freeze({ type: 'keystone', name: 'Hollow Palm Technique',
+      sourceId: 'passive_keystone_hollow_palm_technique' }) }),
+  Object.freeze({ rolledFamily: 'unarmed', effectiveFamily: 'mace',
+    provider: Object.freeze({ type: 'unique', name: 'Facebreaker', sourceId: 'Facebreaker||Stocky Mitts', slot: 'Gloves' }) })
 ]);
 const COMPANION_SKILL_PREFERENCE_SCORE = Object.freeze({
   tame_beast: 90
@@ -312,6 +334,8 @@ function allowedRelationsForOffense(category) {
       return ['fulfills', 'inflicts', 'provides'];
     case 'scaling':
       return ['fulfills', 'modifies', 'provides', 'has_property'];
+    case 'mechanic':
+      return ['fulfills', 'inflicts', 'creates', 'provides', 'modifies'];
     case 'archetype':
       return ['fulfills', 'creates', 'provides'];
     default:
@@ -425,6 +449,21 @@ function selectedUniqueNames(snapshot = {}) {
     add(snapshot?.[key]);
   }
   return names;
+}
+
+function authoritativeUniqueGrantedSources(entity) {
+  const access = entity?.compatibility?.access || {};
+  if (!access.requires_granted_source) return [];
+  return asArray(access.granted_sources).filter((source) =>
+    normalizeToken(source?.kind) === 'unique'
+    && (source?.unique_name || source?.uniqueName)
+    && (source?.unique_id || source?.uniqueId));
+}
+
+function selectedUniqueGrantedProvider(entity, snapshot = {}) {
+  const selected = selectedUniqueNames(snapshot);
+  return authoritativeUniqueGrantedSources(entity).find((source) =>
+    selected.has(normalizeToken(source.unique_name || source.uniqueName))) || null;
 }
 
 function grantedSourceMatchesSnapshot(source, snapshot = {}) {
@@ -581,6 +620,9 @@ function martialWeaponRelationshipV3(entity, snapshot = {}) {
     ...asArray(equipment.mainhand_tags_any_of),
     ...asArray(equipment.allowed_weapon_tags_any_of)
   ].map(normalizeToken));
+  if (allowed.includes(weapon.family)) {
+    return { tier: 'EXACT_NATIVE', rank: 2 };
+  }
   if (requirement.includes('any_martial_weapon') || allowed.length > 1) {
     return { tier: 'EXPLICIT_BROAD_LEGALITY', rank: 1 };
   }
@@ -593,10 +635,24 @@ function isDefaultOrBasicActiveSkill(entity) {
   return sourceId.includes('skillgemplayerdefault') || DEFAULT_ACTIVE_SKILL_NAMES.has(name);
 }
 
-function hasNormalActiveSkillCrafting(entity) {
+function hasNormalActiveSkillCrafting(entity, snapshot = {}) {
+  const nativeUnarmedPunch = normalizeToken(entity?.name) === 'punch'
+    && primaryWeaponFamily(snapshot) === 'unarmed';
   return entity?.content_type === 'active_skill'
-    && craftingTypeTokens(entity).size > 0
-    && !isDefaultOrBasicActiveSkill(entity);
+    && (nativeUnarmedPunch || selectedUniqueGrantedProvider(entity, snapshot)
+      || (craftingTypeTokens(entity).size > 0 && !isDefaultOrBasicActiveSkill(entity)));
+}
+
+function weaponAccessProfilesV3(snapshot = {}) {
+  const rolledFamily = primaryWeaponFamily(snapshot);
+  const native = [{ snapshot, accessBridge: null }];
+  if (rolledFamily !== 'unarmed') return native;
+  return [...native, ...WEAPON_ACCESS_BRIDGES.map((rule) => ({
+    snapshot: { ...snapshot, weapon: rule.effectiveFamily, weaponFamily: rule.effectiveFamily,
+      rolledWeapon: snapshot.weapon, rolledWeaponFamily: rolledFamily },
+    accessBridge: { rolledWeapon: rolledFamily, effectiveSkillFamily: rule.effectiveFamily,
+      provider: rule.provider }
+  }))];
 }
 
 function entityHasHardMechanic(entity, mechanic, relations = null) {
@@ -658,8 +714,9 @@ function isPersistentOrReservationActive(entity) {
     || terms.has('spirit');
 }
 
-function isBlockedPersistentOrReservationActive(entity, offenseObligations = []) {
+function isBlockedPersistentOrReservationActive(entity, offenseObligations = [], snapshot = {}) {
   if (!isPersistentOrReservationActive(entity)) return false;
+  if (selectedUniqueGrantedProvider(entity, snapshot)) return false;
   if (activeSkillTypes(entity).has('hasreservation')
     && rolledArchetypeMechanics(offenseObligations).has('companion')) return true;
   if (isExplicitSpiritActive(entity)) return true;
@@ -748,7 +805,7 @@ function evaluateDeliveryCompatibilityV3(entity, snapshot = {}) {
 
 function evaluateCraftingDeliveryCompatibilityV3(entity, snapshot = {}, offenseObligations = []) {
   if (entity?.content_type !== 'active_skill') return { ok: true, reason: '' };
-  if (!hasNormalActiveSkillCrafting(entity)) {
+  if (!hasNormalActiveSkillCrafting(entity, snapshot)) {
     return { ok: false, reason: 'active skill is not in the normal craftable skill gem pool' };
   }
 
@@ -768,7 +825,7 @@ function evaluateCraftingDeliveryCompatibilityV3(entity, snapshot = {}, offenseO
   // Reservation-bearing and otherwise blocked persistent skills deliberately
   // remain outside this exemption.
   if (createsRolledArchetype(entity, offenseObligations)
-    && !isBlockedPersistentOrReservationActive(entity, offenseObligations)) {
+    && !isBlockedPersistentOrReservationActive(entity, offenseObligations, snapshot)) {
     return { ok: true, reason: '', weapon, relationship: { tier: 'ARCHETYPE_CREATOR' } };
   }
 
@@ -803,12 +860,12 @@ function evaluatePackagePieceDeliveryV3(entity, snapshot = {}) {
   };
 }
 
-function isDirectlyUsableActive(entity, offenseObligations = []) {
+function isDirectlyUsableActive(entity, offenseObligations = [], snapshot = {}) {
   if (!entity || entity.content_type !== 'active_skill') return false;
   if (!asArray(entity.candidate_roles).includes('primary_damage')) return false;
   if (!isSelectableSkillName(entity.name)) return false;
-  if (!hasNormalActiveSkillCrafting(entity)) return false;
-  if (isBlockedPersistentOrReservationActive(entity, offenseObligations)) return false;
+  if (!hasNormalActiveSkillCrafting(entity, snapshot)) return false;
+  if (isBlockedPersistentOrReservationActive(entity, offenseObligations, snapshot)) return false;
 
   const types = activeSkillTypes(entity);
   const createsDamageProxy = asArray(entity.facts).some((fact) =>
@@ -818,7 +875,8 @@ function isDirectlyUsableActive(entity, offenseObligations = []) {
   );
   const createsRolledProxy = createsDamageProxy && createsRolledArchetype(entity, offenseObligations);
   for (const blocked of DIRECT_USE_ALWAYS_BLOCKED_TYPES) if (types.has(blocked)) return false;
-  if (!createsDamageProxy && Array.from(DIRECT_USE_PROXY_ALLOWED_TYPES).some((type) => types.has(type))) {
+  if (!createsDamageProxy && !selectedUniqueGrantedProvider(entity, snapshot)
+    && Array.from(DIRECT_USE_PROXY_ALLOWED_TYPES).some((type) => types.has(type))) {
     return false;
   }
   const hasNativeDamageDelivery = types.has('attack')
@@ -934,8 +992,8 @@ function optimizerRoleV3(support, offenseId) {
   const target = normalizeToken(offenseId);
   const facts = hardSupportedSkillFacts(support);
   if (facts.some((fact) => fact?.relation === 'prevents' && factMechanics(fact).includes(target))) return 'PREVENTION';
-  if (facts.some((fact) => fact?.relation === 'consumes' && factMechanics(fact).includes(target))) return 'CONSUMER';
-  if (facts.some((fact) => fact?.relation === 'requires' && factMechanics(fact).includes(target))) return 'CONDITIONAL';
+  if (facts.some((fact) => ['consumes', 'requires'].includes(fact?.relation)
+    && factMechanics(fact).includes(target))) return 'POST_FULFILLMENT_PAYOFF';
   if (facts.some((fact) => fact?.relation === 'modifies'
     && factMechanics(fact).includes(target) && normalizeToken(fact?.condition))) return 'CONDITIONAL';
   if (facts.some((fact) => fact?.relation === 'modifies' && factMechanics(fact).includes(target))) {
@@ -1034,35 +1092,36 @@ function unconditionalSupportFactSuppliesMechanic(fact, mechanic) {
     && factMechanics(fact).includes(mechanic);
 }
 
-function supportPackageSuppliesMechanic(entity, supports, mechanic) {
+function supportPackageSuppliesMechanic(entity, supports, mechanic, externalMechanics = new Set()) {
   const target = normalizeToken(mechanic);
   if (!target) return false;
+  if (externalMechanics.has(target)) return true;
   if (asArray(entity?.facts).some((fact) => baseFactSuppliesMechanic(fact, target))) return true;
   return supports.some((support) =>
     actionableSupportFacts(support).some((fact) => unconditionalSupportFactSuppliesMechanic(fact, target))
   );
 }
 
-function supportFactConditionIsMet(fact, entity, supports) {
+function supportFactConditionIsMet(fact, entity, supports, externalMechanics = new Set()) {
   const anyMechanics = unique(asArray(fact?.requires_any_mechanics).map(normalizeToken));
-  if (anyMechanics.length && !anyMechanics.some((mechanic) => supportPackageSuppliesMechanic(entity, supports, mechanic))) {
+  if (anyMechanics.length && !anyMechanics.some((mechanic) => supportPackageSuppliesMechanic(entity, supports, mechanic, externalMechanics))) {
     return false;
   }
   const condition = normalizeToken(fact?.condition);
   if (!condition) return true;
   if (condition.endsWith('_damage')) {
-    return supportPackageSuppliesMechanic(entity, supports, condition.slice(0, -'_damage'.length));
+    return supportPackageSuppliesMechanic(entity, supports, condition.slice(0, -'_damage'.length), externalMechanics);
   }
-  return supportPackageSuppliesMechanic(entity, supports, condition);
+  return supportPackageSuppliesMechanic(entity, supports, condition, externalMechanics);
 }
 
-function supportPackageRequirementsAreMet(entity, supports) {
+function supportPackageRequirementsAreMet(entity, supports, externalMechanics = new Set()) {
   return supports.every((support) => supportRequirementFacts(support).every((fact) =>
-    supportPackageSuppliesMechanic(entity, supports, normalizeToken(fact?.mechanic))
+    supportPackageSuppliesMechanic(entity, supports, normalizeToken(fact?.mechanic), externalMechanics)
   ));
 }
 
-function supportProofForObligation(entity, supports, obligation) {
+function supportProofForObligation(entity, supports, obligation, externalMechanics = new Set()) {
   const prevented = new Set(supports.flatMap((support) => hardSupportedSkillFacts(support)
     .filter((fact) => fact?.relation === 'prevents')
     .flatMap(factMechanics)));
@@ -1071,7 +1130,7 @@ function supportProofForObligation(entity, supports, obligation) {
     for (const fact of actionableSupportFacts(support)) {
       if (!factMatchesObligation(fact, obligation, support)
         || !supportFactExplicitlyEnables(fact)
-        || !supportFactConditionIsMet(fact, entity, supports)) continue;
+        || !supportFactConditionIsMet(fact, entity, supports, externalMechanics)) continue;
       const mechanic = factMechanics(fact)[0] || '';
       if (!mechanic || prevented.has(mechanic)) continue;
       proofs.push({
@@ -1093,14 +1152,20 @@ function supportProofForObligation(entity, supports, obligation) {
 }
 
 function supportFactExplicitlyEnables(fact) {
+  if (fact?.relation === 'modifies') {
+    return factMechanics(fact).includes('heavy_stun') && normalizeToken(fact?.scope) === 'outgoing';
+  }
   if (!['inflicts', 'creates', 'provides', 'generates', 'converts', 'fulfills'].includes(fact?.relation)) return false;
+  if (fact?.relation === 'inflicts' && normalizeToken(fact?.scope) === 'outgoing') return true;
+  if (fact?.relation === 'inflicts' && fact?.confidence === 'exact'
+    && asArray(fact?.requires_any_mechanics).length > 0) return true;
   const evidence = asArray(fact?.evidence).map((entry) => String(entry?.value || '').toLowerCase()).filter(Boolean);
   if (!evidence.length) return false;
   // Exact parser facts can still describe scaling or payoff.  A bridge needs
   // affirmative capability language, rather than merely mentioning an ailment.
   return fact.relation !== 'inflicts'
     || evidence.some((value) =>
-      /(?:causing|allowing) it to inflict|giving it a chance to|base_chance_to_(?:inflict_bleeding|poison_on_hit)/.test(value)
+      /(?:causing|allowing) it to inflict|causing (?:those )?hits? to break armour|causing them to apply broken armour|giving it a chance to|base_chance_to_(?:inflict_bleeding|poison_on_hit)/.test(value)
       && !/skills? (?:which|that) can|inflicted (?:by|with)|shocking an enemy|chance_to_(?:shock|ignite)_\+%_final/.test(value)
       && !/(?:causing it to .*inflict more (?:potent|powerful))/.test(value)
     );
@@ -1216,7 +1281,7 @@ function analyzeSupportFirstGapCellV3(catalog, snapshot = {}, options = {}) {
     if (!crafting.ok) failures.push(crafting.reason);
     const pieceDelivery = evaluatePackagePieceDeliveryV3(entity, snapshot);
     if (!pieceDelivery.ok) failures.push(pieceDelivery.reason);
-    if (!isDirectlyUsableActive(entity, offenseObligations)) failures.push('not a runtime-usable primary active');
+    if (!isDirectlyUsableActive(entity, offenseObligations, snapshot)) failures.push('not a runtime-usable primary active');
     if (failures.length) continue;
 
     const proof = supportCompletionProof(entity, obligation, index);
@@ -1390,10 +1455,7 @@ function criticalProfileForEntity(entity, criticalProfiles = {}) {
 }
 
 function criticalEvidenceForEntity(entity, offenseObligations, criticalProfiles = {}) {
-  if (!offenseObligations.some((obligation) => obligation.id === 'offense:critical_hits')) {
-    return { facts: [], affinity: { source: 'none', baseCritChance: null, score: 0 } };
-  }
-
+  const rolledCritical = offenseObligations.some((obligation) => obligation.id === 'offense:critical_hits');
   const profile = criticalProfileForEntity(entity, criticalProfiles);
   const types = new Set(asArray(entity?.source_evidence?.active_skill_types).map(normalizeToken));
   const explicitInteraction = asArray(entity?.facts).some((fact) =>
@@ -1405,13 +1467,13 @@ function criticalEvidenceForEntity(entity, offenseObligations, criticalProfiles 
   if (profile) {
     const baseScore = Math.max(0, Math.min(30, Math.round((profile.baseCritChance - 5) * 3)));
     return {
-      facts: [{
+      facts: rolledCritical ? [{
         relation: 'has_property',
         subject: 'skill',
         mechanic: 'critical_hits',
         confidence: 'exact',
         evidence_source: 'base_critical_hit_chance'
-      }],
+      }] : [],
       affinity: {
         ...profile,
         score: baseScore + (explicitInteraction ? 8 : 0)
@@ -1424,13 +1486,13 @@ function criticalEvidenceForEntity(entity, offenseObligations, criticalProfiles 
   // intrinsic skill value, it must not be treated as a high-base-crit skill.
   if (types.has('attack') && !types.has('nonweaponattack')) {
     return {
-      facts: [{
+      facts: rolledCritical ? [{
         relation: 'has_property',
         subject: 'skill',
         mechanic: 'critical_hits',
         confidence: 'strong',
         evidence_source: 'weapon_critical_hit_chance'
-      }],
+      }] : [],
       affinity: { source: 'weapon', baseCritChance: null, sourceUrl: '', score: 10 }
     };
   }
@@ -1460,11 +1522,11 @@ function stableHash32(value) {
   return hash >>> 0;
 }
 
-function isUsablePackageActive(entity, offenseObligations = []) {
+function isUsablePackageActive(entity, offenseObligations = [], snapshot = {}) {
   if (!entity || entity.content_type !== 'active_skill') return false;
   if (!isSelectableSkillName(entity.name) || !isRecommendationContentAllowedV3(entity)) return false;
-  if (!hasNormalActiveSkillCrafting(entity)) return false;
-  if (isBlockedPersistentOrReservationActive(entity, offenseObligations)) return false;
+  if (!hasNormalActiveSkillCrafting(entity, snapshot)) return false;
+  if (isBlockedPersistentOrReservationActive(entity, offenseObligations, snapshot)) return false;
   const roles = new Set(asArray(entity.candidate_roles));
   if (!Array.from(PACKAGE_CANDIDATE_ROLES).some((role) => roles.has(role))) return false;
 
@@ -1484,7 +1546,8 @@ function inheritedWeaponPhysicalFactV3(entity, snapshot = {}) {
   ].map(normalizeToken));
   // An explicit structured weapon requirement is the proof that this Attack
   // uses the rolled weapon. Unrestricted Attacks remain conservative here.
-  if (!allowed.has(weapon.family)) return null;
+  const nativePunch = weapon.family === 'unarmed' && normalizeToken(entity?.name) === 'punch';
+  if (!allowed.has(weapon.family) && !nativePunch) return null;
   const hardFacts = asArray(entity?.facts).filter((fact) => HARD_CONFIDENCE.has(fact?.confidence));
   if (hardFacts.some((fact) => fact.relation === 'prevents'
     && normalizeToken(fact.mechanic) === 'physical')) return null;
@@ -1500,7 +1563,8 @@ function inheritedWeaponPhysicalFactV3(entity, snapshot = {}) {
 }
 
 function analyzePackageCandidate(entity, offenseObligations, snapshot, criticalProfiles = {}, supportIndex = null) {
-  if (!isUsablePackageActive(entity, offenseObligations)) return null;
+  if (!isUsablePackageActive(entity, offenseObligations, snapshot)
+    && !(normalizeToken(entity?.name) === 'punch' && primaryWeaponFamily(snapshot) === 'unarmed')) return null;
   const compatibility = evaluateCompatibilityV3(entity, snapshot);
   if (!compatibility.ok) return null;
   const craftingDelivery = evaluateCraftingDeliveryCompatibilityV3(entity, snapshot, offenseObligations);
@@ -1510,7 +1574,13 @@ function analyzePackageCandidate(entity, offenseObligations, snapshot, criticalP
   const criticalEvidence = criticalEvidenceForEntity(entity, offenseObligations, criticalProfiles);
   const inheritedPhysical = inheritedWeaponPhysicalFactV3(entity, snapshot);
   const facts = [...asArray(entity.facts), ...criticalEvidence.facts, ...[inheritedPhysical].filter(Boolean)];
-  if (offenseObligations.some((obligation) => facts.some((fact) => factPreventsObligation(fact, obligation)))) {
+  const payoffOnlyForPreventedOffense = offenseObligations.every((obligation) => {
+    const mechanics = new Set(asArray(obligation.mechanics).map(normalizeToken));
+    return facts.some((fact) => ['requires', 'consumes'].includes(fact?.relation)
+      && factMechanics(fact).some((mechanic) => mechanics.has(mechanic)));
+  });
+  if (!payoffOnlyForPreventedOffense
+    && offenseObligations.some((obligation) => facts.some((fact) => factPreventsObligation(fact, obligation)))) {
     return null;
   }
 
@@ -1581,6 +1651,10 @@ function analyzePackageCandidate(entity, offenseObligations, snapshot, criticalP
 
   const dependencies = candidateDependencies(entity, offenseObligations);
   const setupCosts = candidateSetupCosts(entity);
+  const optionalPayoffCosts = unique(hardFacts
+    .filter((fact) => fact?.relation === 'consumes'
+      && normalizeToken(fact?.consumption) !== 'required_input')
+    .flatMap(factMechanics));
   const demandConfidence = (relation, mechanic) => hardFacts.some((fact) =>
     fact?.relation === relation
     && normalizeToken(fact?.mechanic) === mechanic
@@ -1596,9 +1670,15 @@ function analyzePackageCandidate(entity, offenseObligations, snapshot, criticalP
       mechanic,
       relation: 'consumes',
       confidence: demandConfidence('consumes', mechanic)
+    })),
+    ...optionalPayoffCosts.map((mechanic) => ({
+      mechanic,
+      relation: 'consumes',
+      confidence: demandConfidence('consumes', mechanic),
+      optionalPayoff: true
     }))
   ];
-  const delivery = isDirectlyUsableActive(entity, offenseObligations)
+  const delivery = isDirectlyUsableActive(entity, offenseObligations, snapshot)
     ? evaluateDeliveryCompatibilityV3(entity, snapshot)
     : { ok: false, reason: 'not a directly usable primary damage skill', evidence: null };
   const touchedMechanics = unique(hardFacts.flatMap((fact) => [
@@ -1634,6 +1714,26 @@ function analyzePackageCandidate(entity, offenseObligations, snapshot, criticalP
       + criticalEvidence.affinity.score
       + specificityScore
   };
+}
+
+function analyzePackageCandidateWithAccess(entity, offenseObligations, snapshot, criticalProfiles = {}, supportIndex = null) {
+  const providerProfiles = primaryWeaponFamily(snapshot) === 'unarmed'
+    ? authoritativeUniqueGrantedSources(entity).map((source) => ({
+      snapshot: { ...snapshot, recommendedUniques: [
+        ...asArray(snapshot.recommendedUniques), source.unique_name || source.uniqueName
+      ] },
+      accessBridge: null,
+      coreProvider: { type: 'unique', name: source.unique_name || source.uniqueName,
+        sourceId: source.unique_id || source.uniqueId, relationship: 'grants_skill',
+        grantedSkill: entity.name, grantedSkillEntityId: entity.id, slot: source.slot || null }
+    })) : [];
+  const candidates = [...weaponAccessProfilesV3(snapshot), ...providerProfiles].map((profile) => {
+    const candidate = analyzePackageCandidate(entity, offenseObligations, profile.snapshot, criticalProfiles, supportIndex);
+    return candidate ? { ...candidate, accessBridge: profile.accessBridge,
+      coreProvider: profile.coreProvider || null } : null;
+  }).filter(Boolean);
+  return candidates.sort((a, b) => Number(!b.accessBridge && !b.coreProvider) - Number(!a.accessBridge && !a.coreProvider)
+    || (b.weaponRelationship?.rank || 0) - (a.weaponRelationship?.rank || 0))[0] || null;
 }
 
 function globalOffenseRules(catalog) {
@@ -1708,7 +1808,7 @@ function analyzeRecommendationCellV3(catalog, snapshot = {}, options = {}) {
   const index = supportIndexForCatalog(catalog);
   const legal = asArray(catalog?.entities)
     .filter((entity) => entity?.content_type === 'active_skill')
-    .map((entity) => analyzePackageCandidate(entity, obligations, snapshot, options.criticalProfiles || {}, null))
+    .map((entity) => analyzePackageCandidateWithAccess(entity, obligations, snapshot, options.criticalProfiles || {}, null))
     .filter((candidate) => candidate?.primaryEligible);
   const rules = globalOffenseRules(catalog);
   const direct = legal.map((candidate) => {
@@ -1730,6 +1830,9 @@ function analyzeRecommendationCellV3(catalog, snapshot = {}, options = {}) {
         directProofs.push({ ...inherent, affinityFacts });
       }
     }
+    // Authoritative item-granted access is itself strong specialization
+    // evidence: the provider exists specifically to make this skill available.
+    if (candidate.coreProvider?.relationship === 'grants_skill') affinityScore += 3;
     if (!obligations.length || directProofs.length !== obligations.length) return null;
     const explicitCount = directProofs.filter((proof) => proof.proofType === 'explicit').length;
     const directPreferenceScore = explicitCount * 100 + affinityScore;
@@ -1826,13 +1929,30 @@ function analyzeRecommendationCellV3(catalog, snapshot = {}, options = {}) {
 function buildViableSkillPool(catalog, offenseObligations, snapshot, criticalProfiles = {}) {
   const supportIndex = supportIndexForCatalog(catalog);
   const analyses = asArray(catalog?.entities)
-    .map((entity) => analyzePackageCandidate(entity, offenseObligations, snapshot, criticalProfiles, supportIndex))
+    .map((entity) => analyzePackageCandidateWithAccess(entity, offenseObligations, snapshot, criticalProfiles, supportIndex))
     .filter(Boolean);
   const seedMechanics = new Set(offenseObligations.flatMap((obligation) => [
     ...asArray(obligation.mechanics),
     ...asArray(obligation.carrierMechanics)
   ]).map(normalizeToken));
+  // Conditional support routes expose one bounded predecessor mechanic to the
+  // active-skill retrieval closure (for example Freeze -> Armour Break). This
+  // makes setup skills discoverable without pre-attaching every support.
+  for (const obligation of offenseObligations) {
+    for (const support of unique(asArray(obligation.mechanics).flatMap((mechanic) =>
+      asArray(supportIndex.byEffectMechanic.get(normalizeToken(mechanic)))))) {
+      for (const mechanic of [
+        ...supportRequirementFacts(support).flatMap(factMechanics),
+        ...actionableSupportFacts(support).flatMap((fact) => asArray(fact?.requires_any_mechanics).map(normalizeToken))
+      ]) seedMechanics.add(mechanic);
+    }
+  }
   const included = new Set();
+  const conditionalOffenseSupports = unique(offenseObligations.flatMap((obligation) =>
+    asArray(obligation.mechanics).flatMap((mechanic) =>
+      asArray(supportIndex.byEffectMechanic.get(normalizeToken(mechanic)))
+    ))).filter((support) => supportRequirementFacts(support).length
+      || actionableSupportFacts(support).some((fact) => asArray(fact?.requires_any_mechanics).length));
 
   // Begin with skills tied to a rolled Offense, then make a narrow closure over
   // their explicit prerequisites and stateful setup costs. This retrieves
@@ -1844,7 +1964,9 @@ function buildViableSkillPool(catalog, offenseObligations, snapshot, criticalPro
       const offenseRelevant = candidate.fulfilled.length > 0 || candidate.carriers.length > 0;
       const related = candidate.touchedMechanics.some((mechanic) => seedMechanics.has(mechanic))
         || candidate.supplies.some((entry) => seedMechanics.has(entry.mechanic))
-        || candidate.demands.some((entry) => seedMechanics.has(entry.mechanic));
+        || candidate.demands.some((entry) => seedMechanics.has(entry.mechanic))
+        || (candidate.primaryEligible && conditionalOffenseSupports.some((support) =>
+          supportTargetsSkill(support, candidate.entity)));
       if (!offenseRelevant && !related) continue;
       if (!included.has(candidate.entity.id)) {
         included.add(candidate.entity.id);
@@ -2220,9 +2342,13 @@ function evaluateSkillPackage(primary, supporting, offenseObligations) {
     ? assignSupportingRole(primary, supportingView, synergyEdges, offenseObligations)
     : null;
   const complementaryRole = supporting && supportingRole !== 'secondary_damage';
+  const rolledMechanics = new Set(offenseObligations.flatMap((entry) => entry.mechanics).map(normalizeToken));
+  const postFulfillmentPayoffCount = synergyEdges.filter((edge) => rolledMechanics.has(edge.mechanic)
+    && ['requires', 'consumes'].includes(edge.demandRelation)).length;
   const directCoverageComplete = offenseObligations.length > 0 && fulfilledIds.size === offenseObligations.length;
-  const criticalAffinityScore = primary.criticalAffinity.score
-    + (supporting ? Math.round(supporting.criticalAffinity.score * 0.5) : 0);
+  const criticalAffinityScore = offenseObligations.some((entry) => entry.id === 'offense:critical_hits')
+    ? primary.criticalAffinity.score + (supporting ? Math.round(supporting.criticalAffinity.score * 0.5) : 0)
+    : 0;
   const archetypeSpecificityScore = primary.archetypeSpecificityScore
     + (supporting ? Math.round(supporting.archetypeSpecificityScore * 0.5) : 0);
 
@@ -2264,6 +2390,7 @@ function evaluateSkillPackage(primary, supporting, offenseObligations) {
     fulfilled,
     carriers,
     synergyEdges,
+    postFulfillmentPayoffCount,
     supportingAdjacentFacts,
     unresolvedDependencies,
     unresolvedSetupCosts,
@@ -2305,6 +2432,108 @@ function packageConstructionComplete(candidate, offenseObligations) {
   return candidate?.fulfilled?.length === offenseObligations.length
     && !candidate.unresolvedDependencies.length
     && !candidate.unresolvedSetupCosts.length;
+}
+
+function providerIdentity(provider) {
+  return normalizeToken(provider?.sourceId || provider?.source_id || provider?.entityId || provider?.id || provider?.name);
+}
+
+function providerSlot(provider) {
+  if (provider?.providerType === 'keystone') return 'keystone';
+  const value = normalizeToken(provider?.slot || provider?.equipment?.slot || provider?.compatibility?.equipment?.slot);
+  if (value.includes('helmet')) return 'helmet';
+  if (value.includes('body') || value.includes('armour')) return 'body_armour';
+  if (value.includes('glove') || value.includes('mitt') || value.includes('wrap')) return 'gloves';
+  if (value.includes('boot')) return 'boots';
+  if (value.includes('belt')) return 'belt';
+  if (value.includes('amulet')) return 'amulet';
+  if (value.includes('ring')) return 'ring';
+  if (value.includes('weapon')) return 'weapon';
+  if (value.includes('shield') || value.includes('focus') || value.includes('buckler')) return 'off_hand';
+  return value || null;
+}
+
+function dedupeCoreProviders(providers = []) {
+  const seen = new Set();
+  return providers.filter((provider) => {
+    const id = providerIdentity(provider);
+    if (!id || seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+
+function validateCoreProviderCompatibility(providers = []) {
+  const canonical = dedupeCoreProviders(providers);
+  const counts = new Map();
+  const capacities = { ring: 2, keystone: Infinity };
+  for (const provider of canonical) {
+    const slot = providerSlot(provider);
+    if (!slot) continue;
+    counts.set(slot, (counts.get(slot) || 0) + 1);
+    if (counts.get(slot) > (capacities[slot] ?? 1)) {
+      return { ok: false, reason: `Required providers exceed ${slot} equipment capacity.`, providers: canonical };
+    }
+  }
+  return { ok: true, reason: null, providers: canonical };
+}
+
+function rawProvidersForCandidate(candidate) {
+  const providers = [];
+  if (candidate?.accessBridge?.provider) providers.push({
+    ...candidate.accessBridge.provider,
+    id: candidate.accessBridge.provider.sourceId || candidate.accessBridge.provider.name,
+    providerType: candidate.accessBridge.provider.type,
+    packageRole: 'weapon_access',
+    satisfies: `Access to ${candidate.accessBridge.effectiveSkillFamily}`,
+    slot: candidate.accessBridge.provider.slot || null
+  });
+  if (candidate?.coreProvider) providers.push({
+    ...candidate.coreProvider, id: candidate.coreProvider.sourceId, providerType: candidate.coreProvider.type,
+    packageRole: 'granted_skill_provider', satisfies: `Grants ${candidate.coreProvider.grantedSkill}`,
+    slot: candidate.coreProvider.slot || null
+  });
+  if (candidate?.coreUnique) providers.push({
+    ...candidate.coreUnique, id: candidate.coreUnique.source_id || candidate.coreUnique.id,
+    entityId: candidate.coreUnique.id, providerType: 'unique', packageRole: 'unique_bridge',
+    satisfies: candidate.uniqueBridgeProof?.obligationId,
+    slot: candidate.coreUnique.compatibility?.equipment?.slot
+  });
+  return dedupeCoreProviders(providers);
+}
+
+function annotatePackageComplexity(candidate) {
+  const providers = dedupeCoreProviders([
+    ...rawProvidersForCandidate(candidate?.primary), ...rawProvidersForCandidate(candidate?.supporting)
+  ]);
+  const compatibility = validateCoreProviderCompatibility(providers);
+  const requiredUniqueCount = providers.filter((provider) => provider.providerType === 'unique').length;
+  const accessTransformations = providers.filter((provider) => provider.packageRole === 'weapon_access').length;
+  const requiredSupportCount = unique(asArray(candidate?.carriers)
+    .filter((proof) => proof.completionType === 'support').map((proof) => proof.obligationId)).length;
+  const bridgeCount = providers.length + requiredSupportCount;
+  const bundleStepCount = ['SECONDARY_SUPPORT_BUNDLE', 'POST_FULFILLMENT_ACTIVE_PAYOFF']
+    .includes(candidate?.discoveryKind) ? 1 : 0;
+  const cost = Math.min(SOLUTION_COMPLEXITY.maximumCost,
+    providers.length * SOLUTION_COMPLEXITY.coreProvider
+    + requiredUniqueCount * SOLUTION_COMPLEXITY.requiredUnique
+    + accessTransformations * SOLUTION_COMPLEXITY.accessTransformation
+    + requiredSupportCount * SOLUTION_COMPLEXITY.requiredSupport
+    + (bridgeCount + bundleStepCount) * SOLUTION_COMPLEXITY.bridgeStep);
+  const grantedSkillAuthority = providers.some((provider) => provider.packageRole === 'granted_skill_provider') ? 10 : 0;
+  return { ...candidate, requiredProviders: providers, providerCompatibility: compatibility,
+    complexityCost: cost, rawScore: candidate.score,
+    selectionScore: candidate.score / SOLUTION_COMPLEXITY.semanticScoreScale - cost + grantedSkillAuthority };
+}
+
+function sortCompetitivePackages(packages, offenseObligations) {
+  return packages.map(annotatePackageComplexity)
+    .filter((candidate) => candidate.providerCompatibility.ok)
+    .sort((a, b) => Number(packageConstructionComplete(b, offenseObligations)) - Number(packageConstructionComplete(a, offenseObligations))
+      || b.fulfilled.length - a.fulfilled.length
+      || (b.primary.weaponRelationship?.rank || 0) - (a.primary.weaponRelationship?.rank || 0)
+      || b.selectionScore - a.selectionScore
+      || String(a.id).localeCompare(String(b.id)));
 }
 
 const CORE_UNIQUE_RELATIONS = new Set(['converts', 'provides', 'generates', 'inflicts', 'creates', 'fulfills']);
@@ -2396,13 +2625,16 @@ function choosePackageCandidate(ranked, options = {}) {
   const requestedBand = Number(options.packageQualityBand ?? options.qualityBand);
   const qualityBand = Number.isFinite(requestedBand) && requestedBand >= 0
     ? requestedBand
-    : PACKAGE_QUALITY_BAND;
+    : SOLUTION_COMPLEXITY.selectionQualityBand;
   const topWeaponRank = top.primary?.weaponRelationship?.rank || 0;
   const shortlist = ranked.filter((candidate) =>
     candidate.fulfilled.length === top.fulfilled.length
     && (candidate.primary?.weaponRelationship?.rank || 0) === topWeaponRank
-    && top.score - candidate.score <= qualityBand);
-  let pool = shortlist;
+    && (top.selectionScore ?? top.score) - (candidate.selectionScore ?? candidate.score) <= qualityBand);
+  const bestPayoffCount = Math.max(...shortlist.map((candidate) => candidate.postFulfillmentPayoffCount || 0));
+  let pool = bestPayoffCount > 0
+    ? shortlist.filter((candidate) => (candidate.postFulfillmentPayoffCount || 0) === bestPayoffCount)
+    : shortlist;
   const previousEntityId = String(options.previousPrimaryEntityId || '');
   if (previousEntityId && shortlist.length > 1) {
     const alternatives = shortlist.filter((candidate) => candidate.primary.entity.id !== previousEntityId);
@@ -2413,7 +2645,7 @@ function choosePackageCandidate(ranked, options = {}) {
     return { winner: pool[0], shortlist, qualityBand };
   }
   const weights = pool.map((candidate) =>
-    Math.max(1, qualityBand + 1 - (top.score - candidate.score))
+    Math.max(1, qualityBand + 1 - ((top.selectionScore ?? top.score) - (candidate.selectionScore ?? candidate.score)))
   );
   const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
   let target = (stableHash32(`${options.selectionSeed}:skill_package`) / 0x100000000) * totalWeight;
@@ -2448,13 +2680,14 @@ function analyzeSupportPackageForSkill(
   supports,
   offenseObligations,
   unresolvedOffenseIds,
-  demandTargets
+  demandTargets,
+  externalMechanics = new Set()
 ) {
   if (!candidate) return null;
   const families = supports.map(supportFamilyId);
   if (new Set(families).size !== families.length) return null;
   if (supports.some((support) => !supportTargetsSkill(support, candidate.entity))) return null;
-  if (!supportPackageRequirementsAreMet(candidate.entity, supports)) return null;
+  if (!supportPackageRequirementsAreMet(candidate.entity, supports, externalMechanics)) return null;
 
   const prevented = new Set(supports.flatMap((support) => hardSupportedSkillFacts(support)
     .filter((fact) => fact?.relation === 'prevents')
@@ -2463,7 +2696,7 @@ function analyzeSupportPackageForSkill(
 
   const fulfilled = offenseObligations
     .filter((obligation) => unresolvedOffenseIds.has(obligation.id))
-    .map((obligation) => supportProofForObligation(candidate.entity, supports, obligation)
+    .map((obligation) => supportProofForObligation(candidate.entity, supports, obligation, externalMechanics)
       || asArray(candidate.carriers).find((proof) =>
         proof.obligationId === obligation.id
         && proof.completionType === 'support_derived_ontology'
@@ -2532,12 +2765,18 @@ function analyzeSupportPackageForSkill(
       relation: target.supplyRelation,
       confidence: target.confidence
     }), 0);
+  const externallyRequiredMechanics = unique(supports.flatMap((support) => [
+    ...supportRequirementFacts(support).flatMap(factMechanics),
+    ...actionableSupportFacts(support).flatMap((fact) => asArray(fact?.requires_any_mechanics).map(normalizeToken))
+  ])).filter((mechanic) => externalMechanics.has(mechanic)
+    && !supportPackageSuppliesMechanic(candidate.entity, supports, mechanic));
   return {
     candidate,
     supports,
     fulfilled,
     resolvedDemands,
     supportRequirementEdges,
+    externallyRequiredMechanics,
     prevented: Array.from(prevented),
     evidenceScore,
     tierScore: supports.reduce((sum, support) => sum + supportTier(support), 0)
@@ -2579,7 +2818,8 @@ function enumerateSupportPackagesForSkill(
   index,
   offenseObligations,
   unresolvedOffenseIds,
-  demandTargets
+  demandTargets,
+  externalMechanics = new Set()
 ) {
   const supports = relevantSupportsForSkill(
     candidate,
@@ -2604,7 +2844,8 @@ function enumerateSupportPackagesForSkill(
       set,
       offenseObligations,
       unresolvedOffenseIds,
-      demandTargets
+      demandTargets,
+      externalMechanics
     ))
     .filter(Boolean);
   const byIds = new Map(analyzed.map((entry) => [
@@ -2626,6 +2867,130 @@ function enumerateSupportPackagesForSkill(
       return Array.from(keys).some((key) => !subsetKeys.has(key));
     });
   });
+}
+
+// Discover a bounded cross-skill construction before package ranking. This is
+// intentionally limited to one setup skill plus one normal support package on
+// the damage skill. The bundle must use a typed mechanic supplied by the setup
+// skill and must complete the rolled Offense; it is not a general graph walk.
+function discoverSecondarySupportBundlePackages(catalog, legalCandidates, offenseObligations) {
+  const index = supportIndexForCatalog(catalog);
+  const unresolved = new Set(offenseObligations.map((entry) => entry.id));
+  const packages = [];
+  const seen = new Set();
+  for (const setup of legalCandidates) {
+    const externalMechanics = new Set(setup.supplies
+      .filter((supply) => SUPPLY_RELATIONS.has(supply.relation))
+      .map((supply) => supply.mechanic).filter(Boolean));
+    if (!externalMechanics.size) continue;
+    for (const damage of legalCandidates) {
+      if (damage.entity.id === setup.entity.id || !damage.primaryEligible) continue;
+      const terminals = unique(offenseObligations.flatMap((obligation) =>
+        asArray(obligation.mechanics).flatMap((mechanic) =>
+          asArray(index.byEffectMechanic.get(normalizeToken(mechanic))))
+      )).filter((support) => supportTargetsSkill(support, damage.entity));
+      const rawSets = [];
+      for (const terminal of terminals) {
+        const prerequisites = unique([
+          ...supportRequirementFacts(terminal).flatMap(factMechanics),
+          ...actionableSupportFacts(terminal).flatMap((fact) =>
+            asArray(fact?.requires_any_mechanics).map(normalizeToken))
+        ]);
+        if (!prerequisites.some((mechanic) => externalMechanics.has(mechanic))) continue;
+        rawSets.push([terminal]);
+        const unmet = prerequisites.filter((mechanic) => !externalMechanics.has(mechanic)
+          && !supportPackageSuppliesMechanic(damage.entity, [terminal], mechanic));
+        for (const mechanic of unmet) {
+          for (const provider of asArray(index.bySupplyMechanic.get(mechanic))) {
+            if (provider.id !== terminal.id && supportTargetsSkill(provider, damage.entity)
+              && supportFamilyId(provider) !== supportFamilyId(terminal)) rawSets.push([terminal, provider]);
+          }
+        }
+      }
+      const supportPackages = rawSets
+        .map((supports) => analyzeSupportPackageForSkill(
+          damage, supports, offenseObligations, unresolved, [], externalMechanics
+        ))
+        .filter((entry) => entry?.fulfilled.length > 0 && entry.externallyRequiredMechanics.length > 0);
+      for (const bundle of supportPackages) {
+        const bundleId = `${damage.entity.id}:${setup.entity.id}:${bundle.supports.map((support) => support.id).sort().join('+')}`;
+        if (seen.has(bundleId)) continue;
+        seen.add(bundleId);
+        const demands = unique([...damage.demands.map((entry) => JSON.stringify(entry)),
+          ...bundle.externallyRequiredMechanics.map((mechanic) => JSON.stringify({
+            mechanic, relation: 'requires', confidence: 'strong', source: 'support_bundle'
+          }))]).map((entry) => JSON.parse(entry));
+        const fulfilledMechanics = bundle.fulfilled.map((proof) => normalizeToken(proof.mechanic));
+        const bundledDamage = {
+          ...damage,
+          demands,
+          fulfilled: bestProofByObligation([{ fulfilled: [...damage.fulfilled, ...bundle.fulfilled] }], 'fulfilled'),
+          carriers: bestProofByObligation([{ carriers: [...damage.carriers, ...bundle.fulfilled.map((proof) => ({
+            ...proof, completionType: 'support_bundle', supportEntityIds: bundle.supports.map((support) => support.id),
+            supportSourceIds: bundle.supports.map((support) => support.source_id),
+            supportNames: bundle.supports.map((support) => support.name),
+            prerequisiteMechanics: bundle.externallyRequiredMechanics
+          }))] }], 'carriers'),
+          supplies: [...damage.supplies, ...fulfilledMechanics.map((mechanic) => ({
+            mechanic, relation: 'provides', confidence: 'strong', requiresAnyMechanics: []
+          }))],
+          preassignedSupportIds: bundle.supports.map((support) => support.id),
+          supportBundle: {
+            supportIds: bundle.supports.map((support) => support.id),
+            supportNames: bundle.supports.map((support) => support.name),
+            externalMechanics: bundle.externallyRequiredMechanics
+          }
+        };
+        const evaluated = evaluateSkillPackage(bundledDamage, setup, offenseObligations);
+        if (evaluated?.synergyEdges.some((edge) => bundle.externallyRequiredMechanics.includes(edge.mechanic))) {
+          packages.push({ ...evaluated, discoveryKind: 'SECONDARY_SUPPORT_BUNDLE' });
+        }
+      }
+    }
+  }
+  return packages;
+}
+
+function discoverPostFulfillmentActivePackages(baseCandidates, pool, offenseObligations) {
+  const offenseMechanics = new Set(offenseObligations.flatMap((entry) => entry.mechanics).map(normalizeToken));
+  const packages = [];
+  for (const base of baseCandidates) {
+    if (!base?.primary || base.supporting || base.fulfilled.length !== offenseObligations.length) continue;
+    const primary = {
+      ...base.primary,
+      supplies: [...base.primary.supplies, ...[...offenseMechanics].map((mechanic) => ({
+        mechanic, relation: 'provides', confidence: 'strong', requiresAnyMechanics: []
+      }))]
+    };
+    for (const payoff of pool) {
+      if (payoff.entity.id === primary.entity.id) continue;
+      const explicitPayoff = payoff.demands.some((demand) => offenseMechanics.has(demand.mechanic)
+        && ['requires', 'consumes'].includes(demand.relation));
+      if (!explicitPayoff) continue;
+      const evaluated = evaluateSkillPackage(primary, payoff, offenseObligations);
+      if (evaluated?.synergyEdges.some((edge) => offenseMechanics.has(edge.mechanic)
+        && ['requires', 'consumes'].includes(edge.demandRelation))) {
+        packages.push({ ...evaluated, discoveryKind: 'POST_FULFILLMENT_ACTIVE_PAYOFF' });
+      }
+    }
+  }
+  return packages;
+}
+
+function materializeSupportBridgePackage(entry, offenseObligations) {
+  const supportIds = unique(asArray(entry?.proof?.supportEntityIds).length
+    ? entry.proof.supportEntityIds : [entry?.support?.id]);
+  if (!entry?.candidate || !entry?.proof || !supportIds.length) return null;
+  const primary = {
+    ...entry.candidate,
+    fulfilled: bestProofByObligation([{ fulfilled: [...entry.candidate.fulfilled, entry.proof] }], 'fulfilled'),
+    supplies: [...entry.candidate.supplies, {
+      mechanic: normalizeToken(entry.proof.mechanic), relation: 'provides', confidence: entry.proof.confidence,
+      requiresAnyMechanics: []
+    }],
+    preassignedSupportIds: supportIds
+  };
+  return evaluateSkillPackage(primary, null, offenseObligations);
 }
 
 function supportEntryForAssignment(support, packageCandidate) {
@@ -2657,7 +3022,9 @@ function optimizerPriority(support, offenseId) {
     .flatMap((fact) => asArray(fact?.evidence).map((entry) => String(entry?.value || '')))
     .join(' ').toLowerCase();
   // Application is intentionally preferred over chance, effect, duration, and payoff.
-  const semanticRank = /buildup|application|appl(?:y|ies|ied)/.test(text) ? 5
+  const payoff = hardSupportedSkillFacts(support).some((fact) =>
+    ['requires', 'consumes'].includes(fact?.relation) && factMechanics(fact).includes(normalizeToken(offenseId)));
+  const semanticRank = payoff ? 6 : /buildup|application|appl(?:y|ies|ied)/.test(text) ? 5
     : /chance/.test(text) ? 4
       : /magnitude|effect/.test(text) ? 3
         : /duration|lasts|persistence/.test(text) ? 2
@@ -2683,14 +3050,20 @@ function eligibleOptionalOptimizersV3(catalog, selected, assignments, offenseObl
       .filter((entity) => entity?.content_type === 'support_gem')
       .filter((entity) => isSelectableSkillName(entity?.name) && isRecommendationContentAllowedV3(entity))
       .filter((entity) => supportAvailability(entity) !== 'lineage'))) {
-      const offenseId = offenseIds.find((id) => optimizerRoleV3(support, id) === 'OPTIONAL_OFFENSE_OPTIMIZER');
+      const offenseId = offenseIds.find((id) => ['OPTIONAL_OFFENSE_OPTIMIZER', 'POST_FULFILLMENT_PAYOFF']
+        .includes(optimizerRoleV3(support, id)));
       if (!offenseId || !supportTargetsSkill(support, candidate.entity)) continue;
       const assignment = assignments.find((entry) => entry.skillEntityId === candidate.entity.id);
       if (asArray(assignment?.supports).some((entry) => entry.familyId === supportFamilyId(support))) continue;
-      // An optimizer must neither need/provide prerequisite proof nor alter prevention/consumption.
-      if (supportRequirementFacts(support).length) continue;
-      if (hardSupportedSkillFacts(support).some((fact) => ['prevents', 'consumes'].includes(fact?.relation))) continue;
-      candidates.push({ candidate, support, offenseId, priority: optimizerPriority(support, offenseId) });
+      const role = optimizerRoleV3(support, offenseId);
+      if (role === 'POST_FULFILLMENT_PAYOFF' && requiredResolution.activePayoffSelected) continue;
+      const requirements = supportRequirementFacts(support);
+      // The bounded post-fulfillment lane accepts only a demand for the rolled
+      // mechanic. It does not recursively traverse arbitrary prerequisites.
+      if (requirements.some((fact) => !factMechanics(fact).includes(offenseId))) continue;
+      if (role !== 'POST_FULFILLMENT_PAYOFF'
+        && hardSupportedSkillFacts(support).some((fact) => ['prevents', 'consumes'].includes(fact?.relation))) continue;
+      candidates.push({ candidate, support, offenseId, role, priority: optimizerPriority(support, offenseId) });
     }
   }
   candidates.sort((a, b) => b.priority - a.priority
@@ -2700,12 +3073,14 @@ function eligibleOptionalOptimizersV3(catalog, selected, assignments, offenseObl
   return candidates;
 }
 
-function optionalSupportPairIsCompatibleV3(skill, support, attachedSupports, catalog) {
+function optionalSupportPairIsCompatibleV3(skill, support, attachedSupports, catalog, fulfilledMechanics = new Set()) {
   const entitiesById = new Map(asArray(catalog?.entities).map((entity) => [entity.id, entity]));
   const attached = asArray(attachedSupports).map((entry) => entitiesById.get(entry.entityId) || entry).filter(Boolean);
   if (attached.some((entry) => supportFamilyId(entry) === supportFamilyId(support))) return false;
   const combined = [...attached, support];
-  if (!supportPackageRequirementsAreMet(skill, combined)) return false;
+  if (!supportRequirementFacts(support).every((fact) =>
+    fulfilledMechanics.has(normalizeToken(fact?.mechanic))
+      || supportPackageSuppliesMechanic(skill, combined, normalizeToken(fact?.mechanic)))) return false;
   const prevented = new Set(combined.flatMap((entry) => hardSupportedSkillFacts(entry)
     .filter((fact) => normalizeToken(fact?.relation) === 'prevents').flatMap(factMechanics)));
   if (!prevented.size) return true;
@@ -2717,6 +3092,7 @@ function optionalSupportPairIsCompatibleV3(skill, support, attachedSupports, cat
 function attachOptionalOptimizerV3(catalog, selected, assignments, offenseObligations, requiredResolution) {
   const candidates = eligibleOptionalOptimizersV3(catalog, selected, assignments, offenseObligations, requiredResolution);
   const selectedOptimizers = [];
+  const fulfilledMechanics = new Set(offenseObligations.map((entry) => normalizeToken(entry.mechanics?.[0])));
   for (const candidate of selected) {
     const assignment = assignments.find((entry) => entry.skillEntityId === candidate.entity.id);
     const skillCandidates = candidates.filter((entry) => entry.candidate.entity.id === candidate.entity.id);
@@ -2727,13 +3103,18 @@ function attachOptionalOptimizerV3(catalog, selected, assignments, offenseObliga
       // Confidence decay is the existing optimizer semantic band: never descend
       // from the strongest application/effect/duration/payoff lane merely to fill space.
       if (Math.floor(chosen.priority / 100) !== topSemanticBand) break;
-      if (!optionalSupportPairIsCompatibleV3(candidate.entity, chosen.support, assignment.supports, catalog)) continue;
+      if (chosen.role === 'POST_FULFILLMENT_PAYOFF'
+        && selectedOptimizers.some((entry) => entry.role === 'POST_FULFILLMENT_PAYOFF')) continue;
+      if (!optionalSupportPairIsCompatibleV3(candidate.entity, chosen.support, assignment.supports, catalog, fulfilledMechanics)) continue;
       assignment.supports.push({
         entityId: chosen.support.id, sourceId: chosen.support.source_id, name: chosen.support.name,
         contentType: chosen.support.content_type, familyId: supportFamilyId(chosen.support),
         familyName: chosen.support?.support_family?.name || chosen.support.name,
         tier: supportTier(chosen.support) || null, availability: supportAvailability(chosen.support),
-        assignedRole: 'OPTIONAL_OFFENSE_OPTIMIZER', fulfilledObligations: [], suppliedTargets: [], prerequisiteMechanics: []
+        assignedRole: chosen.role, fulfilledObligations: [], suppliedTargets: chosen.role === 'POST_FULFILLMENT_PAYOFF'
+          ? [{ targetId: `payoff:${chosen.offenseId}`, targetKind: 'payoff', obligationId: null,
+            relation: 'requires', confidence: 'strong', mechanic: chosen.offenseId }]
+          : [], prerequisiteMechanics: []
       });
       selectedOptimizers.push(chosen);
     }
@@ -2757,6 +3138,9 @@ function assignSupportPackagesV3(catalog, winner, offenseObligations) {
   const unresolvedOffenseIds = new Set(offenseObligations
     .map((obligation) => obligation.id)
     .filter((id) => !alreadyFulfilled.has(id)));
+  for (const candidate of selected.filter((entry) => asArray(entry.preassignedSupportIds).length)) {
+    for (const proof of asArray(candidate.fulfilled)) unresolvedOffenseIds.add(proof.obligationId);
+  }
   const demandTargets = [
     ...asArray(winner.unresolvedDependencies).map((target) => ({
       ...target,
@@ -2768,13 +3152,16 @@ function assignSupportPackagesV3(catalog, winner, offenseObligations) {
     }))
   ];
   const index = supportIndexForCatalog(catalog);
-  const packagesBySkill = selected.map((candidate) => enumerateSupportPackagesForSkill(
-    candidate,
-    index,
-    offenseObligations,
-    unresolvedOffenseIds,
-    demandTargets
-  ));
+  const packagesBySkill = selected.map((candidate) => {
+    const externalMechanics = new Set(asArray(winner.synergyEdges)
+      .filter((edge) => edge.toEntityId === candidate.entity.id)
+      .map((edge) => normalizeToken(edge.mechanic)));
+    const requiredIds = new Set(asArray(candidate.preassignedSupportIds));
+    return enumerateSupportPackagesForSkill(
+      candidate, index, offenseObligations, unresolvedOffenseIds, demandTargets, externalMechanics
+    ).filter((entry) => !requiredIds.size || [...requiredIds].every((id) =>
+      entry.supports.some((support) => support.id === id)));
+  });
   const combinations = [];
   const visit = (position, chosen, usedFamilies) => {
     if (position >= packagesBySkill.length) {
@@ -2841,6 +3228,7 @@ function assignSupportPackagesV3(catalog, winner, offenseObligations) {
   const requiredResolution = {
     ...winnerCombination,
     assignedSupportCount: winnerCombination.supportCount,
+    activePayoffSelected: (winner.postFulfillmentPayoffCount || 0) > 0,
     requiredConstructionComplete: demandTargets.every((target) =>
       winnerCombination.resolvedDemands.some((resolved) => supportDemandKey(resolved) === supportDemandKey(target)))
   };
@@ -2999,19 +3387,23 @@ function selectRichnessSkillPackages(shortlist, winner, recommendationTier, sele
   if (recommendationTier === 'FALLBACK' || core.length >= MAX_DISPLAYED_SKILLS) return [];
   const usedIds = new Set(core.map((candidate) => candidate.entity.id));
   const usedSignatures = new Set([skillChoiceSignature(winner)]);
-  const coreUniqueId = winner?.primary?.coreUnique?.id || null;
+  const providerSetKey = (entry) => dedupeCoreProviders(entry?.requiredProviders || [
+    ...rawProvidersForCandidate(entry?.primary), ...rawProvidersForCandidate(entry?.supporting)
+  ]).map(providerIdentity).sort().join('|');
+  const winnerProviderSet = providerSetKey(winner);
   const pool = shortlist.filter((entry) => !entry.supporting && !usedIds.has(entry.primary.entity.id)
-    // A required unique is global equipment state: alternates must use exactly
-    // the bridge already chosen by the core package (or no unique at all).
-    && (entry.primary?.coreUnique?.id || null) === coreUniqueId);
+    // Required providers are global equipment state. Alternates must work with
+    // exactly that canonical construction, rather than silently swapping gear.
+    && providerSetKey(entry) === winnerProviderSet);
+  const providerSafePool = pool;
   const output = [];
-  while (output.length + core.length < MAX_DISPLAYED_SKILLS && pool.length) {
+  while (output.length + core.length < MAX_DISPLAYED_SKILLS && providerSafePool.length) {
     // Novel mechanics/delivery are preferred, but never required. Seeded order
     // remains the final tie-break so equivalent top-band choices retain variation.
-    pool.sort((a, b) => Number(usedSignatures.has(skillChoiceSignature(a))) - Number(usedSignatures.has(skillChoiceSignature(b)))
+    providerSafePool.sort((a, b) => Number(usedSignatures.has(skillChoiceSignature(a))) - Number(usedSignatures.has(skillChoiceSignature(b)))
       || stableHash32(`${selectionSeed}:rich-skill:${output.length}:${a.primary.entity.id}`)
         - stableHash32(`${selectionSeed}:rich-skill:${output.length}:${b.primary.entity.id}`));
-    const chosen = pool.shift();
+    const chosen = providerSafePool.shift();
     output.push(chosen);
     usedSignatures.add(skillChoiceSignature(chosen));
   }
@@ -3062,30 +3454,45 @@ function selectRecommendationPackageV3(catalog, snapshot = {}, options = {}) {
   const bridgePackages = tierAnalysis.bridges
     .map((entry) => evaluateSkillPackage(entry.candidate, null, offenseObligations))
     .filter(Boolean);
-  const uniqueBridges = tierAnalysis.direct.length ? [] : offenseObligations.flatMap((obligation) =>
+  const materializedBridgePackages = tierAnalysis.bridges
+    .map((entry) => materializeSupportBridgePackage(entry, offenseObligations))
+    .filter(Boolean);
+  const uniqueBridges = offenseObligations.flatMap((obligation) =>
     uniqueCoreBridgeCandidates(catalog, tierAnalysis.legal, obligation, snapshot));
   const uniqueBridgePackages = uniqueBridges.map((entry) => evaluateSkillPackage(entry.candidate, null, offenseObligations))
     .filter(Boolean);
   const supportChainPackages = tierAnalysis.supportChains
     .map((entry) => evaluateSkillPackage(entry.candidate, null, offenseObligations))
     .filter(Boolean);
-  // Tier choice is lexicographic, not a score bonus: lower tiers are never
-  // present in the ranking when a simpler solution exists.
-  const recommendationTier = directPackages.length
-    ? 'DIRECT'
-    : (bridgePackages.length || uniqueBridgePackages.length) ? 'ONE_BRIDGE'
-      : supportChainPackages.length ? 'SUPPORT_CHAIN' : 'FALLBACK';
-  const rankedPackages = recommendationTier === 'DIRECT'
-    ? buildRankedSkillPackages(tierAnalysis.direct, offenseObligations).filter((entry) => !entry.supporting)
-    : ['ONE_BRIDGE', 'SUPPORT_CHAIN'].includes(recommendationTier)
-      ? (recommendationTier === 'ONE_BRIDGE' ? [...bridgePackages, ...uniqueBridgePackages] : supportChainPackages).sort((a, b) =>
-        Number(packageConstructionComplete(b, offenseObligations)) - Number(packageConstructionComplete(a, offenseObligations))
-        ||
-        (b.primary.weaponRelationship?.rank || 0) - (a.primary.weaponRelationship?.rank || 0)
-        || b.score - a.score || String(a.id).localeCompare(String(b.id)))
-      : buildRankedSkillPackages(viablePool, offenseObligations);
+  const secondarySupportBundlePackages = discoverSecondarySupportBundlePackages(
+    catalog, viablePool, offenseObligations
+  );
+  const activePayoffPackages = discoverPostFulfillmentActivePackages(
+    [...directPackages, ...materializedBridgePackages], viablePool, offenseObligations
+  );
+  const completeCompetitive = [...directPackages, ...bridgePackages, ...materializedBridgePackages,
+    ...uniqueBridgePackages, ...supportChainPackages,
+    ...secondarySupportBundlePackages, ...activePayoffPackages]
+    .filter((candidate) => packageConstructionComplete(candidate, offenseObligations));
+  const rankedPackages = completeCompetitive.length
+    ? sortCompetitivePackages(completeCompetitive, offenseObligations)
+    : sortCompetitivePackages([...bridgePackages, ...uniqueBridgePackages, ...supportChainPackages].length
+      ? [...bridgePackages, ...uniqueBridgePackages, ...supportChainPackages]
+      : buildRankedSkillPackages(viablePool, offenseObligations), offenseObligations);
   const { winner, shortlist, qualityBand } = choosePackageCandidate(rankedPackages, options);
+  let recommendationTier = winner?.primary?.coreUnique || winner?.primary?.uniqueBridgeProof || winner?.primary?.accessBridge
+    || winner?.primary?.coreProvider || winner?.supporting?.coreProvider ? 'ONE_BRIDGE'
+    : secondarySupportBundlePackages.some((entry) => entry.id === winner?.id) ? 'SECONDARY_SUPPORT_BUNDLE'
+      : activePayoffPackages.some((entry) => entry.id === winner?.id) ? 'POST_FULFILLMENT_PAYOFF'
+      : supportChainPackages.some((entry) => entry.id === winner?.id) ? 'SUPPORT_CHAIN'
+      : directPackages.some((entry) => entry.id === winner?.id) ? 'DIRECT' : 'FALLBACK';
   const supportResolution = assignSupportPackagesV3(catalog, winner, offenseObligations);
+  if ((supportResolution.assignedRequiredSupportCount > 0 || supportResolution.supportEdges.some((edge) => edge.targetKind === 'offense'))
+    && recommendationTier === 'FALLBACK') {
+    recommendationTier = supportResolution.assignedRequiredSupportCount > 1 ? 'SUPPORT_CHAIN' : 'ONE_BRIDGE';
+  }
+  if (recommendationTier === 'FALLBACK' && asArray(winner?.carriers)
+    .some((proof) => proof.completionType === 'support')) recommendationTier = 'ONE_BRIDGE';
   const coreSelectedCandidates = [winner?.primary, winner?.supporting].filter(Boolean);
   // Package solving is complete above. Alternatives are appended only from that
   // winning tier's existing shortlist and cannot feed back into its score or class.
@@ -3167,6 +3574,7 @@ function selectRecommendationPackageV3(catalog, snapshot = {}, options = {}) {
     setupCosts: primary.setupCosts,
     delivery: primary.delivery,
     weaponRelationship: primary.weaponRelationship,
+    weaponAccess: primary.accessBridge,
     criticalAffinity: primary.criticalAffinity,
     supports: supportsFor(primary),
     score: primary.individualScore,
@@ -3201,16 +3609,46 @@ function selectRecommendationPackageV3(catalog, snapshot = {}, options = {}) {
   });
   const pieces = [primarySkill, supportingSkill, ...alternateSkills].filter(Boolean);
   const shortlistedPrimaryIds = new Set(shortlist.map((candidate) => candidate.primary.entity.id));
-  const solutionClass = recommendationTier === 'DIRECT' ? 'DIRECT_NATIVE'
+  const solutionClass = (primary?.accessBridge || primary?.coreProvider || supporting?.coreProvider) ? 'ACCESS_BRIDGE'
+    : recommendationTier === 'DIRECT' ? 'DIRECT_NATIVE'
     : recommendationTier === 'SUPPORT_CHAIN' ? 'MULTI_BRIDGE' : recommendationTier === 'ONE_BRIDGE' ? 'ONE_BRIDGE' : 'INCOMPLETE';
   const coreUnique = primary?.coreUnique ? {
     id: primary.coreUnique.source_id || primary.coreUnique.id, entityId: primary.coreUnique.id,
-    name: primary.coreUnique.name, required: true, coreSolver: true, packageRole: 'unique_bridge'
+    name: primary.coreUnique.name, providerType: 'unique', required: true, coreSolver: true,
+    packageRole: 'unique_bridge', satisfies: primary.uniqueBridgeProof?.obligationId,
+    slot: primary.coreUnique.compatibility?.equipment?.slot || null
   } : null;
-  const bridgePath = primary?.uniqueBridgeProof ? [{ type: 'unique', provider: primary.uniqueBridgeProof.providerName,
+  const accessProvider = primary?.accessBridge ? {
+    id: primary.accessBridge.provider.sourceId, name: primary.accessBridge.provider.name,
+    providerType: primary.accessBridge.provider.type, required: true, coreSolver: true,
+    packageRole: 'weapon_access', rolledWeapon: primary.accessBridge.rolledWeapon,
+    effectiveSkillFamily: primary.accessBridge.effectiveSkillFamily,
+    satisfies: `Access to ${primary.accessBridge.effectiveSkillFamily}`,
+    slot: primary.accessBridge.provider.slot || null
+  } : null;
+  const grantedSource = primary?.coreProvider || supporting?.coreProvider || null;
+  const grantedProvider = grantedSource ? {
+    id: grantedSource.sourceId, entityId: `unique:${grantedSource.sourceId}`,
+    name: grantedSource.name, providerType: grantedSource.type, required: true,
+    coreSolver: true, packageRole: 'granted_skill_provider',
+    grantedSkill: grantedSource.grantedSkill,
+    grantedSkillEntityId: grantedSource.grantedSkillEntityId,
+    satisfies: `Grants ${grantedSource.grantedSkill}`,
+    slot: grantedSource.slot || null
+  } : null;
+  const coreProviders = dedupeCoreProviders([accessProvider, grantedProvider, coreUnique].filter(Boolean));
+  const requiredCoreUnique = coreProviders.find((provider) => provider.providerType === 'unique') || null;
+  const bridgePath = [...(primary?.accessBridge ? [{ type: 'weapon_access', provider: accessProvider.name,
+    providerType: accessProvider.providerType, from: accessProvider.rolledWeapon,
+    to: accessProvider.effectiveSkillFamily }]
+    : []), ...(grantedProvider ? [{ type: 'granted_skill', provider: grantedProvider.name,
+      providerType: 'unique', relation: 'grants', to: grantedProvider.grantedSkill,
+      grantedSkillEntityId: grantedProvider.grantedSkillEntityId }]
+    : []), ...(primary?.uniqueBridgeProof ? [{ type: 'unique', bridgeKind: 'conversion', provider: primary.uniqueBridgeProof.providerName,
     relation: primary.uniqueBridgeProof.relation, from: primary.uniqueBridgeProof.sourceMechanic,
-    to: primary.uniqueBridgeProof.mechanic }] : supportResolution.supportEdges.filter((edge) => edge.targetKind === 'offense')
-    .map((edge) => ({ type: 'support', providerEntityId: edge.fromEntityId, relation: edge.relation, to: edge.mechanic }));
+    to: primary.uniqueBridgeProof.mechanic }]
+    : []), ...supportResolution.supportEdges.filter((edge) => edge.targetKind === 'offense')
+    .map((edge) => ({ type: 'support', providerEntityId: edge.fromEntityId, relation: edge.relation, to: edge.mechanic }))];
   const primarySourceEvidence = unique(asArray(primary?.entity?.facts)
     .filter((fact) => normalizeToken(fact?.scope) !== 'incoming'
       && ['has_property', 'inflicts', 'creates', 'provides', 'generates', 'fulfills', 'converts']
@@ -3229,7 +3667,10 @@ function selectRecommendationPackageV3(catalog, snapshot = {}, options = {}) {
     primarySkill: primarySkill ? { entityId: primarySkill.entityId, name: primarySkill.name,
       properties: unique([primary?.weaponRelationship?.family, ...asArray(primary?.delivery?.skillTypes)].map(normalizeToken)) } : null,
     sourceMechanics: unique(bridgePath.map((entry) => entry.from).filter(Boolean)),
-    primarySourceMechanics: unique(primarySourceEvidence.map((entry) => entry.mechanic)),
+    primarySourceMechanics: unique([
+      ...primarySourceEvidence.map((entry) => entry.mechanic),
+      ...(Number(primary?.criticalAffinity?.baseCritChance) > 5 ? ['critical_hits'] : [])
+    ]),
     primarySourceEvidence,
     bridgeMechanics: unique(bridgePath.flatMap((entry) => [entry.from, entry.to]).filter(Boolean)),
     setupMechanics: unique(asArray(winner?.synergyEdges).map((edge) => edge.mechanic)),
@@ -3237,7 +3678,7 @@ function selectRecommendationPackageV3(catalog, snapshot = {}, options = {}) {
       .filter((fact) => fact?.relation === 'consumes' && normalizeToken(fact?.consumption) !== 'required_input')
       .map((fact) => normalizeToken(fact?.mechanic)))),
     secondaryPurpose: supportingSkill?.assignedRole || null,
-    corePieces: [coreUnique, ...supportResolution.assignments.flatMap((assignment) => assignment.supports)
+    corePieces: [...coreProviders, ...supportResolution.assignments.flatMap((assignment) => assignment.supports)
       .filter((support) => support.assignedRole !== 'OPTIONAL_OFFENSE_OPTIMIZER')
       .map((support) => ({ id: support.sourceId || support.entityId, name: support.name, required: true,
         coreSolver: true, packageRole: 'support_bridge' }))].filter(Boolean)
@@ -3250,13 +3691,16 @@ function selectRecommendationPackageV3(catalog, snapshot = {}, options = {}) {
     context: model.context,
     obligations: model.obligations,
     solutionClass,
-    coreUnique,
+    coreUnique: requiredCoreUnique,
+    coreProviders,
     bridgePath,
     packageProfile,
     primarySkill,
     supportingSkill,
     pieces,
     packageScore: winner?.score ?? null,
+    rawPackageScore: winner?.rawScore ?? winner?.score ?? null,
+    adjustedSelectionScore: winner?.selectionScore ?? winner?.score ?? null,
     synergyEdges: asArray(winner?.synergyEdges),
     supportAssignments: displayAssignments,
     supportEdges: supportResolution.supportEdges,
@@ -3286,6 +3730,25 @@ function selectRecommendationPackageV3(catalog, snapshot = {}, options = {}) {
       evaluatedSupportPackages: supportResolution.evaluatedPackages,
       offenseCoverage,
       recommendationTier,
+      solutionKind: coreProviders.length || bridgePath.length ? 'bridged' : 'direct_native',
+      providerCount: coreProviders.length,
+      requiredUniqueCount: coreProviders.filter((provider) => provider.providerType === 'unique').length,
+      requiredSupportCount: supportResolution.assignedRequiredSupportCount,
+      bridgeCount: bridgePath.length,
+      complexityCost: winner?.complexityCost || 0,
+      rawPackageScore: winner?.rawScore ?? winner?.score ?? null,
+      adjustedSelectionScore: winner?.selectionScore ?? winner?.score ?? null,
+      completeProviderSet: coreProviders.map((provider) => ({ id: provider.id, name: provider.name,
+        providerType: provider.providerType, packageRole: provider.packageRole, slot: provider.slot || null })),
+      providerCompatibility: validateCoreProviderCompatibility(coreProviders),
+      competitiveCandidates: rankedPackages.slice(0, 25).map((candidate) => ({
+        primarySkill: candidate.primary.entity.name,
+        providers: (candidate.requiredProviders || []).map((provider) => provider.name),
+        complete: packageConstructionComplete(candidate, offenseObligations),
+        rawScore: candidate.rawScore ?? candidate.score,
+        complexityCost: candidate.complexityCost || 0,
+        adjustedSelectionScore: candidate.selectionScore ?? candidate.score
+      })),
       ...(recommendationTier === 'SUPPORT_CHAIN' ? {
         supportChain: tierAnalysis.supportChains.find((chain) =>
           chain.candidate.entity.id === primary?.entity.id)?.proof || null
@@ -3340,6 +3803,7 @@ export {
   PRIMARY_QUALITY_BAND,
   COMPANION_QUALITY_BAND,
   PACKAGE_QUALITY_BAND,
+  SOLUTION_COMPLEXITY,
   MAX_REQUIRED_SUPPORTS,
   MAX_OPTIMIZER_SUPPORTS,
   MAX_TOTAL_SUPPORTS,
@@ -3354,6 +3818,8 @@ export {
   isEquipmentCompatibleV3,
   isIndependentChaosEvidenceV3,
   isRecommendationContentAllowedV3,
+  dedupeCoreProviders,
+  validateCoreProviderCompatibility,
   mergeRecommendationGrantedSkillAccessV3,
   mergeRecommendationSkillCraftingV3,
   optimizerRoleV3,

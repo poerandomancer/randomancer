@@ -14,14 +14,15 @@ const WEAPON_FAMILIES = new Map([
   ['wand', new Set(['wand'])],
   ['sceptre', new Set(['sceptre'])],
   ['talisman', new Set(['talisman'])],
+  ['unarmed', new Set(['unarmed'])],
   ['mace', new Set(['mace'])]
 ]);
 const ONE_HANDED_WEAPONS = new Set(['sceptre', 'wand', 'spear', 'mace']);
 const OFF_HAND_WEAPONS = new Set(['shield', 'buckler', 'focus']);
 const UNIQUE_TIER = new Map([['PAYOFF_CONTEXT', 1], ['AFFINITY_AMPLIFICATION', 2],
   ['STRONG_SPECIALIZATION', 3], ['BUILD_DEFINING_CAPABILITY', 4]]);
-const GOOD_RELATIONS = new Set(['fulfills', 'inflicts', 'creates', 'provides', 'generates', 'converts', 'modifies', 'has_property']);
-const IMPACT = new Map([['fulfills', 8], ['inflicts', 8], ['creates', 8], ['provides', 7], ['generates', 7], ['converts', 7], ['has_property', 5], ['modifies', 4]]);
+const GOOD_RELATIONS = new Set(['fulfills', 'inflicts', 'creates', 'provides', 'generates', 'converts', 'modifies', 'has_property', 'requires', 'consumes']);
+const IMPACT = new Map([['fulfills', 8], ['inflicts', 8], ['creates', 8], ['provides', 7], ['generates', 7], ['converts', 7], ['requires', 6], ['consumes', 6], ['has_property', 5], ['modifies', 4]]);
 const PASSIVE_OFFENSE_ROLES = new Set(['primary_damage', 'setup_control', 'payoff', 'enabler']);
 
 const arr = (value) => Array.isArray(value) ? value : [];
@@ -52,7 +53,10 @@ function contextMechanics(catalog, snapshot, recommendationPackage) {
     // New packages expose their intentional plan. Entity-wide semantics remain
     // only as a compatibility boundary for old snapshots.
     package: new Set(profileMechanics || entities.flatMap(entityMechanics).filter((value) => value && !GENERIC.has(value))),
-    recommendationPackage
+    recommendationPackage,
+    provenOffense: new Set(arr(recommendationPackage?.diagnostics?.offenseCoverage)
+      .filter((entry) => ['active_direct', 'support_assigned'].includes(token(entry?.state)))
+      .map((entry) => token(entry?.mechanic || String(entry?.obligationId || '').replace(/^offense:/, ''))))
   };
 }
 
@@ -143,11 +147,15 @@ function analyze(entity, snapshot, context) {
   const recommendationPackage = context.recommendationPackage;
   const sources = packageSourceMechanics(recommendationPackage);
   for (const fact of arr(entity.facts)) {
-    if (entity.content_type === 'passive' && !PASSIVE_OFFENSE_ROLES.has(token(fact?.offense_role))) continue;
+    const relation = token(fact?.relation);
+    const payoffRelation = ['requires', 'consumes'].includes(relation);
+    if (entity.content_type === 'passive' && !PASSIVE_OFFENSE_ROLES.has(token(fact?.offense_role))
+      && !(payoffRelation && context.provenOffense.has(token(fact?.mechanic)))) continue;
     if ((entity.content_type === 'passive' || entity.content_type === 'ascendancy_passive')
       && !factAppliesToPackage(fact, recommendationPackage, sources)) continue;
     const mechanic = token(fact?.relation === 'converts' ? fact.to : fact?.mechanic);
     if (!mechanic || GENERIC.has(mechanic) || !GOOD_RELATIONS.has(fact?.relation)) continue;
+    if (payoffRelation && !context.provenOffense.has(mechanic)) continue;
     if (context.offense.has('chaos') && mechanic === 'chaos'
       && !isIndependentChaosEvidenceV3(entity, fact)) continue;
     const kind = context.offense.has(mechanic) ? 'offense' : context.package.has(mechanic) ? 'skill_support' : '';
@@ -191,6 +199,13 @@ function packageSourceMechanics(recommendationPackage) {
   ].map(token)));
 }
 
+function packageProvesMechanic(recommendationPackage, mechanic) {
+  const target = token(mechanic);
+  return arr(recommendationPackage?.diagnostics?.offenseCoverage).some((entry) =>
+    ['active_direct', 'support_assigned'].includes(token(entry?.state))
+    && token(entry?.mechanic || String(entry?.obligationId || '').replace(/^offense:/, '')) === target);
+}
+
 const DELIVERY_GROUPS = {
   attack: new Set(['attack', 'attack_hit', 'melee', 'ranged']),
   spell: new Set(['spell', 'spell_hit']), minion: new Set(['minion']),
@@ -218,6 +233,9 @@ function factAppliesToPackage(fact, recommendationPackage, sources = packageSour
   if (conditionTarget === 'self'
     && !new Set(arr(recommendationPackage?.packageProfile?.selfStates).map(state)).has(condition)) return false;
   if (['self', 'player'].includes(target) && conditionTarget !== 'self') return false;
+  const requiredWeaponFamilies = arr(fact?.weaponFamilies ?? fact?.w).map(token);
+  if (requiredWeaponFamilies.length
+    && !requiredWeaponFamilies.includes(token(recommendationPackage?.packageProfile?.weapon))) return false;
   const delivery = token(fact?.delivery ?? fact?.d);
   if (delivery && !['skill', 'generic', 'generic_hit', 'hit'].includes(delivery)) {
     const properties = packageProperties(recommendationPackage);
@@ -226,6 +244,8 @@ function factAppliesToPackage(fact, recommendationPackage, sources = packageSour
   }
   const source = token(fact?.from ?? fact?.f ?? fact?.sourceMechanic);
   if (source && !sourceMechanicMatches(source, sources)) return false;
+  const requiredMechanics = arr(fact?.requires_any_mechanics ?? fact?.y).map(token).filter(Boolean);
+  if (requiredMechanics.length && !requiredMechanics.some((mechanic) => sourceMechanicMatches(mechanic, sources))) return false;
   return true;
 }
 
@@ -236,7 +256,11 @@ function analyzeUnique(entity, offense, recommendationPackage = null) {
   const compact = entity?.unique_offense_semantics?.[offenseId];
   if (compact?.tier === 'CONTRADICTION_PREVENTION') return null;
   const compactFacts = arr(compact?.facts);
+  const compactWeaponFamilies = uniq(compactFacts.flatMap((fact) => arr(fact?.w)).map(token));
+  if (compactWeaponFamilies.length
+    && !compactWeaponFamilies.includes(token(recommendationPackage?.packageProfile?.weapon))) return null;
   const matches = compactFacts.filter((fact) => isIndependentChaosEvidenceV3(entity, fact)
+    && (!['requires', 'consumes'].includes(token(fact?.r)) || packageProvesMechanic(recommendationPackage, fact?.m))
     && factAppliesToPackage(fact, recommendationPackage, sourceMechanics)
     && (token(fact.r) !== 'converts' || token(fact.s) === 'outgoing'))
     .map((fact) => ({ kind: 'offense', mechanic: fact.m || fact.t || offenseId,
@@ -249,6 +273,7 @@ function analyzeUnique(entity, offense, recommendationPackage = null) {
   if (!compact) for (const fact of arr(entity.facts)) {
     const relation = token(fact?.relation); const mechanic = token(relation === 'converts' ? fact?.to : fact?.mechanic);
     if (!mechanic || !offense.has(mechanic) || !GOOD_RELATIONS.has(relation)
+      || (['requires', 'consumes'].includes(relation) && !packageProvesMechanic(recommendationPackage, mechanic))
       || !isIndependentChaosEvidenceV3(entity, fact) || !factAppliesToPackage(fact, recommendationPackage, sourceMechanics)
       || (relation === 'converts' && (!sourceMechanicMatches(fact?.from, sourceMechanics)
         || token(fact?.scope) !== 'outgoing'))) continue;
@@ -383,33 +408,43 @@ function selectNonSkillRecommendations(catalog, snapshot = {}, recommendationPac
   const analyzed = arr(catalog?.entities).map((entity) => analyze(entity, snapshot, context)).filter(Boolean);
   const byType = (type) => analyzed.filter((candidate) => candidate.entity.content_type === type);
   const seed = options.selectionSeed ?? recommendationPackage?.selectionSeed ?? '';
-  const requiredUnique = recommendationPackage?.coreUnique ? [{
-    id: recommendationPackage.coreUnique.id, entityId: recommendationPackage.coreUnique.entityId, name: recommendationPackage.coreUnique.name,
-    required: true, coreSolver: true, packageRole: 'unique_bridge',
-    recommendationEvidence: { tier: 'BUILD_DEFINING_CAPABILITY', matches: recommendationPackage.bridgePath || [] }
-  }] : [];
+  const requiredUnique = arr(recommendationPackage?.coreProviders)
+    .filter((provider) => provider?.required && provider?.providerType === 'unique')
+    .map((provider) => ({
+      id: provider.id, entityId: provider.entityId, name: provider.name, itemType: provider.slot || null,
+      required: true, coreSolver: true, packageRole: provider.packageRole || 'unique_bridge',
+      recommendationEvidence: { tier: 'BUILD_DEFINING_CAPABILITY', matches: (recommendationPackage.bridgePath || [])
+        .filter((edge) => token(edge.provider) === token(provider.name)) }
+    }));
+  const requiredKeystones = arr(recommendationPackage?.coreProviders)
+    .filter((provider) => provider?.required && provider?.providerType === 'keystone')
+    .map((provider) => ({ id: provider.id, name: provider.name, required: true,
+      coreSolver: true, packageRole: provider.packageRole || 'weapon_access' }));
   const optionalUnique = selectUniqueRecommendation(catalog, snapshot, recommendationPackage, `${seed}:unique`)
     .filter((entry) => !requiredUnique.some((required) =>
       token(required.entityId || required.id) === token(entry.entityId || entry.id)));
-  const recommendedUniques = [...requiredUnique, ...optionalUnique].slice(0, 1);
+  // Required construction pieces outrank the historical one-item display cap.
+  const recommendedUniques = [...requiredUnique, ...optionalUnique.slice(0, Math.max(0, 1 - requiredUnique.length))];
   const canonicalIdentity = (entry) => {
     const resolved = arr(catalog?.entities).find((entity) => [entity.id, entity.source_id]
       .map(token).includes(token(entry?.entityId || entry?.id)));
     return token(resolved?.source_id || resolved?.id || entry?.entityId || entry?.id);
   };
   const usedUniqueIds = new Set(recommendedUniques.map(canonicalIdentity).filter(Boolean));
+  const passives = {
+    ascendancyNodes: choose(byType('ascendancy_passive'), 1, `${seed}:ascendancy`, false),
+    // Same-signature notables are useful alternative tree routes. The strong
+    // score band and locality/applicability gates, rather than complementarity,
+    // determine whether they are surfaced.
+    notables: choose(byType('passive'), 3, `${seed}:notable`, false)
+  };
+  if (requiredKeystones.length) passives.keystones = requiredKeystones;
   const result = {
     recommendedUniques,
     recommendedJewelryUniques: selectJewelryRecommendations(
       catalog, snapshot, recommendationPackage, `${seed}:jewelry`, usedUniqueIds
     ),
-    passives: {
-      ascendancyNodes: choose(byType('ascendancy_passive'), 1, `${seed}:ascendancy`, false),
-      // Same-signature notables are useful alternative tree routes. The strong
-      // score band and locality/applicability gates, rather than complementarity,
-      // determine whether they are surfaced.
-      notables: choose(byType('passive'), 3, `${seed}:notable`, false)
-    }
+    passives
   };
   return result;
 }

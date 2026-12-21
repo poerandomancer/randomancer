@@ -35,6 +35,30 @@ test('Poison-only non-skill semantics cannot establish Chaos relevance', () => {
     { ...snap, offenseList: ['Chaos'] }, pkg).recommendedUniques, []);
 });
 
+test('Thunderfist compact semantics retain Unarmed-only delivery', () => {
+  const semantics = JSON.parse(fs.readFileSync(new URL(
+    '../data/enriched/recommendation_unique_semantics_v3.json', import.meta.url
+  ))).byUniqueId['Thunderfist||Utility Wraps'].lightning;
+  assert.ok(semantics.facts.length > 0);
+  assert.ok(semantics.facts.some((entry) => entry.w?.includes('unarmed')));
+
+  const thunderfist = entity('thunderfist', 'unique', [], {
+    name: 'Thunderfist',
+    compatibility: { access: {}, equipment: { slot: 'Gloves', base: 'Utility Wraps' } },
+    unique_offense_semantics: { lightning: semantics }
+  });
+  const packageFor = (weapon) => ({ ...pkg, packageProfile: {
+    weapon, finalOffense: ['lightning'], sourceMechanics: ['lightning'],
+    primarySkill: { properties: [weapon, 'attack'] }
+  } });
+  const bow = selectNonSkillRecommendations(catalog([thunderfist]), {
+    weaponFamily: 'Bow', offenseSet: ['lightning']
+  }, packageFor('bow'));
+  assert.ok(!bow.recommendedUniques.some((entry) => entry.name === 'Thunderfist'));
+  // Gloves remain outside ordinary weapon-base unique matching; the core
+  // granted-skill provider lane is what surfaces Thunderfist for Unarmed.
+});
+
 test('owns ascendancy, excludes keystones, and enforces unique weapon family', () => {
   const result = selectNonSkillRecommendations(catalog([
     entity('invoker', 'ascendancy_passive', ['freeze'], { compatibility: { access: { ascendancy: 'Invoker' } } }),
@@ -179,7 +203,8 @@ test('stronger Bow and Quiver win neutrally while primary families beat fallback
   const wand = selectNonSkillRecommendations(catalog([
     semanticUnique('wand-primary', 'Wand', 'freeze', 'PAYOFF_CONTEXT', 101, [{ c: 'PAYOFF_CONTEXT', r: 'requires', m: 'freeze', k: 'item_fact' }]),
     semanticUnique('focus-fallback', 'Focus', 'freeze', 'BUILD_DEFINING_CAPABILITY', 450, [{ c: 'BUILD_DEFINING_CAPABILITY', r: 'inflicts', m: 'freeze', k: 'item_fact' }])
-  ]), { ...snap, weaponFamily: 'Wand' }, pkg);
+  ]), { ...snap, weaponFamily: 'Wand' }, { ...pkg,
+    diagnostics: { offenseCoverage: [{ obligationId: 'offense:freeze', mechanic: 'freeze', state: 'active_direct' }] } });
   assert.equal(wand.recommendedUniques[0].id, 'wand-primary');
 });
 
@@ -539,6 +564,37 @@ test('passive offense matching requires an explicitly offensive semantic role', 
   assert.deepEqual(result.passives.notables, []);
 });
 
+test('passive payoff requires package proof of the demanded rolled mechanic', () => {
+  const payoff = entity('heavy-stun-payoff', 'passive', [{
+    relation: 'requires', mechanic: 'heavy_stun', confidence: 'strong'
+  }]);
+  const snapshot = { ...snap, offenseList: ['Heavy Stun'] };
+  const unresolved = { ...pkg, packageProfile: { finalOffense: ['heavy_stun'] },
+    diagnostics: { offenseCoverage: [{ obligationId: 'offense:heavy_stun', mechanic: 'heavy_stun', state: 'carrier_only' }] } };
+  assert.deepEqual(selectNonSkillRecommendations(catalog([payoff]), snapshot, unresolved).passives.notables, []);
+  const proven = { ...unresolved,
+    diagnostics: { offenseCoverage: [{ obligationId: 'offense:heavy_stun', mechanic: 'heavy_stun', state: 'support_assigned' }] } };
+  assert.deepEqual(selectNonSkillRecommendations(catalog([payoff]), snapshot, proven).passives.notables
+    .map((entry) => entry.id), ['heavy-stun-payoff']);
+});
+
+test('passive one-step transformation requires a supplied source and matching delivery', () => {
+  const transform = entity('crit-spell-break', 'passive', [{
+    relation: 'inflicts', mechanic: 'armour_break', confidence: 'strong', offense_role: 'setup_control',
+    scope: 'outgoing', delivery: 'spell', requires_any_mechanics: ['critical_hits']
+  }], { passive_tree_starts: ['dex'] });
+  const snapshot = { ...snap, offenseList: ['Armour Break'] };
+  const pack = (properties, sources) => ({ ...pkg, packageProfile: {
+    finalOffense: ['armour_break'], primarySkill: { properties }, primarySourceMechanics: sources
+  } });
+  assert.deepEqual(selectNonSkillRecommendations(catalog([transform]), snapshot,
+    pack(['spell'], [])).passives.notables, []);
+  assert.deepEqual(selectNonSkillRecommendations(catalog([transform]), snapshot,
+    pack(['attack'], ['critical_hits'])).passives.notables, []);
+  assert.deepEqual(selectNonSkillRecommendations(catalog([transform]), snapshot,
+    pack(['spell'], ['critical_hits'])).passives.notables.map((entry) => entry.id), ['crit-spell-break']);
+});
+
 test('build card renders skill, unique, ascendancy, and notable tooltip content', async () => {
   globalThis.document = { readyState: 'loading', addEventListener() {} };
   globalThis.window = {
@@ -549,6 +605,7 @@ test('build card renders skill, unique, ascendancy, and notable tooltip content'
       ],
       passivesEnriched: { nodes: [
         { name: 'Cold Ascendancy', lines: ['Asc effect'] },
+        { name: 'Hollow Palm Technique', lines: ['You count as Dual Wielding while Unencumbered'] },
         { name: 'Cold Notable', lines: ['Notable effect'] }
       ] },
       uniques: [{ name: 'Cold Bow', base: 'Expert Bow', slot: 'Weapon', implicit_mods: ['Cold implicit'], explicit_mods: ['Freeze mod'] }]
@@ -565,19 +622,24 @@ test('build card renders skill, unique, ascendancy, and notable tooltip content'
     recommendedUniques: [{ id: 'cold-bow', name: 'Cold Bow', recommendationEvidence: {} }],
     passives: {
       ascendancyNodes: [{ id: 'asc', name: 'Cold Ascendancy', recommendationEvidence: {} }],
+      keystones: [{ id: 'hollow-palm', name: 'Hollow Palm Technique', required: true, coreSolver: true }],
       notables: [{ id: 'notable', name: 'Cold Notable', recommendationEvidence: {} }]
     }
   });
   const html = renderBuildCard(model, { face: BUILD_CARD_FACES.BACK });
   assert.match(html, /Unique Ideas[\s\S]*Cold Bow/);
   assert.match(html, /Ascendancy — [\s\S]*Cold Ascendancy/);
+  assert.match(html, /Keystone — [\s\S]*Hollow Palm Technique/);
+  assert.match(html, /data-tip-title="Hollow Palm Technique"[\s\S]*Keystone Passive[\s\S]*You count as Dual Wielding/);
+  assert.ok(html.indexOf('Cold Ascendancy') < html.indexOf('Hollow Palm Technique'));
+  assert.ok(html.indexOf('Hollow Palm Technique') < html.indexOf('Cold Notable'));
   assert.doesNotMatch(html, /Notable —/);
   assert.match(html, /Cold Notable/);
   assert.match(html, /Ice Skill[\s\S]*tabindex="0"|tabindex="0"[\s\S]*Ice Skill/);
   assert.doesNotMatch(html, /Primary|Supports:/);
   assert.match(html, /rc-skill-group__skill[\s\S]*Ice Skill[\s\S]*rc-skill-group__supports[\s\S]*Cold Support/);
   assert.match(html, /data-tip-title="Cold Support"[\s\S]*Support effect/);
-  for (const text of ['Expert Bow · Weapon', 'Cold implicit', 'Freeze mod', 'Ascendancy Passive', 'Asc effect', 'Notable Passive', 'Notable effect']) {
+  for (const text of ['Expert Bow · Weapon', 'Cold implicit', 'Freeze mod', 'Ascendancy Passive', 'Asc effect', 'Keystone Passive', 'Notable Passive', 'Notable effect']) {
     assert.match(html, new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
 });

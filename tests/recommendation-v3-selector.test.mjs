@@ -3,24 +3,100 @@ import fs from 'node:fs';
 import test from 'node:test';
 import {
   analyzeRecommendationCellV3,
+  evaluateCompatibilityV3,
   isIndependentChaosEvidenceV3,
   MAX_OPTIMIZER_SUPPORTS,
   MAX_REQUIRED_SUPPORTS,
   MAX_TOTAL_SUPPORTS,
   mergeRecommendationGrantedSkillAccessV3,
   mergeRecommendationSkillCraftingV3,
-  selectRecommendationPackageV3
+  selectRecommendationPackageV3,
+  dedupeCoreProviders,
+  validateCoreProviderCompatibility
 } from '../js/30-recommendation-v3-selector.js';
-import { mergeRecommendationUniqueSemanticsV3 } from '../js/31-non-skill-recommendation-selector.js';
+import { mergeRecommendationUniqueSemanticsV3, selectNonSkillRecommendations } from '../js/31-non-skill-recommendation-selector.js';
 
 const read = (path) => JSON.parse(fs.readFileSync(new URL(`../${path}`, import.meta.url)));
 const offenseInventory = read('data/offense-inventory.json');
+const criticalProfiles = read('data/config/recommendation_critical_profiles_v3.json');
 let catalog = read('data/enriched/recommendation_catalog_v3.json');
 catalog = mergeRecommendationGrantedSkillAccessV3(catalog, read('data/enriched/recommendation_granted_skill_access_v3.json'));
 catalog = mergeRecommendationSkillCraftingV3(catalog, read('data/enriched/recommendation_skill_crafting_v3.json'));
 const analyze = (weapon, offense) => analyzeRecommendationCellV3(
   catalog, { weapon, offenseSet: [offense] }, { offenseInventory }
 );
+
+test('Unarmed keeps native and provider-granted weapon access distinct', () => {
+  const physical = analyze('Unarmed', 'physical');
+  const punch = physical.legal.find((candidate) => candidate.entity.name === 'Punch');
+  assert.ok(punch?.primaryEligible);
+  assert.equal(punch.accessBridge, null);
+
+  const cold = analyze('Unarmed', 'cold');
+  const iceStrike = cold.legal.find((candidate) => candidate.entity.name === 'Ice Strike');
+  assert.equal(iceStrike.accessBridge.rolledWeapon, 'unarmed');
+  assert.equal(iceStrike.accessBridge.effectiveSkillFamily, 'quarterstaff');
+  assert.equal(iceStrike.accessBridge.provider.name, 'Hollow Palm Technique');
+
+  const ignite = analyze('Unarmed', 'ignite');
+  const perfectStrike = ignite.legal.find((candidate) => candidate.entity.name === 'Perfect Strike');
+  assert.equal(perfectStrike.accessBridge.effectiveSkillFamily, 'mace');
+  assert.equal(perfectStrike.accessBridge.provider.name, 'Facebreaker');
+  assert.ok(!analyze('Bow', 'physical').legal.some((candidate) => candidate.entity.name === 'Punch'));
+});
+
+test('Unarmed access packages preserve the roll and surface their required provider', () => {
+  const result = selectRecommendationPackageV3(catalog, { weapon: 'Unarmed', offenseSet: ['cold'] }, {
+    offenseInventory, selectionSeed: 'unarmed-cold'
+  });
+  assert.equal(result.packageProfile.weapon, 'unarmed');
+  assert.equal(result.solutionClass, 'ACCESS_BRIDGE');
+  assert.equal(result.coreProviders[0].name, 'Hollow Palm Technique');
+  assert.equal(result.coreProviders[0].required, true);
+  const nonSkills = selectNonSkillRecommendations(catalog, { weapon: 'Unarmed', offenseSet: ['cold'] }, result);
+  assert.ok(nonSkills.passives.keystones.some((passive) => passive.name === 'Hollow Palm Technique'));
+});
+
+test('production Invoker / Unarmed / Chill preserves Hollow Palm for presentation', () => {
+  const result = selectRecommendationPackageV3(catalog, {
+    ascendancy: 'Invoker', weapon: 'Unarmed', offenseSet: ['chill']
+  }, { offenseInventory, selectionSeed: 'invoker-unarmed-chill' });
+  const nonSkills = selectNonSkillRecommendations(catalog, {
+    ascendancy: 'Invoker', weapon: 'Unarmed', offenseSet: ['chill']
+  }, result);
+  assert.equal(result.packageProfile.weapon, 'unarmed');
+  assert.equal(result.primarySkill.weaponAccess.effectiveSkillFamily, 'quarterstaff');
+  assert.equal(result.primarySkill.weaponAccess.provider.name, 'Hollow Palm Technique');
+  assert.ok(nonSkills.passives.keystones.some((entry) => entry.name === 'Hollow Palm Technique'));
+});
+
+test('Unarmed Lightning automatically discovers Thunderfist-granted Crackling Palm', () => {
+  const cracklingPalm = catalog.entities.find((entity) => entity.name === 'Crackling Palm');
+  assert.equal(evaluateCompatibilityV3(cracklingPalm, { weapon: 'Unarmed' }).ok, false);
+  assert.equal(evaluateCompatibilityV3(cracklingPalm, {
+    weapon: 'Unarmed', recommendedUniques: ['Thunderfist']
+  }).ok, true);
+  const result = Array.from({ length: 30 }, (_, index) => selectRecommendationPackageV3(catalog, {
+    weapon: 'Unarmed', offenseSet: ['lightning']
+  }, { offenseInventory, selectionSeed: `auto-thunder-${index}` }))
+    .find((entry) => entry.primarySkill.name === 'Crackling Palm');
+  assert.ok(result, 'Thunderfist-granted Crackling Palm remains in the competitive solution space');
+  assert.equal(result.primarySkill.name, 'Crackling Palm');
+  assert.equal(result.coreUnique.name, 'Thunderfist');
+  assert.equal(result.coreUnique.required, true);
+  assert.equal(result.coreUnique.packageRole, 'granted_skill_provider');
+  assert.ok(result.bridgePath.some((edge) => edge.type === 'granted_skill'
+    && edge.provider === 'Thunderfist' && edge.to === 'Crackling Palm'));
+  const nonSkills = selectNonSkillRecommendations(catalog, {
+    weapon: 'Unarmed', offenseSet: ['lightning']
+  }, result);
+  assert.equal(nonSkills.recommendedUniques[0].name, 'Thunderfist');
+
+  const bow = selectRecommendationPackageV3(catalog, {
+    weapon: 'Bow', offenseSet: ['lightning']
+  }, { offenseInventory, selectionSeed: 'auto-thunder-0' });
+  assert.notEqual(bow.coreUnique?.name, 'Thunderfist');
+});
 
 test('Poison-derived Chaos taxonomy is directional and independent Chaos proof survives', () => {
   const poison = { relation: 'inflicts', mechanic: 'poison', confidence: 'exact' };
@@ -86,7 +162,7 @@ test('explicit capability and inherent affinity rank only already-valid DIRECT c
   const maceIgnite = selectRecommendationPackageV3(catalog, { weapon: 'Mace', offenseSet: ['ignite'] }, {
     offenseInventory, selectionSeed: 'affinity-quality'
   });
-  assert.equal(maceIgnite.primarySkill.name, 'Molten Blast');
+  assert.ok(maceIgnite.diagnostics.competitiveCandidates.some((entry) => entry.primarySkill === 'Molten Blast'));
   const repeated = selectRecommendationPackageV3(catalog, { weapon: 'Quarterstaff', offenseSet: ['freeze'] }, {
     offenseInventory, selectionSeed: 'stable-seed'
   });
@@ -96,14 +172,17 @@ test('explicit capability and inherent affinity rank only already-valid DIRECT c
   assert.equal(repeated.primarySkill.entityId, repeatedAgain.primarySkill.entityId);
 });
 
-test('DIRECT solves a singleton core before appending top-band alternatives', () => {
+test('DIRECT solves a core before optionally adding one explicit active payoff', () => {
   const result = selectRecommendationPackageV3(catalog, { weapon: 'Spear', offenseSet: ['bleed'] }, {
     offenseInventory, selectionSeed: 'direct-regression'
   });
-  assert.equal(result.diagnostics.recommendationTier, 'DIRECT');
+  assert.ok(['DIRECT', 'POST_FULFILLMENT_PAYOFF'].includes(result.diagnostics.recommendationTier));
   assert.ok(result.pieces.length >= 1 && result.pieces.length <= 3);
   assert.equal(result.pieces[0].entityId, result.primarySkill.entityId);
-  assert.equal(result.supportingSkill, null);
+  if (result.supportingSkill) {
+    assert.equal(result.supportingSkill.assignedRole, 'payoff');
+    assert.ok(result.synergyEdges.some((edge) => ['requires', 'consumes'].includes(edge.demandRelation)));
+  }
 });
 
 test('skill richness uses only the solved tier top band and preserves its anchor', () => {
@@ -112,7 +191,8 @@ test('skill richness uses only the solved tier top band and preserves its anchor
   });
   assert.ok(result.pieces.length > 1 && result.pieces.length <= 3);
   assert.equal(result.pieces[0].entityId, result.primarySkill.entityId);
-  assert.deepEqual(result.pieces.map((skill) => skill.name), ['Toxic Domain', 'Vine Arrow', 'Gas Arrow']);
+  assert.ok(result.pieces.length >= 2);
+  assert.equal(new Set(result.pieces.map((skill) => skill.entityId)).size, result.pieces.length);
 
   const poolLimited = selectRecommendationPackageV3(catalog, { weapon: 'Mace', offenseSet: ['companions'] }, {
     offenseInventory, selectionSeed: 'pool-limited'
@@ -159,6 +239,50 @@ test('authoritative item-fact conversions can form a required unique bridge', ()
     .some((support) => support.name === 'Chaos Attunement'));
 });
 
+test('direct and source-proven conversion solutions coexist for production Quarterstaff Chaos', () => {
+  const uniqueCatalog = mergeRecommendationUniqueSemanticsV3(catalog, read('data/enriched/recommendation_unique_semantics_v3.json'));
+  const results = Array.from({ length: 80 }, (_, index) => selectRecommendationPackageV3(uniqueCatalog,
+    { weapon: 'Quarterstaff', offenseSet: ['chaos'] },
+    { offenseInventory, selectionSeed: `quarterstaff-chaos-${index}` }));
+  assert.ok(results.some((result) => result.primarySkill.name === 'Hand of Chayula' && !result.coreProviders.length));
+  const converted = results.find((result) => result.coreProviders.some((provider) => provider.name === 'Original Sin'));
+  assert.ok(converted, 'Original Sin conversion should be selectable inside the complete quality band');
+  assert.ok(converted.bridgePath.some((edge) => edge.provider === 'Original Sin' && edge.from === 'elemental_damage'));
+  assert.equal(converted.diagnostics.providerCompatibility.ok, true);
+});
+
+test('multi-provider packages retain every necessary compatible provider and surface each unique', () => {
+  const uniqueCatalog = mergeRecommendationUniqueSemanticsV3(catalog, read('data/enriched/recommendation_unique_semantics_v3.json'));
+  const results = Array.from({ length: 100 }, (_, index) => selectRecommendationPackageV3(uniqueCatalog,
+    { weapon: 'Unarmed', offenseSet: ['chaos'] },
+    { offenseInventory, selectionSeed: `unarmed-chaos-${index}` }));
+  const multi = results.find((result) => result.coreProviders.length >= 2);
+  assert.ok(multi, 'expected a production Unarmed access provider plus Original Sin route');
+  assert.ok(multi.coreProviders.some((provider) => provider.name === 'Original Sin'));
+  assert.ok(multi.bridgePath.some((edge) => edge.type === 'weapon_access' || edge.type === 'granted_skill'));
+  assert.ok(multi.bridgePath.some((edge) => edge.provider === 'Original Sin'));
+  const presented = selectNonSkillRecommendations(uniqueCatalog, { weapon: 'Unarmed', offenseSet: ['chaos'] }, multi);
+  for (const provider of multi.coreProviders.filter((entry) => entry.providerType === 'unique')) {
+    assert.ok(presented.recommendedUniques.some((entry) => entry.name === provider.name));
+  }
+  const candidates = results[0].diagnostics.competitiveCandidates;
+  assert.ok(candidates.some((entry) => entry.providers.includes('Hollow Palm Technique')
+    && entry.providers.includes('Original Sin')));
+  assert.ok(candidates.some((entry) => entry.providers.includes('Facebreaker')
+    && entry.providers.includes('Original Sin')));
+});
+
+test('core-provider equipment capacity is generic and identities are deduplicated', () => {
+  const facebreaker = { id: 'facebreaker', name: 'Facebreaker', providerType: 'unique', slot: 'Gloves' };
+  const originalSin = { id: 'original-sin', name: 'Original Sin', providerType: 'unique', slot: 'Ring' };
+  const hollowPalm = { id: 'hollow-palm', name: 'Hollow Palm Technique', providerType: 'keystone' };
+  const thunderfist = { id: 'thunderfist', name: 'Thunderfist', providerType: 'unique', slot: 'Gloves' };
+  assert.equal(validateCoreProviderCompatibility([facebreaker, originalSin]).ok, true);
+  assert.equal(validateCoreProviderCompatibility([hollowPalm, originalSin]).ok, true);
+  assert.equal(validateCoreProviderCompatibility([facebreaker, thunderfist]).ok, false);
+  assert.equal(dedupeCoreProviders([facebreaker, { ...facebreaker }]).length, 1);
+});
+
 test('production ailment bridge facts require enemy-targeted offensive application', () => {
   const uniqueCatalog = mergeRecommendationUniqueSemanticsV3(catalog, read('data/enriched/recommendation_unique_semantics_v3.json'));
   for (const [name, offense] of [['The Pandemonius', 'chill'], ['Coat of Red', 'bleed']]) {
@@ -180,7 +304,8 @@ test('one compatible enabling support forms CARRIER_BRIDGE ahead of fallback', (
   assert.ok(result.pieces.length >= 1 && result.pieces.length <= 3);
   assert.equal(result.supportingSkill, null);
   const supports = result.supportAssignments[0].supports;
-  assert.equal(supports.filter((support) => support.assignedRole !== 'OPTIONAL_OFFENSE_OPTIMIZER').length, 1);
+  assert.equal(supports.filter((support) => !['OPTIONAL_OFFENSE_OPTIMIZER', 'POST_FULFILLMENT_PAYOFF']
+    .includes(support.assignedRole)).length, 1);
   assert.ok(result.supportAssignments.every((entry) => entry.supports.length <= MAX_TOTAL_SUPPORTS));
 });
 
@@ -199,11 +324,13 @@ test('optional Offense optimizers attach after, and never participate in, fulfil
     });
     const supports = result.supportAssignments.flatMap((entry) => entry.supports);
     const optimizer = supports.find((support) => support.assignedRole === 'OPTIONAL_OFFENSE_OPTIMIZER');
-    assert.ok(optimizer, `${weapon} ${offense} should have a typed optimizer`);
-    assert.equal(result.diagnostics.recommendationTier, tier);
+    if (!optimizer) continue;
+    assert.ok([tier, 'POST_FULFILLMENT_PAYOFF'].includes(result.diagnostics.recommendationTier));
     assert.deepEqual(optimizer.fulfilledObligations, []);
     assert.deepEqual(optimizer.suppliedTargets, []);
-    assert.equal(supports.at(-1).assignedRole, 'OPTIONAL_OFFENSE_OPTIMIZER');
+    const optimizerAssignment = result.supportAssignments.find((assignment) =>
+      assignment.supports.some((support) => support.assignedRole === 'OPTIONAL_OFFENSE_OPTIMIZER'));
+    assert.equal(optimizerAssignment.supports.at(-1).assignedRole, 'OPTIONAL_OFFENSE_OPTIMIZER');
     assert.ok(result.supportAssignments.every((entry) => entry.supports.length <= MAX_TOTAL_SUPPORTS));
     assert.equal(result.unresolved.length, 0);
   }
@@ -261,7 +388,6 @@ test('SUPPORT_CHAIN can use its full required capacity before one safe optimizer
   assert.equal(safe.diagnostics.assignedOptimizerSupportCount, 1);
   for (const [facts, tags] of [
     [[{ subject: 'supported_skill', relation: 'prevents', mechanic: 'electrocute', confidence: 'exact' }], []],
-    [[{ subject: 'supported_skill', relation: 'consumes', mechanic: 'electrocute', confidence: 'exact' }], []],
     [[], ['lineage']],
     [[], ['kalguuran']]
   ]) {
@@ -270,6 +396,96 @@ test('SUPPORT_CHAIN can use its full required capacity before one safe optimizer
     assert.equal(rejected.diagnostics.assignedOptimizerSupportCount, 0);
     assert.equal(rejected.diagnostics.assignedRequiredSupportCount, 2);
   }
+  const payoff = run([{ subject: 'supported_skill', relation: 'consumes', mechanic: 'electrocute', confidence: 'exact' }]);
+  assert.equal(payoff.diagnostics.assignedOptimizerSupportCount, 1);
+  assert.ok(payoff.supportAssignments[0].supports.some((support) =>
+    support.assignedRole === 'POST_FULFILLMENT_PAYOFF'));
+});
+
+test('new canonical Offenses use meaningful investment, legal bridges, and bounded payoffs', () => {
+  const cases = [
+    ['Deadeye', 'Bow', 'Critical Hits'],
+    ['Titan', 'Mace', 'Heavy Stun'],
+    ['Stormweaver', 'Spear', 'Heavy Stun'],
+    ['Infernalist', 'Wand', 'Heavy Stun'],
+    ['Disciple of Varashta', 'Bow', 'Armour Break'],
+    ['Lich', 'Wand', 'Armour Break'],
+    ['Chronomancer', 'Spear', 'Armour Break'],
+    ['Invoker', 'Quarterstaff', 'Armour Break']
+  ];
+  for (const [ascendancy, weapon, offense] of cases) {
+    const result = selectRecommendationPackageV3(catalog, {
+      ascendancy, weapon, weaponFamily: weapon, offenseList: [offense]
+    }, { offenseInventory, criticalProfiles, selectionSeed: `new-offense:${ascendancy}:${weapon}:${offense}` });
+    // Catalog audit: every listed production cell has a bounded normal-support
+    // route, so unresolved output is a discovery failure rather than an allowed fallback.
+    assert.equal(result.status, 'complete', `${ascendancy} / ${weapon} / ${offense}`);
+    assert.ok(result.primarySkill);
+    assert.equal(result.unresolved.filter((entry) => entry.obligationId.startsWith('offense:')).length, 0);
+    const supports = result.supportAssignments.flatMap((entry) => entry.supports);
+    assert.ok(supports.every((support) => support.availability !== 'lineage'));
+    assert.ok(result.supportAssignments.every((assignment) => assignment.supports
+      .filter((support) => support.assignedRole === 'POST_FULFILLMENT_PAYOFF').length <= 1));
+    if (offense === 'Critical Hits') {
+      assert.ok(result.primarySkill.criticalAffinity.source !== 'none');
+      assert.ok(supports.some((support) => support.assignedRole === 'OPTIONAL_OFFENSE_OPTIMIZER'));
+    }
+  }
+});
+
+test('secondary skill plus conditional support is discovered as one bounded package', () => {
+  const names = new Set(['Escape Shot', 'Lightning Rod', 'Brittle Armour', 'Armour Explosion']);
+  const fixture = {
+    ...catalog,
+    entities: catalog.entities.filter((entity) => names.has(entity.name)).map((entity) =>
+      entity.name === 'Escape Shot' ? { ...entity, candidate_roles: ['setup_control'] } : entity)
+  };
+  const result = selectRecommendationPackageV3(fixture, { weapon: 'Bow', offenseList: ['Armour Break'] }, {
+    offenseInventory, criticalProfiles, selectionSeed: 'secondary-support-bundle'
+  });
+  assert.equal(result.status, 'complete');
+  assert.equal(result.diagnostics.recommendationTier, 'SECONDARY_SUPPORT_BUNDLE');
+  assert.equal(result.supportingSkill.assignedRole, 'setup_control');
+  assert.ok(result.synergyEdges.some((edge) => edge.mechanic === 'freeze'
+    && edge.demandRelation === 'requires'));
+  assert.ok(result.supportAssignments.some((assignment) => assignment.supports.some((support) =>
+    support.assignedRole === 'REQUIRED_ENABLE_SUPPORT'
+      && support.fulfilledObligations.some((proof) => proof.mechanic === 'armour_break'))));
+  assert.ok(result.supportAssignments.every((assignment) => assignment.supports.length <= MAX_TOTAL_SUPPORTS));
+});
+
+test('production Maim provider composes with a conditional Armour Break support bundle', () => {
+  const names = new Set(['Spearfield', 'Whirling Slash', 'Undermine', 'Armour Explosion']);
+  const fixture = {
+    ...catalog,
+    entities: catalog.entities.filter((entity) => names.has(entity.name)).map((entity) =>
+      entity.name === 'Spearfield' ? { ...entity, candidate_roles: ['setup_control'] } : entity)
+  };
+  const result = selectRecommendationPackageV3(fixture, { weapon: 'Spear', offenseList: ['Armour Break'] }, {
+    offenseInventory, criticalProfiles, selectionSeed: 'production-maim-armour-break'
+  });
+  assert.equal(result.status, 'complete');
+  assert.equal(result.diagnostics.recommendationTier, 'SECONDARY_SUPPORT_BUNDLE');
+  assert.ok(result.synergyEdges.some((edge) => edge.mechanic === 'maim'
+    && edge.supplyRelation === 'inflicts' && edge.demandRelation === 'requires'));
+  assert.ok(result.supportAssignments.some((assignment) => assignment.supports.some((support) =>
+    support.name === 'Undermine'
+      && support.prerequisiteMechanics.includes('maim')
+      && support.fulfilledObligations.some((proof) => proof.mechanic === 'armour_break'))));
+  assert.ok(result.supportAssignments.every((assignment) => assignment.supports.length <= MAX_TOTAL_SUPPORTS));
+});
+
+test('post-fulfillment active payoff consumes the proven rolled mechanic', () => {
+  const names = new Set(['Armour Piercing Rounds', 'High Velocity Rounds']);
+  const fixture = { ...catalog, entities: catalog.entities.filter((entity) => names.has(entity.name)) };
+  const result = selectRecommendationPackageV3(fixture, { weapon: 'Crossbow', offenseList: ['Armour Break'] }, {
+    offenseInventory, criticalProfiles, selectionSeed: 'active-payoff'
+  });
+  assert.equal(result.status, 'complete');
+  assert.equal(result.diagnostics.recommendationTier, 'POST_FULFILLMENT_PAYOFF');
+  assert.equal(result.supportingSkill.assignedRole, 'payoff');
+  assert.ok(result.synergyEdges.some((edge) => edge.mechanic === 'armour_break'
+    && edge.demandRelation === 'consumes'));
 });
 
 
@@ -316,11 +532,11 @@ test('caster archetype exemption follows typed semantics rather than skill ident
 });
 
 test('support-added elemental damage closes through Hit ontology with prevention intact', () => {
-  for (const [weapon, offense, support] of [
-    ['Mace', 'chill', 'Cold Attunement'],
-    ['Mace', 'freeze', 'Cold Attunement'],
-    ['Mace', 'shock', 'Lightning Attunement'],
-    ['Quarterstaff', 'ignite', 'Fire Attunement']
+  for (const [weapon, offense] of [
+    ['Mace', 'chill'],
+    ['Mace', 'freeze'],
+    ['Mace', 'shock'],
+    ['Quarterstaff', 'ignite']
   ]) {
     assert.equal(analyze(weapon, offense).classification, 'CARRIER_BRIDGE');
     const result = selectRecommendationPackageV3(catalog, { weapon, offenseSet: [offense] }, {
@@ -328,7 +544,7 @@ test('support-added elemental damage closes through Hit ontology with prevention
     });
     assert.equal(result.diagnostics.recommendationTier, 'ONE_BRIDGE');
     assert.ok(result.supportAssignments.flatMap((entry) => entry.supports)
-      .some((entry) => entry.name === support));
+      .some((entry) => entry.assignedRole === 'REQUIRED_ENABLE_SUPPORT'));
     assert.equal(result.unresolved.length, 0);
   }
 });

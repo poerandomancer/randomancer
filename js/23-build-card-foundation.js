@@ -4,7 +4,7 @@ import { getClassIconPath } from './ascendancy-visuals.js';
 
 const CARD_TYPE_BUILD = 'build';
 const BUILD_CARD_FACES = Object.freeze({ FRONT: 'front', BACK: 'back' });
-const TOOLTIP_KEYS = new Set(['ACTIVE_SKILL', 'SUPPORT', 'UNIQUE', 'ASCENDANCY_PASSIVE', 'NOTABLE']);
+const TOOLTIP_KEYS = new Set(['ACTIVE_SKILL', 'SUPPORT', 'UNIQUE', 'ASCENDANCY_PASSIVE', 'KEYSTONE', 'NOTABLE']);
 const mountedCards = new WeakMap();
 
 let tooltipEl = null;
@@ -122,9 +122,22 @@ function formatRequirements(requirements) {
   return parts.length ? `Requires: ${parts.join(', ')}` : '';
 }
 
+function getBuildCardUniqueNames(snapshot) {
+  const snap = snapshot && typeof snapshot === 'object' ? snapshot : {};
+  return [
+    ...arrify(snap.recommendedUniques).slice(0, 1),
+    ...arrify(snap.recommendedJewelryUniques).slice(0, 2)
+  ]
+    .map((entry) => typeof entry === 'string' ? entry : entry?.name)
+    .map((name) => String(name || '').trim())
+    .filter(Boolean)
+    .slice(0, 3);
+}
+
 function getUniqueTooltipPayload(name) {
   const items = getUniqueSourceCollection();
   const found = items.find((entry) => entry?.name === name || entry?.base_item?.display_name === name || entry?.source?.label === name);
+  if (!found) return null;
   const base = found?.base || found?.base_item?.display_name || '';
   const slot = found?.slot || found?.base_item?.slot || '';
   const implicit = found?.implicit_mods || found?.implicit || [];
@@ -183,24 +196,33 @@ function deriveBuildCardModel(snapshot) {
   );
   const skills = skillItems(snap.recommendedSkills);
 
-  const uniques = [...(snap.recommendedUniques || []).slice(0, 1), ...(snap.recommendedJewelryUniques || []).slice(0, 2)]
-    .map((entry) => typeof entry === 'string' ? entry : entry?.name)
-    .filter(Boolean)
-    .slice(0, 3)
-    .map((name) => {
-      const tipPayload = getUniqueTooltipPayload(name);
-      const tipLines = [tipPayload.meta, tipPayload.requirements, ...tipPayload.flavour, ...tipPayload.modifiers].filter(Boolean);
-      return item(name, { slotKey: 'UNIQUE', tipLines, tipPayload });
-    });
+  const uniques = getBuildCardUniqueNames(snap).map((name) => {
+    const tipPayload = getUniqueTooltipPayload(name);
+    const tipLines = tipPayload
+      ? [tipPayload.meta, tipPayload.requirements, ...tipPayload.flavour, ...tipPayload.modifiers].filter(Boolean)
+      : [];
+    return item(name, { slotKey: 'UNIQUE', tipLines, tipPayload });
+  });
 
   const passives = snap.passives && typeof snap.passives === 'object' ? snap.passives : {};
+  const ascendancyIdeas = (passives.ascendancyNodes || []).slice(0, 1).map((entry) => item(entry?.name, {
+    prefix: 'Ascendancy',
+    slotKey: 'ASCENDANCY_PASSIVE',
+    tipLines: ['Ascendancy Passive', ...getPassiveDescription(entry)]
+  }));
+  // Required providers take precedence over optional notables. Four entries
+  // retains the established card density, while never truncating keystones if
+  // a future package legitimately requires more than the remaining slots.
+  const keystoneIdeas = (passives.keystones || []).map((entry) => item(entry?.name, {
+    prefix: 'Keystone',
+    slotKey: 'KEYSTONE',
+    tipLines: ['Keystone Passive', ...getPassiveDescription(entry)]
+  }));
+  const optionalNotableSlots = Math.max(0, 4 - ascendancyIdeas.length - keystoneIdeas.length);
   const passiveIdeas = [
-    ...(passives.ascendancyNodes || []).slice(0, 1).map((entry) => item(entry?.name, {
-      prefix: 'Ascendancy',
-      slotKey: 'ASCENDANCY_PASSIVE',
-      tipLines: ['Ascendancy Passive', ...getPassiveDescription(entry)]
-    })),
-    ...(passives.notables || []).slice(0, 3).map((entry) => item(entry?.name, {
+    ...ascendancyIdeas,
+    ...keystoneIdeas,
+    ...(passives.notables || []).slice(0, optionalNotableSlots).map((entry) => item(entry?.name, {
       slotKey: 'NOTABLE',
       tipLines: ['Notable Passive', ...getPassiveDescription(entry)]
     }))
@@ -294,7 +316,7 @@ function renderFlipCta(isBack = false) {
   const label = isBack ? 'Return to Build' : 'Flip card for Build Ideas';
   return `
     <button type="button" class="rc-card__flip-cta${isBack ? ' rc-card__flip-cta--back' : ''}" data-card-action="flip" aria-label="${escapeHtml(label)}">
-      <span class="rc-card__flip-primary"><span class="rc-card__flip-arrow" aria-hidden="true">↻</span> ${isBack ? 'Return to Build' : 'FLIP CARD FOR BUILD IDEAS'}</span>
+      <span class="rc-card__flip-primary"><span class="rc-card__flip-arrow" aria-hidden="true">↻</span> ${isBack ? 'Return to Build' : 'Flip for Build Ideas'}</span>
       ${isBack ? '' : '<span class="rc-card__flip-subtext">Skills · Supports · Passives · Uniques</span>'}
     </button>
   `;
@@ -482,6 +504,7 @@ if (typeof window !== 'undefined') {
     mount: mountBuildCard,
     mountSnapshot: mountBuildCardSnapshot,
     ensureUniqueData: ensureBuildCardUniqueData,
+    getUniqueNames: getBuildCardUniqueNames,
     summaryText: getBuildCardSummaryText
   });
   document.addEventListener('pointerdown', (event) => {
@@ -500,6 +523,7 @@ export {
   mountBuildCard,
   mountBuildCardSnapshot,
   ensureBuildCardUniqueData,
+  getBuildCardUniqueNames,
   bindInteractions as bindBuildCardInteractions,
   hideBuildCardTooltip,
   getBuildCardSummaryText

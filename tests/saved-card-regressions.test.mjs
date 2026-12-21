@@ -30,6 +30,29 @@ test('new copied build links contain the canonical snapshot', () => {
   assert.match(snapshots, /short-lived compact-link implementation/);
 });
 
+test('compact build snapshots preserve required keystones in the decoder p.k field', async () => {
+  globalThis.document = { readyState: 'loading', addEventListener() {} };
+  globalThis.window = {};
+  const { buildCompactSnapshotPayload } = await import('../js/25-card-polish.js');
+  const payload = buildCompactSnapshotPayload({
+    className: 'Monk',
+    passives: {
+      ascendancyNodes: [{ name: 'I Am the Blizzard' }],
+      keystones: [{ name: 'Hollow Palm Technique', required: true, coreSolver: true }],
+      notables: [{ name: 'Cold Nature' }]
+    }
+  });
+  assert.deepEqual(payload.p.k, [{ name: 'Hollow Palm Technique' }]);
+  const transported = JSON.parse(Buffer.from(JSON.stringify(payload)).toString('utf8'));
+  const decodedPassives = {
+    ascendancyNodes: transported.p.a || [],
+    keystones: transported.p.k || [],
+    notables: transported.p.n || []
+  };
+  assert.deepEqual(decodedPassives.keystones, [{ name: 'Hollow Palm Technique' }]);
+  assert.match(snapshots, /keystones: draw\.p\.k \|\| \[\]/);
+});
+
 test('primary Build Ideas tooltips use enriched skill and unique fields', () => {
   assert.match(foundation, /gem\?\.crafting_type/);
   assert.match(foundation, /gem\?\.crafting\?\.types_raw/);
@@ -43,6 +66,19 @@ test('primary Build Ideas tooltips use enriched skill and unique fields', () => 
   assert.match(polish, /tipPayload[\s\S]*?synergy/);
 });
 
+test('primary Build Ideas hydrate every visible unique and retry failed loads', () => {
+  assert.match(foundation, /function getBuildCardUniqueNames\(snapshot\)/);
+  assert.match(foundation, /arrify\(snap\.recommendedUniques\)\.slice\(0, 1\)/);
+  assert.match(foundation, /arrify\(snap\.recommendedJewelryUniques\)\.slice\(0, 2\)/);
+  assert.match(foundation, /const uniques = getBuildCardUniqueNames\(snap\)/);
+  assert.match(foundation, /if \(!found\) return null/);
+  assert.match(foundation, /const tipLines = tipPayload[\s\S]*?\? \[tipPayload\.meta/);
+  assert.match(stage, /getBuildCardUniqueNames,[\s\S]*?from '.\/23-build-card-foundation\.js'/);
+  assert.match(stage, /const names = getBuildCardUniqueNames\(snapshot\)/);
+  assert.match(stage, /if \(!items\?\.length\)[\s\S]*?uniqueHydrationKey === key[\s\S]*?uniqueHydrationKey = ''/);
+  assert.match(stage, /\.catch\(\(\) => \{[\s\S]*?uniqueHydrationKey === key[\s\S]*?uniqueHydrationKey = ''/);
+});
+
 test('Build Ideas tooltip ownership is cleared across card renders', () => {
   assert.match(summaryView, /function setOverlayContent[\s\S]*?hideCardTooltip\(\);[\s\S]*?body\.innerHTML =/);
   assert.match(summaryView, /if \(!target\?\.isConnected\) return/);
@@ -53,7 +89,7 @@ test('Build Ideas tooltip ownership is cleared across card renders', () => {
 
 test('build cards present an in-card flip CTA without duplicate keyboard flips', () => {
   for (const source of [foundation, summaryView]) {
-    assert.match(source, /FLIP CARD FOR BUILD IDEAS/);
+    assert.match(source, /Flip for Build Ideas/);
     assert.match(source, /Skills · Supports · Passives · Uniques/);
     assert.match(source, /Return to Build/);
     assert.doesNotMatch(source, /card-flip-indicator/);
