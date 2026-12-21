@@ -110,6 +110,7 @@ test('playful names share recent-name protection and malformed authored values f
 
 test('weapon normalization and live vocabulary coverage are complete', () => {
   assert.equal(weaponDisplayName(' Two-handed Mace '),'Mace');
+  assert.equal(weaponDisplayName(' Two-handed Sword '),'Sword');
   for(const {ascendancies} of Object.values(core.Classes)) for(const name of ascendancies) assert.ok(manifest.ascendancies[name]?.adjective?.length && manifest.ascendancies[name]?.identity?.length, name);
   const weapons=new Set(Object.values(core.Weapons).flat().map(x=>x.name).filter(Boolean).map(weaponDisplayName));
   for(const weapon of weapons) assert.ok(manifest.weapons[weapon]?.adjective?.length && manifest.weapons[weapon]?.identity?.length,weapon);

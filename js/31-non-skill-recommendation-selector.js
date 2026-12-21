@@ -8,6 +8,9 @@ const SEASONAL = new Set(['kalguuran', 'prototype', 'inaccessible', 'dnt', 'dnt_
 const WEAPON_FAMILIES = new Map([
   ['bow', new Set(['bow', 'quiver'])],
   ['crossbow', new Set(['crossbow'])],
+  ['trap', new Set(['trap'])],
+  ['sword', new Set(['sword'])],
+  ['dagger', new Set(['dagger'])],
   ['spear', new Set(['spear'])],
   ['quarterstaff', new Set(['quarterstaff'])],
   ['staff', new Set(['staff'])],
@@ -17,7 +20,7 @@ const WEAPON_FAMILIES = new Map([
   ['unarmed', new Set(['unarmed'])],
   ['mace', new Set(['mace'])]
 ]);
-const ONE_HANDED_WEAPONS = new Set(['sceptre', 'wand', 'spear', 'mace']);
+const ONE_HANDED_WEAPONS = new Set(['sceptre', 'wand', 'spear', 'mace', 'dagger']);
 const OFF_HAND_WEAPONS = new Set(['shield', 'buckler', 'focus']);
 const UNIQUE_TIER = new Map([['PAYOFF_CONTEXT', 1], ['AFFINITY_AMPLIFICATION', 2],
   ['STRONG_SPECIALIZATION', 3], ['BUILD_DEFINING_CAPABILITY', 4]]);
@@ -85,7 +88,8 @@ function passiveWeaponCompatible(entity, snapshot) {
 function uniqueEquipmentFamily(entity) {
   const equipment = entity?.compatibility?.equipment || {};
   const slot = token(equipment.slot);
-  const terms = [equipment.weapon_family, equipment.base, slot].map(token).filter(Boolean);
+  const weaponSlot = slot.replace(/(?:swords|daggers|traps)$/, (name) => name.slice(0, -1));
+  const terms = [equipment.weapon_family, equipment.base, weaponSlot].map(token).filter(Boolean);
   const known = new Set([...WEAPON_FAMILIES.values()].flatMap((families) => [...families]));
   const matches = (family) => terms.some((term) => term === family || term.startsWith(`${family}_`) || term.endsWith(`_${family}`) || term.includes(`_${family}_`));
   return {

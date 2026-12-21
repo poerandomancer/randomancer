@@ -63,11 +63,13 @@ const MARTIAL_WEAPON_FAMILIES = new Set([
   'spear',
   'sword',
   'talisman',
+  'trap',
   'unarmed'
 ]);
 const WEAPON_FAMILY_ORDER = [
   'quarterstaff',
   'crossbow',
+  'trap',
   'sceptre',
   'talisman',
   'unarmed',
@@ -392,6 +394,7 @@ function weaponTags(value) {
     ['sceptre', 'sceptre'],
     ['talisman', 'talisman'],
     ['buckler', 'buckler'],
+    ['targe', 'targe'],
     ['shield', 'shield'],
     ['focus', 'focus'],
     ['wand', 'wand'],
@@ -400,13 +403,14 @@ function weaponTags(value) {
     ['sword', 'sword'],
     ['axe', 'axe'],
     ['dagger', 'dagger'],
+    ['trap', 'trap'],
     ['claw', 'claw'],
     ['flail', 'flail'],
     ['unarmed', 'unarmed']
   ];
   for (const [needle, tag] of rules) if (normalized.includes(needle)) tags.add(tag);
-  if (normalized.includes('two_handed') || normalized.includes('two_hand')) tags.add('two_handed');
-  if (normalized.includes('one_handed') || normalized.includes('one_hand')) tags.add('one_handed');
+  if (tags.has('trap') || normalized.includes('two_handed') || normalized.includes('two_hand')) tags.add('two_handed');
+  if (tags.has('dagger') || normalized.includes('one_handed') || normalized.includes('one_hand')) tags.add('one_handed');
   return tags;
 }
 
@@ -533,11 +537,21 @@ function evaluateCompatibilityV3(entity, snapshot = {}) {
   const allowed = asArray(equipment.allowed_weapon_tags_any_of);
 
   const requirementId = normalizeToken(equipment.requirement_id);
-  if (requirementId.includes('two_hand') && !mainhand.has('two_handed')) {
+  const dualSwords = mainhand.has('sword') && mainhand.has('one_handed')
+    && offhand.has('sword') && offhand.has('one_handed');
+  const permitsDualSwords = requirementId === 'dual_or_two_hand_swords' && dualSwords;
+  if (requirementId.includes('two_hand') && !mainhand.has('two_handed') && !permitsDualSwords) {
     return { ok: false, reason: `requires ${equipment.display || equipment.requirement_id}` };
   }
   if (requirementId.includes('one_hand') && !mainhand.has('one_handed')) {
     return { ok: false, reason: `requires ${equipment.display || equipment.requirement_id}` };
+  }
+  if (requirementId === 'dual_swords' && !dualSwords) {
+    return { ok: false, reason: 'requires two one-handed swords' };
+  }
+  if (requirementId === 'dagger_and_parrying_offhand'
+    && !(mainhand.has('dagger') && ['dagger', 'buckler', 'targe'].some((tag) => offhand.has(tag)))) {
+    return { ok: false, reason: 'requires a dagger and a parrying off-hand' };
   }
 
   if (mainRequirements.length || offRequirements.length) {
@@ -2821,13 +2835,15 @@ function enumerateSupportPackagesForSkill(
   demandTargets,
   externalMechanics = new Set()
 ) {
-  const supports = relevantSupportsForSkill(
+  const requiredIds = new Set(asArray(candidate.preassignedSupportIds));
+  const relevantSupports = relevantSupportsForSkill(
     candidate,
     index,
     offenseObligations,
     unresolvedOffenseIds,
     demandTargets
   );
+  const supports = unique([...relevantSupports, ...index.supports.filter((support) => requiredIds.has(support.id))]);
   const rawSets = [[]];
   for (const support of supports) rawSets.push([support]);
   for (let first = 0; first < supports.length; first += 1) {
@@ -2856,6 +2872,10 @@ function enumerateSupportPackagesForSkill(
     const keys = supportPackageImprovementKeys(entry);
     if (!entry.supports.length) return true;
     if (!keys.size) return false;
+    // Replay a bundle already chosen with a setup skill before pruning
+    // supports that look redundant when the individual skill is ranked.
+    if (entry.fulfilled.length && entry.supports.length === requiredIds.size
+      && entry.supports.every((support) => requiredIds.has(support.id))) return true;
     if (entry.supports.length < 2) return true;
     return entry.supports.every((removed) => {
       const subsetId = entry.supports
@@ -3279,7 +3299,7 @@ function unresolvedEntry(obligation, reason) {
 function selectedActiveProofForObligation(candidates, obligationId) {
   return candidates.flatMap((candidate) =>
     asArray(candidate?.fulfilled)
-      .filter((proof) => proof.obligationId === obligationId)
+      .filter((proof) => proof.obligationId === obligationId && !proof.supportCount)
       .map((proof) => ({
         ...proof,
         providerKind: 'active_skill',

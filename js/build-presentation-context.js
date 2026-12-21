@@ -10,6 +10,8 @@ const OFFENSE_FAMILIES = new Map([
 
 const WEAPON_KEYS = new Map([
   ['mace', 'Mace'], ['one-handed mace', 'Mace'], ['two-handed mace', 'Mace'],
+  ['sword', 'Sword'], ['one-handed sword', 'Sword'], ['two-handed sword', 'Sword'],
+  ['dagger', 'Dagger'], ['trap', 'Trap'],
   ['quarterstaff', 'Quarterstaff'], ['bow', 'Bow'], ['crossbow', 'Crossbow'],
   ['staff', 'Staff'], ['talisman', 'Talisman'], ['wand', 'Wand'],
   ['sceptre', 'Sceptre'], ['spear', 'Spear'], ['shield', 'Shield'],

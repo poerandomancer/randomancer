@@ -2,6 +2,66 @@
   "schema_version": "recommendation-fact-overrides-v3.0.0",
   "description": "Curated additions and suppressions for facts that cannot be interpreted safely from source data. Entity keys use the stable IDs emitted by recommendation_catalog_v3.json.",
   "entities": {
+    "skill:Metadata/Items/Gem/SupportGemInnervate": {
+      "reason": "Innervate's added Lightning damage is a buff triggered by an existing Shock or Electrocute. It does not apply either ailment, and the Shock stat reduces application chance.",
+      "suppress_facts": [
+        { "relation": "inflicts", "mechanic": "shock" },
+        { "relation": "inflicts", "mechanic": "electrocute" },
+        { "relation": "has_property", "mechanic": "lightning" }
+      ],
+      "add_facts": [
+        {
+          "relation": "provides",
+          "subject": "supported_skill",
+          "mechanic": "lightning",
+          "condition": "after_shock_or_electrocute",
+          "requires_any_mechanics": ["shock", "electrocute"],
+          "confidence": "exact"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemToxicDomain": {
+      "reason": "Toxic Bloom deals no damage. Its triggered Pustule deals attack damage from the weapon and applies Poison, with no independent Chaos damage.",
+      "suppress_facts": [
+        {
+          "relation": "has_property",
+          "mechanic": "chaos"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemPlagueBearer": {
+      "reason": "Plague Bearer stores damage from existing Poisons. Releasing stored damage inflicts Necrotic Poison, which is a Poison variant that does not count towards the target's Poison limit.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "poison"
+        }
+      ],
+      "add_facts": [
+        {
+          "relation": "inflicts",
+          "subject": "skill",
+          "mechanic": "necrotic_poison",
+          "condition": "release_stored_poison",
+          "scope": "outgoing",
+          "target": "enemy",
+          "delivery": "skill",
+          "requires_any_mechanics": ["poison"],
+          "confidence": "exact"
+        },
+        {
+          "relation": "inflicts",
+          "subject": "skill",
+          "mechanic": "poison",
+          "condition": "release_stored_poison",
+          "scope": "outgoing",
+          "target": "enemy",
+          "delivery": "skill",
+          "requires_any_mechanics": ["poison"],
+          "confidence": "exact"
+        }
+      ]
+    },
     "skill:Metadata/Items/Gem/SkillGemSiphonElements": {
       "reason": "Siphon Elements creates Infusion Remnants only after the player Freezes, Shocks, or Ignites a target; the trigger text does not make Siphon Elements an ailment applicator.",
       "suppress_facts": [

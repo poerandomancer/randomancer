@@ -682,8 +682,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "fire",
-        "physical"
+        "physical",
+        "fire"
       ],
       "delivery": [
         "spell",
@@ -6476,7 +6476,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -6491,7 +6491,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -7163,8 +7163,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -7314,8 +7314,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -7396,8 +7396,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -8191,8 +8191,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -10498,7 +10498,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -10513,7 +10513,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -10694,7 +10694,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -10709,7 +10709,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -10890,7 +10890,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -10905,7 +10905,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -11703,9 +11703,9 @@
         "spear"
       ],
       "damage_types": [
+        "physical",
         "fire",
-        "lightning",
-        "physical"
+        "lightning"
       ],
       "delivery": [
         "attack",
@@ -11839,8 +11839,8 @@
         "travel"
       ],
       "damage_types": [
-        "lightning",
-        "physical"
+        "physical",
+        "lightning"
       ],
       "delivery": [
         "attack",
@@ -13682,9 +13682,9 @@
         "physical"
       ],
       "damage_types": [
+        "physical",
         "fire",
-        "chaos",
-        "physical"
+        "chaos"
       ],
       "delivery": [
         "minion"
@@ -14105,9 +14105,9 @@
         "physical"
       ],
       "damage_types": [
+        "physical",
         "fire",
-        "chaos",
-        "physical"
+        "chaos"
       ],
       "delivery": [
         "minion"
@@ -14879,8 +14879,8 @@
         "physical"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "minion"
@@ -15013,8 +15013,8 @@
         "physical"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "area",
@@ -17334,8 +17334,8 @@
         "persistent"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "area"
@@ -17456,8 +17456,8 @@
         "persistent"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "area"
@@ -20746,10 +20746,10 @@
         "wind"
       ],
       "damage_types": [
-        "cold",
+        "physical",
         "fire",
-        "lightning",
-        "physical"
+        "cold",
+        "lightning"
       ],
       "delivery": [
         "spell",
@@ -22195,7 +22195,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -22211,7 +22211,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -28805,8 +28805,8 @@
         "strike"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "attack",
@@ -34020,8 +34020,8 @@
         "triggersotherskill"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -42103,8 +42103,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "spell",
@@ -42962,8 +42962,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [],
       "role": [
@@ -45194,8 +45194,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -46813,8 +46813,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "cold",
-        "physical"
+        "physical",
+        "cold"
       ],
       "delivery": [
         "spell",
@@ -47255,8 +47255,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "area"
@@ -47681,8 +47681,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "cold",
-        "fire"
+        "fire",
+        "cold"
       ],
       "delivery": [],
       "role": [
@@ -48687,8 +48687,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -49586,8 +49586,8 @@
         "strike"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -49926,7 +49926,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -49941,7 +49941,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -54274,8 +54274,8 @@
         "persistent"
       ],
       "damage_types": [
-        "fire",
-        "physical"
+        "physical",
+        "fire"
       ],
       "delivery": [
         "area"
@@ -54976,7 +54976,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -54991,7 +54991,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -63324,8 +63324,8 @@
         "triggered"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -63457,8 +63457,8 @@
         "lightning"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -66370,8 +66370,8 @@
         "spell"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -67075,7 +67075,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -67091,7 +67091,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -67977,7 +67977,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -67993,7 +67993,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -68126,7 +68126,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -68142,7 +68142,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -68276,7 +68276,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -68292,7 +68292,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -68419,7 +68419,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -68435,7 +68435,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -69560,7 +69560,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -69576,7 +69576,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -69727,7 +69727,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -69743,7 +69743,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -75344,11 +75344,11 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "cold",
+        "physical",
         "fire",
-        "chaos",
+        "cold",
         "lightning",
-        "physical"
+        "chaos"
       ],
       "delivery": [
         "spell",
@@ -76069,8 +76069,8 @@
         "triggered"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -77317,8 +77317,8 @@
         "triggersotherskill"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -77571,8 +77571,8 @@
         "persistent"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -79292,10 +79292,10 @@
         "physical"
       ],
       "damage_types": [
-        "cold",
+        "physical",
         "fire",
-        "lightning",
-        "physical"
+        "cold",
+        "lightning"
       ],
       "delivery": [],
       "role": [
@@ -81870,7 +81870,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -81885,7 +81885,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -82051,7 +82051,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -82066,7 +82066,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -82243,7 +82243,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -82258,7 +82258,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -82515,8 +82515,8 @@
         "reserveinallsets"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "minion"
@@ -93024,8 +93024,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [],
       "role": [
@@ -97992,8 +97992,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [],
       "role": [
@@ -99133,8 +99133,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [],
       "role": [
@@ -100922,7 +100922,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -100937,7 +100937,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -101104,7 +101104,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -101119,7 +101119,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -101284,7 +101284,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -101299,7 +101299,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -103975,8 +103975,8 @@
         "spear"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -104381,8 +104381,8 @@
         "persistent"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -104644,8 +104644,8 @@
         "triggered"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -105208,8 +105208,8 @@
         "triggered"
       ],
       "damage_types": [
-        "cold",
-        "fire"
+        "fire",
+        "cold"
       ],
       "delivery": [
         "attack",
@@ -105493,8 +105493,8 @@
         "useglobalstats"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "attack",
@@ -106968,8 +106968,8 @@
         "spell"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -110532,8 +110532,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "chaos",
-        "lightning"
+        "lightning",
+        "chaos"
       ],
       "delivery": [],
       "role": [
@@ -110699,8 +110699,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [],
       "role": [
@@ -113793,8 +113793,8 @@
         "plant"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "attack",
@@ -114809,8 +114809,8 @@
         "unleashable"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "spell",
@@ -115082,8 +115082,8 @@
         "totemcastsalone"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -116448,8 +116448,8 @@
         "usablewhileshapeshifted"
       ],
       "damage_types": [
-        "cold",
-        "physical"
+        "physical",
+        "cold"
       ],
       "delivery": [
         "spell",
@@ -116583,8 +116583,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -118057,8 +118057,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "attack",
@@ -118795,8 +118795,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "cold",
-        "physical"
+        "physical",
+        "cold"
       ],
       "delivery": [],
       "role": [
@@ -119380,8 +119380,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -120174,8 +120174,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "attack",
@@ -120219,7 +120219,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -120234,7 +120234,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -121222,8 +121222,8 @@
         "slam"
       ],
       "damage_types": [
-        "cold",
-        "physical"
+        "physical",
+        "cold"
       ],
       "delivery": [
         "attack",
@@ -121544,10 +121544,10 @@
         "physical"
       ],
       "damage_types": [
-        "cold",
+        "physical",
         "fire",
-        "lightning",
-        "physical"
+        "cold",
+        "lightning"
       ],
       "delivery": [
         "minion"
@@ -121681,8 +121681,8 @@
         "spear"
       ],
       "damage_types": [
-        "lightning",
-        "physical"
+        "physical",
+        "lightning"
       ],
       "delivery": [
         "attack",
@@ -122060,8 +122060,8 @@
         "travel"
       ],
       "damage_types": [
-        "cold",
-        "physical"
+        "physical",
+        "cold"
       ],
       "delivery": [
         "attack",
@@ -126366,8 +126366,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "cold",
-        "fire"
+        "fire",
+        "cold"
       ],
       "delivery": [
         "spell",
@@ -126505,8 +126505,8 @@
         "persistent"
       ],
       "damage_types": [
-        "cold",
-        "fire"
+        "fire",
+        "cold"
       ],
       "delivery": [
         "spell"
@@ -127772,8 +127772,8 @@
         "unleashable"
       ],
       "damage_types": [
-        "cold",
-        "physical"
+        "physical",
+        "cold"
       ],
       "delivery": [
         "spell",
@@ -129143,7 +129143,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -129159,7 +129159,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -129335,7 +129335,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -129351,7 +129351,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -130331,7 +130331,7 @@
         "bow",
         "flail",
         "crossbow",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -130345,7 +130345,7 @@
         "bow",
         "flail",
         "crossbow",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 55
@@ -130607,11 +130607,11 @@
         "persistent"
       ],
       "damage_types": [
-        "cold",
+        "physical",
         "fire",
-        "chaos",
+        "cold",
         "lightning",
-        "physical"
+        "chaos"
       ],
       "delivery": [
         "spell",
@@ -130781,7 +130781,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -130796,7 +130796,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -131051,7 +131051,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -131067,7 +131067,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -131755,8 +131755,8 @@
         "strike"
       ],
       "damage_types": [
-        "cold",
-        "physical"
+        "physical",
+        "cold"
       ],
       "delivery": [
         "attack",
@@ -132888,8 +132888,8 @@
         "totemcastsalone"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -133144,8 +133144,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [
@@ -134284,8 +134284,8 @@
         "physical"
       ],
       "damage_types": [
-        "cold",
-        "physical"
+        "physical",
+        "cold"
       ],
       "delivery": [],
       "role": [
@@ -135157,8 +135157,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "cold",
         "fire",
+        "cold",
         "lightning"
       ],
       "delivery": [],
@@ -140327,7 +140327,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -140343,7 +140343,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -141132,8 +141132,8 @@
         "unleashable"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "spell",
@@ -141273,11 +141273,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -141419,11 +141419,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -141826,11 +141826,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -141972,11 +141972,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -142135,11 +142135,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -142290,11 +142290,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -143205,11 +143205,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -144450,8 +144450,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "attack",
@@ -145555,8 +145555,8 @@
         "usablewhilemoving"
       ],
       "damage_types": [
-        "fire",
-        "physical"
+        "physical",
+        "fire"
       ],
       "delivery": [
         "spell",
@@ -146106,11 +146106,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -146255,11 +146255,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -146535,11 +146535,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -148084,7 +148084,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -148100,7 +148100,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -150342,8 +150342,8 @@
       ],
       "skill_types": [],
       "damage_types": [
-        "fire",
-        "physical"
+        "physical",
+        "fire"
       ],
       "delivery": [
         "attack",
@@ -150482,7 +150482,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -150498,7 +150498,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -151669,7 +151669,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -151684,7 +151684,7 @@
         "flail",
         "crossbow",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 44
@@ -153918,7 +153918,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
@@ -153934,7 +153934,7 @@
         "crossbow",
         "unarmed",
         "talisman",
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 45
@@ -154248,11 +154248,11 @@
         22
       ],
       "mainhand_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "offhand_tags_any_of": [],
       "allowed_weapon_tags_any_of": [
-        "wclass22"
+        "trap"
       ],
       "is_unrestricted": false,
       "weapon_requirement_rid": 61
@@ -154488,8 +154488,8 @@
         "triggered"
       ],
       "damage_types": [
-        "chaos",
-        "physical"
+        "physical",
+        "chaos"
       ],
       "delivery": [
         "attack",

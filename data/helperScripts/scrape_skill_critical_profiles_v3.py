@@ -28,7 +28,8 @@ from typing import Any, Dict, Iterable, Optional, Tuple
 
 POE2DB_ROOT = "https://poe2db.tw/us"
 CRIT_RE = re.compile(
-    r"Critical Hit</a> Chance:\s*<span[^>]*>([0-9]+(?:\.[0-9]+)?)%",
+    r"""<div class=["']property["']>\s*(?:<(?:a|span)\b[^>]*>)?"""
+    r"Critical Hit(?:</(?:a|span)>)?\s+Chance:\s*<span[^>]*>([0-9]+(?:\.[0-9]+)?)%",
     re.IGNORECASE,
 )
 SPECIAL_ATTACK_TAGS = {
@@ -131,6 +132,10 @@ def main() -> int:
             "base_crit_chance": chance,
             "source_url": url,
         }
+
+    if not profiles:
+        print(f"[critical_profiles] No base critical-hit headers found for {len(candidates)} skills.", file=sys.stderr)
+        return 1
 
     crit_values = [profile["base_crit_chance"] for profile in profiles.values()]
     payload = {

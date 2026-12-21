@@ -60,6 +60,15 @@ It joins current enriched entities back to structured datamined relationships, r
 
 The generator is local-only. It consumes the currently committed enriched scrape outputs; it does not make network requests itself.
 
+The 1.0 `PassiveSkills` input comes from the English game tables in GGG's
+patch CDN build `1.0.0.5.3` (1.0.0c). When refreshing it, preserve the exported
+row index as `_rid` and include `SkillType`, `MasteryGroup`, the tree-filter
+flags, `UnlockedBy`, `Stats` and all stat value columns, and `GrantedSkill`.
+The `Stats`, `SkillGems` and `ClassPassiveSkillOverrides` tables must use
+the same build's row indices. `SkillType` 0 is the character tree, 1 is
+the Atlas, and 2 is Genesis. An export that ends at
+`IsAscendancyStartingNode` is missing columns needed for enrichment.
+
 The selector also loads the small crafting, granted-access, and
 critical-profile overlays when v3 is enabled.
 It records explicit skill-owned base critical-hit chances from PoE2DB so

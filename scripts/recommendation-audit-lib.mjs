@@ -161,7 +161,7 @@ export async function generateRecommendationAudit(options = {}) {
     for (let weaponIndex = 0; weaponIndex < weapons.length; weaponIndex += 1) {
       for (let offenseIndex = 0; offenseIndex < offenses.length; offenseIndex += 1) {
         caseNumber += 1;
-        // The stride avoids aligning the 23 ascendancies with either matrix axis.
+        // Spread ascendancies across the weapon and Offense axes.
         const identity = ascendancies[(caseNumber * 7 + repetition * 11) % ascendancies.length];
         const weapon = weapons[weaponIndex];
         const offense = offenses[offenseIndex];

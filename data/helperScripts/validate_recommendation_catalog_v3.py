@@ -75,33 +75,30 @@ def validate_catalog_assertions(catalog: dict[str, Any], fixtures: dict[str, Any
     for entity in catalog.get("entities") or []:
         by_name.setdefault(str(entity.get("name") or ""), []).append(entity)
 
-    for assertion in fixtures.get("catalog_assertions") or []:
-        name = assertion.get("entity_name")
-        expected = {key: value for key, value in assertion.items() if key != "entity_name"}
-        candidates = by_name.get(str(name), [])
-        if not candidates:
-            errors.append(f"catalog assertion entity not found: {name!r}")
-            continue
-        if not any(
-            fact_matches(fact, expected)
-            for entity in candidates
-            for fact in entity.get("facts") or []
-        ):
-            errors.append(f"catalog assertion failed for {name!r}: {expected}")
-
-    for assertion in fixtures.get("catalog_forbidden_assertions") or []:
-        name = assertion.get("entity_name")
-        forbidden = {key: value for key, value in assertion.items() if key != "entity_name"}
-        candidates = by_name.get(str(name), [])
-        if not candidates:
-            errors.append(f"catalog forbidden assertion entity not found: {name!r}")
-            continue
-        if any(
-            fact_matches(fact, forbidden)
-            for entity in candidates
-            for fact in entity.get("facts") or []
-        ):
-            errors.append(f"catalog forbidden assertion failed for {name!r}: {forbidden}")
+    for fixture_key, expected_present in (
+        ("catalog_assertions", True),
+        ("catalog_forbidden_assertions", False),
+    ):
+        label = "catalog assertion" if expected_present else "catalog forbidden assertion"
+        for assertion in fixtures.get(fixture_key) or []:
+            name = assertion.get("entity_name")
+            source_id = assertion.get("source_id")
+            candidates = by_name.get(str(name), [])
+            entity_label = repr(name)
+            if source_id is not None:
+                candidates = [entity for entity in candidates if entity.get("source_id") == source_id]
+                entity_label = f"{name!r} ({source_id})"
+            if not candidates:
+                errors.append(f"{label} entity not found: {entity_label}")
+                continue
+            expected = {key: value for key, value in assertion.items() if key not in {"entity_name", "source_id"}}
+            present = any(
+                fact_matches(fact, expected)
+                for entity in candidates
+                for fact in entity.get("facts") or []
+            )
+            if present != expected_present:
+                errors.append(f"{label} failed for {entity_label}: {expected}")
 
 
 def validate_entities(catalog: dict[str, Any], ontology: dict[str, Any], errors: list[str]) -> None:

@@ -22,14 +22,25 @@ CATALOG_SPEC.loader.exec_module(CATALOG_MODULE)
 class PassiveLocalityTest(unittest.TestCase):
     def test_live_classes_have_valid_starts(self):
         core = json.loads((ROOT / "data/core-data.json").read_text())
-        self.assertEqual(set(core["Classes"]), {
-            "Warrior", "Mercenary", "Ranger", "Huntress",
-            "Witch", "Sorceress", "Monk", "Druid",
+        classes = {
+            "Witch": (1, "int"), "Ranger": (2, "dex"), "Duelist": (3, "str_dex"),
+            "Shadow": (4, "dex_int"), "Warrior": (6, "str"), "Sorceress": (7, "int"),
+            "Huntress": (8, "dex"), "Mercenary": (9, "str_dex"), "Monk": (10, "dex_int"),
+            "Druid": (11, "str_int"),
+        }
+        self.assertEqual({
+            name: (row["passiveTreeCharacterId"], row["passiveTreeStart"])
+            for name, row in core["Classes"].items()
+        }, classes)
+        self.assertEqual(MODULE.PASSIVE_TREE_CLASS_NAMES, {
+            character_id: name for name, (character_id, _) in classes.items()
         })
-        self.assertTrue(all(
-            row["passiveTreeStart"] in MODULE.PASSIVE_TREE_STARTS
-            for row in core["Classes"].values()
-        ))
+        self.assertEqual(MODULE.PASSIVE_TREE_STARTS, {
+            "str": 47175, "dex": 50459, "int": 54447,
+            "str_dex": 50986, "dex_int": 44683, "str_int": 61525,
+        })
+        tree = json.loads((ROOT / "data/datamined/Default.json").read_text())
+        self.assertEqual(set(tree["roots"]), set(MODULE.PASSIVE_TREE_STARTS.values()))
 
     def test_connections_are_undirected_and_invalid_nodes_do_not_route(self):
         rows = [
@@ -38,17 +49,21 @@ class PassiveLocalityTest(unittest.TestCase):
             {"PassiveSkillGraphId": 3, "SkillType": 0, "Ascendancy": None, "IsAnointmentOnly": True},
             {"PassiveSkillGraphId": 4, "SkillType": 0, "Ascendancy": None},
             {"PassiveSkillGraphId": 5, "SkillType": 0, "Ascendancy": None, "MasteryGroup": 7},
+            {"PassiveSkillGraphId": 6, "SkillType": 0, "Ascendancy": None, "MasteryGroup": 7, "IsNotable": True},
+            {"PassiveSkillGraphId": 7, "SkillType": 1, "Ascendancy": None, "IsNotable": True},
         ]
         tree = {"groups": [{"passives": [
             {"hash": 1, "connections": [2]},
-            {"hash": 2, "connections": [3]},
+            {"hash": 2, "connections": [3, 6, 7]},
             {"hash": 3, "connections": [4]},
         ]}]}
         graph = MODULE.build_passive_tree_adjacency(tree, rows)
         self.assertIn(1, graph[2])
         self.assertNotIn(3, graph)
         self.assertNotIn(5, graph)
+        self.assertNotIn(7, graph)
         self.assertNotIn(4, MODULE.shortest_path_distances(graph, 1))
+        self.assertEqual(MODULE.shortest_path_distances(graph, 1)[6], 2)
 
     def test_third_distance_cutoff_preserves_ties(self):
         distances = {
@@ -115,6 +130,18 @@ class PassiveLocalityTest(unittest.TestCase):
         self.assertEqual(by_name["Minion Life"]["classOverride"]["characterId"], 1)
         self.assertEqual(by_name["Minion Life"]["type"], "notable")
 
+        by_id = {row["id"]: row for row in enriched}
+        for original_id, replacement_id, character_id, sibling_id, start in [
+            ("armour_and_evasion28", "duelist_class_start9", 3, 9, "str_dex"),
+            ("evasion_and_energy_shield35_", "shadow_class_start29", 4, 10, "dex_int"),
+        ]:
+            original, replacement = by_id[original_id], by_id[replacement_id]
+            self.assertEqual(original["overriddenForClassIds"], [character_id, sibling_id])
+            self.assertEqual(replacement["classOverride"]["characterId"], character_id)
+            self.assertTrue(replacement["classOverride"]["localityResolved"])
+            self.assertEqual(replacement["passiveTreeStarts"], original["passiveTreeStarts"])
+            self.assertIn(start, replacement["passiveTreeStarts"])
+
     def test_override_reference_validation_and_notable_status_changes(self):
         passives = json.loads((ROOT / "data/datamined/passiveskills.json").read_text())
         overrides = json.loads((ROOT / "data/datamined/classpassiveskilloverrides.json").read_text())
@@ -125,10 +152,15 @@ class PassiveLocalityTest(unittest.TestCase):
         defaults, replacements, diagnostics = MODULE.resolve_class_passive_overrides(
             passives, overrides, distances, tree
         )
-        self.assertEqual(len(overrides), 61)
-        self.assertEqual(sum(map(len, defaults.values())), 61)
-        self.assertEqual(sum(map(len, replacements.values())), 61)
+        self.assertEqual(len(overrides), 255)
+        self.assertEqual(sum(map(len, defaults.values())), len(overrides))
+        self.assertEqual(sum(map(len, replacements.values())), len(overrides))
         self.assertFalse([row for row in diagnostics if row["reason"].startswith("unresolved_")])
+        for character_id, count in ((3, 30), (4, 35)):
+            rows = [row for entries in replacements.values() for row in entries
+                    if row["characterId"] == character_id]
+            self.assertEqual(len(rows), count)
+            self.assertTrue(all(row["issue"] is None for row in rows))
         by_rid = {row["_rid"]: row for row in passives}
         changes = [(bool(by_rid[row["SkillToOverride"]].get("IsNotable")),
                     bool(by_rid[row["Override"]].get("IsNotable"))) for row in overrides]

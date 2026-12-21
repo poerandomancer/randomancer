@@ -117,6 +117,14 @@
         "Cold judgment, clean work.",
         "Survival settles every account."
       ],
+      "Duelist": [
+        "A measured step wins the bout.",
+        "The opening belongs to the patient blade."
+      ],
+      "Shadow": [
+        "The quiet road leaves few witnesses.",
+        "A hidden hand tips the odds."
+      ],
       "Druid": [
         "Roots remember. Storms obey.",
         "The grove speaks; the world listens.",
@@ -298,6 +306,22 @@
         "Night gathers close.",
         "Discipline survives the dark."
       ],
+      "Master at Arms": [
+        "Years of practice show in a single cut.",
+        "Every blade has its proper moment."
+      ],
+      "Knight": [
+        "The oath stands when the banner falls.",
+        "The last watch is kept alone."
+      ],
+      "Assassin": [
+        "The mark notices the silence too late.",
+        "One step closer is all it takes."
+      ],
+      "Infiltrator": [
+        "The locked door was never the only way in.",
+        "Even a well kept watch has its gaps."
+      ],
       "Shaman": [
         "Ancestors at your shoulder.",
         "Spirits carry the strike.",
@@ -329,6 +353,18 @@
       "Mace": [
         "Some arguments require weight.",
         "Iron settles the matter."
+      ],
+      "Sword": [
+        "The edge follows a steady hand.",
+        "A clean parry decides the next stroke."
+      ],
+      "Dagger": [
+        "The shortest blade asks for the closest step.",
+        "A narrow opening is enough."
+      ],
+      "Trap": [
+        "A careless step wakes the spring.",
+        "The snare can afford to wait."
       ],
       "Quarterstaff": [
         "Balance turns defense into motion.",

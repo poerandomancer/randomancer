@@ -753,8 +753,18 @@
     },
     {
       "entity_name": "Plague Bearer",
+      "source_id": "Metadata/Items/Gems/SkillGemPlagueBearer",
       "relation": "requires",
       "mechanic": "poison"
+    },
+    {
+      "entity_name": "Plague Bearer",
+      "source_id": "Metadata/Items/Gems/SkillGemPlagueBearer",
+      "relation": "inflicts",
+      "mechanic": "necrotic_poison",
+      "condition": "release_stored_poison",
+      "target": "enemy",
+      "requires_any_mechanics": ["poison"]
     },
     {
       "entity_name": "Armour Piercing Rounds",
@@ -799,13 +809,15 @@
       ]
     },
     {
-      "entity_name": "Galvanic Shards",
+      "entity_name": "Shockburst Shards",
+      "source_id": "Metadata/Items/Gem/SkillGemGalvanicShards",
       "relation": "prevents",
       "mechanic": "damage",
       "condition": "base_effect_only"
     },
     {
-      "entity_name": "Galvanic Shards",
+      "entity_name": "Shockburst Shards",
+      "source_id": "Metadata/Items/Gem/SkillGemGalvanicShards",
       "relation": "has_property",
       "mechanic": "lightning"
     },
@@ -893,10 +905,37 @@
       "condition": null
     },
     {
-      "entity_name": "Galvanic Shards",
+      "entity_name": "Shockburst Shards",
+      "source_id": "Metadata/Items/Gem/SkillGemGalvanicShards",
       "relation": "prevents",
       "mechanic": "damage",
       "condition": null
+    },
+    {
+      "entity_name": "Plague Bearer",
+      "source_id": "Metadata/Items/Gems/SkillGemPlagueBearer",
+      "relation": "inflicts",
+      "mechanic": "poison",
+      "requires_any_mechanics": null
+    },
+    {
+      "entity_name": "Electrocute",
+      "source_id": "Metadata/Items/Gems/SupportGemElectrocute",
+      "relation": "inflicts",
+      "mechanic": "electrocute",
+      "condition": null
+    },
+    {
+      "entity_name": "Innervate",
+      "source_id": "Metadata/Items/Gem/SupportGemInnervate",
+      "relation": "inflicts",
+      "mechanic": "electrocute"
+    },
+    {
+      "entity_name": "Innervate",
+      "source_id": "Metadata/Items/Gem/SupportGemInnervate",
+      "relation": "inflicts",
+      "mechanic": "shock"
     },
     {
       "entity_name": "Cast on Freeze",

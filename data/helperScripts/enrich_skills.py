@@ -237,6 +237,8 @@ def _tag_from_requirement_name(req_id: str) -> Optional[str]:
         return "bow"
     if "crossbow" in s:
         return "crossbow"
+    if s == "trap":
+        return "trap"
     if "spear" in s:
         return "spear"
     if "flail" in s:
@@ -384,7 +386,7 @@ def weapon_gate_from_requirement(
 # --------------------------- Taxonomy derivations ---------------------------
 
 
-DMG_TYPES = {"physical", "fire", "cold", "lightning", "chaos"}
+DMG_TYPES = ("physical", "fire", "cold", "lightning", "chaos")
 
 
 def derive_taxonomy(gem_tags: List[str], skill_types: List[str]) -> Dict[str, Any]:

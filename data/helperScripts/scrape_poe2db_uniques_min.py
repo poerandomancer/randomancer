@@ -12,9 +12,7 @@ Fields per unique:
 - Explicit Mods
 - Flavour Text
 - Granted skills
-- Tags:
-    - Bracket tags extracted from mod lines: [Label|Tag] -> "tag"
-    - Normalized + de-duplicated bracket tags only
+- Tags from mod keywords in rendered cards or bracket tags in legacy item JSON
 
 Output: poe2db_uniques_min.json
 
@@ -24,7 +22,8 @@ Usage:
 
 Notes:
 - Run this as a dev/build step. Commit the JSON; do NOT fetch PoE2DB at runtime.
-- If you previously ran an older version with --resume, delete the output JSON and re-run to rebuild with the updated fields.
+- Rendered listings refresh modifiers on resume and reuse cached flavour text.
+- Legacy item-page scraping resumes by skipping cached page IDs.
 """
 
 from __future__ import annotations
@@ -441,6 +440,88 @@ def looks_like_item_page(item_json: dict, text_lines: List[str]) -> bool:
 
     return False
 
+def parse_unique_listing(html: str, lang: str, cached: dict) -> dict:
+    """Read the item cards rendered in the current PoE2DB listing."""
+    soup = BeautifulSoup(html, "html.parser")
+    records = {}
+    slots = {"Amulets": "Amulet", "Rings": "Ring", "Bucklers": "Buckler", "Foci": "Focus"}
+    for name_element in soup.select("a.UniqueItem > .uniqueName"):
+        link = name_element.parent
+        href = link.get("href", "")
+        if not re.fullmatch(rf"/{re.escape(lang)}/[^#?]+", href) or href in records:
+            continue
+        card = link.find_parent(class_="flex-grow-1")
+        base_element = link.select_one(".uniqueTypeLine")
+        slot_element = link.parent.find_next_sibling("div")
+        if not card or not base_element or not slot_element:
+            continue
+        name = norm_ws(name_element.get_text())
+        base = norm_ws(base_element.get_text())
+        slot = norm_ws(slot_element.get_text())
+        if not name or not base or not slot:
+            continue
+
+        tags = set()
+        granted = []
+        modifiers = {"implicitMod": [], "explicitMod": []}
+        for mod in card.select("div.implicitMod, div.explicitMod"):
+            for detail in mod.select(".secondary"):
+                detail.decompose()
+            for line_break in mod.select("br"):
+                line_break.replace_with(" ")
+            text = norm_ws(mod.get_text())
+            if not text:
+                continue
+            for keyword in mod.select(".KeywordPopups"):
+                tag = normalize_tag(keyword.get("data-keyword") or keyword.get_text())
+                if tag:
+                    tags.add(tag)
+            kind = "implicitMod" if "implicitMod" in mod.get("class", []) else "explicitMod"
+            modifiers[kind].append(text)
+            if text.startswith("Grants Skill:"):
+                icon = mod.select_one("img.grantsSkill")
+                granted.append({
+                    "name": "Grants Skill",
+                    "values": [[text.split(":", 1)[1].strip()]],
+                    "icon": icon.get("src") if icon else None,
+                })
+
+        previous = cached.get(href) or {}
+        same_item = (previous.get("name"), previous.get("base")) == (name, base)
+        requirements = parse_requirements_from_display(
+            [node.get_text() for node in card.select(".requirements")]
+        ) or parse_requirements_from_item_json({})
+        records[href] = {
+            "key": f"{name}||{base}",
+            "name": name,
+            "base": base,
+            "slot": slots.get(slot, slot),
+            "requirements": requirements,
+            "implicit_mods": modifiers["implicitMod"],
+            "explicit_mods": modifiers["explicitMod"],
+            "flavour_text": previous.get("flavour_text", []) if same_item else [],
+            "granted_skills": normalize_granted_skills(granted),
+            "tags": sorted(tags),
+            "source": {"id": href, "url": urljoin(POE2DB_HOST, href), "label": f"{name} {base}"},
+        }
+    return records
+
+
+def write_unique_items(path: Path, lang: str, listing_url: str, items: dict, by_key: dict) -> None:
+    payload = {
+        "_meta": {
+            "schema": "poe2db_uniques_min_v4",
+            "locale": lang,
+            "listing_url": listing_url,
+            "count": len(items),
+            "generated_epoch": int(time.time()),
+        },
+        "by_key": by_key,
+        "items": items,
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", default="us")
@@ -469,6 +550,16 @@ def main() -> int:
         print(f"[info] listing: {listing_url}")
 
     listing_html = fetch_html(listing_url, timeout=args.timeout)
+    current_items = parse_unique_listing(listing_html, args.lang, items)
+    if current_items:
+        # Read current modifiers even for cached items. Retain cached
+        # flavour text and records absent from the listing on resume.
+        items.update(current_items)
+        by_key = {item["key"]: href for href, item in items.items() if item.get("key")}
+        write_unique_items(out_path, args.lang, listing_url, items, by_key)
+        print(f"[done] refreshed {len(current_items)} listing records; {len(items)} total")
+        return 0
+
     refs = discover_unique_refs(listing_html, args.lang)
 
     if args.verbose:
@@ -569,18 +660,7 @@ def main() -> int:
             if args.verbose:
                 print(f"[err] {ref.label}: {e}", file=sys.stderr)
 
-        out_obj = {
-            "_meta": {
-                "schema": "poe2db_uniques_min_v4",
-                "locale": args.lang,
-                "listing_url": listing_url,
-                "count": len(items),
-                "generated_epoch": int(time.time()),
-            },
-            "by_key": by_key,
-            "items": items,
-        }
-        out_path.write_text(json.dumps(out_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_unique_items(out_path, args.lang, listing_url, items, by_key)
 
         time.sleep(max(0.0, args.sleep))
 

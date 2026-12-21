@@ -1,47 +1,78 @@
 {
   "_meta": {
-    "schema_version": "recommendation-critical-profiles-v3.0.0",
-    "profile_count": 74,
-    "minimum_base_crit_chance": 5.0,
+    "maximum_base_crit_chance": 15.0,
     "median_base_crit_chance": 9.0,
-    "maximum_base_crit_chance": 15.0
+    "minimum_base_crit_chance": 5.0,
+    "profile_count": 84,
+    "schema_version": "recommendation-critical-profiles-v3.0.0"
   },
   "failures": {
     "Abyssal Apparition": "no_skill_crit_header",
-    "Abyssal Pact": "no_skill_crit_header",
+    "Apocalypse": "no_skill_crit_header",
+    "Arctic Tomb": "no_skill_crit_header",
     "Barrage": "no_skill_crit_header",
-    "Blink": "no_skill_crit_header",
+    "Bloodmoon Crystals": "no_skill_crit_header",
+    "Bloodstalker": "no_skill_crit_header",
     "Charged Staff": "no_skill_crit_header",
+    "Chayula's Grasp": "no_skill_crit_header",
     "Conductivity": "no_skill_crit_header",
     "Consecrate": "no_skill_crit_header",
     "Contagion": "no_skill_crit_header",
+    "Covenant of Beidat": "no_skill_crit_header",
+    "Covenant of Ghorr": "no_skill_crit_header",
+    "Covenant of K'Tash": "no_skill_crit_header",
     "Crackling Palm": "no_skill_crit_header",
+    "Curtain Call": "no_skill_crit_header",
+    "Dancing Mirages": "no_skill_crit_header",
+    "Decompose": "no_skill_crit_header",
     "Despair": "no_skill_crit_header",
+    "Dominate": "no_skill_crit_header",
+    "Dreamer's Path": "no_skill_crit_header",
+    "Echoing Strikes": "no_skill_crit_header",
+    "Eclipse": "no_skill_crit_header",
     "Elemental Storm": "no_skill_crit_header",
     "Elemental Weakness": "no_skill_crit_header",
+    "Empower Medallion": "no_skill_crit_header",
     "Encase in Jade": "no_skill_crit_header",
     "Enfeeble": "no_skill_crit_header",
     "Feast of Flesh": "no_skill_crit_header",
+    "Fungal Terrain": "no_skill_crit_header",
+    "Galvanic Field": "no_skill_crit_header",
     "Gelid Palm": "no_skill_crit_header",
+    "Heart of Ice": "no_skill_crit_header",
+    "Herald of Ash": "no_skill_crit_header",
     "Herald of Blood": "no_skill_crit_header",
     "Herald of the Royal Queen": "no_skill_crit_header",
     "His Dark Horizon": "no_skill_crit_header",
+    "Holyflame Link": "no_skill_crit_header",
     "Hypothermia": "no_skill_crit_header",
     "Ice-Tipped Arrows": "no_skill_crit_header",
     "Inevitable Agony": "no_skill_crit_header",
+    "Into The Shadows": "no_skill_crit_header",
+    "Mana Battery": "no_skill_crit_header",
     "Mana Drain": "no_skill_crit_header",
     "Mana Tempest": "no_skill_crit_header",
+    "Mantra of Destruction": "no_skill_crit_header",
     "Meditate": "no_skill_crit_header",
     "Moment of Vulnerability": "no_skill_crit_header",
     "Pinnacle of Power": "no_skill_crit_header",
     "Profane Ritual": "no_skill_crit_header",
     "Punch": "no_skill_crit_header",
+    "Queen's Procession": "no_skill_crit_header",
+    "Reflection": "no_skill_crit_header",
     "Rite of Restoration": "no_skill_crit_header",
-    "Shroud": "no_skill_crit_header",
+    "Sand Blink": "no_skill_crit_header",
+    "Shadowstep": "no_skill_crit_header",
+    "Shock and Awe": "no_skill_crit_header",
     "Sigil of Power": "no_skill_crit_header",
+    "Slicing Winds": "no_skill_crit_header",
     "Sorcery Ward": "no_skill_crit_header",
+    "Soul Extraction": "no_skill_crit_header",
+    "Spirit of Ngamahu": "no_skill_crit_header",
+    "Spirits of Solerai": "no_skill_crit_header",
     "Temporal Chains": "no_skill_crit_header",
     "Temporal Rift": "no_skill_crit_header",
+    "The Stars Answer": "no_skill_crit_header",
     "Time Freeze": "no_skill_crit_header",
     "Time Snap": "no_skill_crit_header",
     "Tornado": "no_skill_crit_header",
@@ -49,9 +80,9 @@
     "Vulnerability": "no_skill_crit_header",
     "Wither": "no_skill_crit_header"
   },
-  "generated_at": "2026-08-16",
+  "generated_at": "2026-12-21",
   "method": "PoE2DB skill-header Critical Hit Chance (v3 selector overlay)",
-  "patch": "0.8.5",
+  "patch": "1.0.0c",
   "profiles": {
     "Metadata/Items/Gem/SkillGemAbyssalLivingBomb": {
       "base_crit_chance": 13.0,
@@ -63,18 +94,13 @@
       "name": "Bleeding Concoction",
       "source_url": "https://poe2db.tw/us/Bleeding_Concoction"
     },
-    "Metadata/Items/Gem/SkillGemAscendancyElementalExpression": {
-      "base_crit_chance": 7.0,
-      "name": "Elemental Expression",
-      "source_url": "https://poe2db.tw/us/Elemental_Expression"
-    },
     "Metadata/Items/Gem/SkillGemAscendancyExplosiveConcoction": {
       "base_crit_chance": 5.0,
       "name": "Explosive Concoction",
       "source_url": "https://poe2db.tw/us/Explosive_Concoction"
     },
     "Metadata/Items/Gem/SkillGemAscendancyFulminatingConcoction": {
-      "base_crit_chance": 8.0,
+      "base_crit_chance": 9.0,
       "name": "Fulminating Concoction",
       "source_url": "https://poe2db.tw/us/Fulminating_Concoction"
     },
@@ -83,13 +109,8 @@
       "name": "Acidic Concoction",
       "source_url": "https://poe2db.tw/us/Acidic_Concoction"
     },
-    "Metadata/Items/Gem/SkillGemAscendancyQueensProcession": {
-      "base_crit_chance": 6.0,
-      "name": "Queen's Procession",
-      "source_url": "https://poe2db.tw/us/Queen's_Procession"
-    },
     "Metadata/Items/Gem/SkillGemAscendancyShatteringConcoction": {
-      "base_crit_chance": 11.0,
+      "base_crit_chance": 12.0,
       "name": "Shattering Concoction",
       "source_url": "https://poe2db.tw/us/Shattering_Concoction"
     },
@@ -133,10 +154,15 @@
       "name": "Frost Darts",
       "source_url": "https://poe2db.tw/us/Frost_Darts"
     },
-    "Metadata/Items/Gem/SkillGemHeartOfIce": {
-      "base_crit_chance": 11.0,
-      "name": "Heart of Ice",
-      "source_url": "https://poe2db.tw/us/Heart_of_Ice"
+    "Metadata/Items/Gem/SkillGemGeyser": {
+      "base_crit_chance": 13.0,
+      "name": "Geyser",
+      "source_url": "https://poe2db.tw/us/Geyser"
+    },
+    "Metadata/Items/Gem/SkillGemHeraldOfChayula": {
+      "base_crit_chance": 7.0,
+      "name": "Herald of Chayula",
+      "source_url": "https://poe2db.tw/us/Herald_of_Chayula"
     },
     "Metadata/Items/Gem/SkillGemIcestorm": {
       "base_crit_chance": 11.0,
@@ -158,11 +184,6 @@
       "name": "Resonating Shield",
       "source_url": "https://poe2db.tw/us/Resonating_Shield"
     },
-    "Metadata/Items/Gem/SkillGemShieldBlock": {
-      "base_crit_chance": 5.0,
-      "name": "Raise Shield",
-      "source_url": "https://poe2db.tw/us/Raise_Shield"
-    },
     "Metadata/Items/Gem/SkillGemShieldWall": {
       "base_crit_chance": 5.0,
       "name": "Shield Wall",
@@ -183,6 +204,11 @@
       "name": "Unearth",
       "source_url": "https://poe2db.tw/us/Unearth"
     },
+    "Metadata/Items/Gems/SkillGemAbyssalPact": {
+      "base_crit_chance": 14.0,
+      "name": "Abyssal Pact",
+      "source_url": "https://poe2db.tw/us/Abyssal_Pact"
+    },
     "Metadata/Items/Gems/SkillGemArc": {
       "base_crit_chance": 9.0,
       "name": "Arc",
@@ -193,20 +219,45 @@
       "name": "Arctic Armour",
       "source_url": "https://poe2db.tw/us/Arctic_Armour"
     },
-    "Metadata/Items/Gems/SkillGemAscendancyApocalypse": {
-      "base_crit_chance": 12.0,
-      "name": "Apocalypse",
-      "source_url": "https://poe2db.tw/us/Apocalypse"
+    "Metadata/Items/Gems/SkillGemArohonguiBloodMoon": {
+      "base_crit_chance": 13.0,
+      "name": "Arohongui's Bloodmoon",
+      "source_url": "https://poe2db.tw/us/Arohongui's_Bloodmoon"
+    },
+    "Metadata/Items/Gems/SkillGemAscendancyConductiveRunes": {
+      "base_crit_chance": 7.0,
+      "name": "Conductive Runes",
+      "source_url": "https://poe2db.tw/us/Conductive_Runes"
     },
     "Metadata/Items/Gems/SkillGemBallLightning": {
       "base_crit_chance": 9.0,
       "name": "Ball Lightning",
       "source_url": "https://poe2db.tw/us/Ball_Lightning"
     },
+    "Metadata/Items/Gems/SkillGemBlazingGlare": {
+      "base_crit_chance": 7.0,
+      "name": "Blazing Glare",
+      "source_url": "https://poe2db.tw/us/Blazing_Glare"
+    },
     "Metadata/Items/Gems/SkillGemBriarpatch": {
       "base_crit_chance": 10.0,
       "name": "Briarpatch",
       "source_url": "https://poe2db.tw/us/Briarpatch"
+    },
+    "Metadata/Items/Gems/SkillGemBunkerbuster": {
+      "base_crit_chance": 7.0,
+      "name": "Bunkerbuster",
+      "source_url": "https://poe2db.tw/us/Bunkerbuster"
+    },
+    "Metadata/Items/Gems/SkillGemByrnabasTornadoCold": {
+      "base_crit_chance": 12.0,
+      "name": "Storm Caster",
+      "source_url": "https://poe2db.tw/us/Storm_Caster"
+    },
+    "Metadata/Items/Gems/SkillGemCandlemakersIncinerate": {
+      "base_crit_chance": 6.0,
+      "name": "Candlemaker's Incinerate",
+      "source_url": "https://poe2db.tw/us/Candlemaker's_Incinerate"
     },
     "Metadata/Items/Gems/SkillGemChaosbolt": {
       "base_crit_chance": 7.0,
@@ -214,7 +265,7 @@
       "source_url": "https://poe2db.tw/us/Chaos_Bolt"
     },
     "Metadata/Items/Gems/SkillGemCoilingBolts": {
-      "base_crit_chance": 7.0,
+      "base_crit_chance": 9.0,
       "name": "Coiling Bolts",
       "source_url": "https://poe2db.tw/us/Coiling_Bolts"
     },
@@ -223,10 +274,10 @@
       "name": "Comet",
       "source_url": "https://poe2db.tw/us/Comet"
     },
-    "Metadata/Items/Gems/SkillGemCorpseCloud": {
-      "base_crit_chance": 8.0,
-      "name": "Decompose",
-      "source_url": "https://poe2db.tw/us/Decompose"
+    "Metadata/Items/Gems/SkillGemCrushingEarth": {
+      "base_crit_chance": 15.0,
+      "name": "Crushing Earth",
+      "source_url": "https://poe2db.tw/us/Crushing_Earth"
     },
     "Metadata/Items/Gems/SkillGemDarkPact": {
       "base_crit_chance": 7.0,
@@ -253,8 +304,13 @@
       "name": "Essence Drain",
       "source_url": "https://poe2db.tw/us/Essence_Drain"
     },
+    "Metadata/Items/Gems/SkillGemEternalScreams": {
+      "base_crit_chance": 15.0,
+      "name": "Eternal Screams",
+      "source_url": "https://poe2db.tw/us/Eternal_Screams"
+    },
     "Metadata/Items/Gems/SkillGemExsanguinate": {
-      "base_crit_chance": 8.0,
+      "base_crit_chance": 15.0,
       "name": "Exsanguinate",
       "source_url": "https://poe2db.tw/us/Exsanguinate"
     },
@@ -308,11 +364,6 @@
       "name": "Frostbolt",
       "source_url": "https://poe2db.tw/us/Frostbolt"
     },
-    "Metadata/Items/Gems/SkillGemGalvanicField": {
-      "base_crit_chance": 9.0,
-      "name": "Galvanic Field",
-      "source_url": "https://poe2db.tw/us/Galvanic_Field"
-    },
     "Metadata/Items/Gems/SkillGemGlacialClash": {
       "base_crit_chance": 10.0,
       "name": "Soaring Midnight",
@@ -358,6 +409,11 @@
       "name": "Lightning Warp",
       "source_url": "https://poe2db.tw/us/Lightning_Warp"
     },
+    "Metadata/Items/Gems/SkillGemMountainsWake": {
+      "base_crit_chance": 7.0,
+      "name": "Mountain's Wake",
+      "source_url": "https://poe2db.tw/us/Mountain's_Wake"
+    },
     "Metadata/Items/Gems/SkillGemOrbOfStorms": {
       "base_crit_chance": 10.0,
       "name": "Orb of Storms",
@@ -378,13 +434,18 @@
       "name": "His Scattering Calamity",
       "source_url": "https://poe2db.tw/us/His_Scattering_Calamity"
     },
+    "Metadata/Items/Gems/SkillGemShardOfWinter": {
+      "base_crit_chance": 7.0,
+      "name": "Shard of Winter",
+      "source_url": "https://poe2db.tw/us/Shard_of_Winter"
+    },
     "Metadata/Items/Gems/SkillGemShieldCharge": {
       "base_crit_chance": 5.0,
       "name": "Shield Charge",
       "source_url": "https://poe2db.tw/us/Shield_Charge"
     },
     "Metadata/Items/Gems/SkillGemSoulrend": {
-      "base_crit_chance": 13.0,
+      "base_crit_chance": 7.0,
       "name": "Soulrend",
       "source_url": "https://poe2db.tw/us/Soulrend"
     },
@@ -393,15 +454,35 @@
       "name": "Spark",
       "source_url": "https://poe2db.tw/us/Spark"
     },
-    "Metadata/Items/Gems/SkillGemTheStarsAnswer": {
-      "base_crit_chance": 8.0,
-      "name": "The Stars Answer",
-      "source_url": "https://poe2db.tw/us/The_Stars_Answer"
-    },
     "Metadata/Items/Gems/SkillGemThunderstorm": {
       "base_crit_chance": 9.0,
       "name": "Thunderstorm",
       "source_url": "https://poe2db.tw/us/Thunderstorm"
+    },
+    "Metadata/Items/Gems/SkillGemTriggeredAcceleratedGrowthOnDrench": {
+      "base_crit_chance": 10.0,
+      "name": "Accelerated Growth",
+      "source_url": "https://poe2db.tw/us/Accelerated_Growth"
+    },
+    "Metadata/Items/Gems/SkillGemTriggeredBloodNovaFromLifeFlask": {
+      "base_crit_chance": 8.0,
+      "name": "Blood Nova",
+      "source_url": "https://poe2db.tw/us/Blood_Nova"
+    },
+    "Metadata/Items/Gems/SkillGemTriggeredBoneShrapnelOnPin": {
+      "base_crit_chance": 13.0,
+      "name": "Bone Shrapnel",
+      "source_url": "https://poe2db.tw/us/Bone_Shrapnel"
+    },
+    "Metadata/Items/Gems/SkillGemTriggeredElementalDischargeOnConsumeIgnite": {
+      "base_crit_chance": 10.0,
+      "name": "Elemental Discharge",
+      "source_url": "https://poe2db.tw/us/Elemental_Discharge"
+    },
+    "Metadata/Items/Gems/SkillGemTriggeredThunderousImpact": {
+      "base_crit_chance": 9.0,
+      "name": "Thunderous Impact",
+      "source_url": "https://poe2db.tw/us/Thunderous_Impact"
     },
     "Metadata/Items/Gems/SkillGemValakosCharge": {
       "base_crit_chance": 9.0,
@@ -427,9 +508,9 @@
   "schema_version": 1,
   "source": "https://poe2db.tw/us/Skill_Gems",
   "summary": {
-    "candidates": 115,
-    "profiles": 74,
+    "candidates": 156,
+    "profiles": 84,
     "request_failures": 0,
-    "without_skill_crit_header": 41
+    "without_skill_crit_header": 72
   }
 }
