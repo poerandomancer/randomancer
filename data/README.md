@@ -37,13 +37,15 @@ That keeps the boundary you called out intact:
 ## Examples
 
 ```bash
-python data/helperScripts/update_app_data.py --profile verify-only --fail-fast
-python data/helperScripts/update_app_data.py --profile fast-local --fail-fast
-python data/helperScripts/update_app_data.py --profile full-patch --poe-version 0.4.x --resume --fail-fast
-python data/helperScripts/update_app_data.py --profile tags-only --strict
-python data/helperScripts/update_app_data.py --profile skills-only --semantic-stability-check
-python data/helperScripts/update_app_data.py --profile recommendations-only --fail-fast
+python3 data/helperScripts/update_app_data.py --profile verify-only --fail-fast
+python3 data/helperScripts/update_app_data.py --profile fast-local --fail-fast
+python3 data/helperScripts/update_app_data.py --profile full-patch --poe-version 1.0.0c --fail-fast
+python3 data/helperScripts/update_app_data.py --profile tags-only --strict
+python3 data/helperScripts/update_app_data.py --profile skills-only --semantic-stability-check
+python3 data/helperScripts/update_app_data.py --profile recommendations-only --fail-fast
 ```
+
+Add `--resume` to reuse the existing uniques scrape when retrying a refresh for the same patch.
 
 ## Recommendation enrichment v3
 

@@ -74,6 +74,14 @@ LEGACY_KEYSTONE_TOOLTIPS = DATA_ROOT / "enriched" / "keystone_tooltips.json"
 POE2DB_HOST = "https://poe2db.tw"
 CHARACTER_TREE_SKILL_TYPE = 0
 
+# The 1.0.0c client retains these rows outside the playable passive tree.
+MASTER_AT_ARMS_PLACEHOLDER_IDS = {
+    "AscendancyDuelist1Style1Choice1Notable1",  # Sustained Violence
+    "AscendancyDuelist1Style1Choice2Notable1",  # Bathed in Blood
+    "AscendancyDuelist1Style1Choice3Notable2",  # Keep them Off-Balance
+    "AscendancyDuelist1Style1Choice3Notable3",  # Lessons of Sand and Grit
+}
+
 PASSIVE_TREE_STARTS = {
     "str": 47175,
     "dex": 50459,
@@ -1584,6 +1592,17 @@ def main():
         if set(final_tags) - set(derived_tags):
             report["nodesWithTagsEnhancedByScraping"] += 1
 
+        flavour = node.get("FlavourText") or ""
+        if (
+            node.get("Id") in MASTER_AT_ARMS_PLACEHOLDER_IDS
+            and str(node.get("PassiveSkillGraphId")) not in passive_tree["passives"]
+            and not final_lines
+            and not raw_stats
+            and node.get("GrantedSkill") is None
+        ):
+            flavour = flavour.partition(" | [DNT]")[0].strip()
+            flavour = f"Datamined entry outside the playable passive tree. {flavour}".strip()
+
         enriched_node = {
                 "id": node.get("Id"),
                 "type": node_type,
@@ -1593,7 +1612,7 @@ def main():
                 "icon": node.get("Icon_DDSFile"),
                 "lines": final_lines,
                 "tags": final_tags,
-                "flavour": node.get("FlavourText") or "",
+                "flavour": flavour,
                 "rawStats": raw_stats,
                 "dataminedLines": datamined_lines,
                 "scrapedLines": scraped_lines,
