@@ -50,6 +50,7 @@ MARTIAL_CRAFTING_TYPES = {
     "quarterstaff",
     "spear",
     "sword",
+    "trap",
     "talisman",
     "unarmed",
 }
@@ -65,6 +66,7 @@ PASSIVE_WEAPON_ALIASES = {
     "sceptre": "sceptre", "sceptres": "sceptre", "shield": "shield", "shields": "shield",
     "spear": "spear", "spears": "spear", "staff": "staff", "staves": "staff",
     "sword": "sword", "swords": "sword", "talisman": "talisman", "talismans": "talisman",
+    "trap": "trap", "traps": "trap",
     "wand": "wand", "wands": "wand",
 }
 PASSIVE_WEAPON_CATEGORIES = {"one_handed", "two_handed", "melee", "martial"}
@@ -795,7 +797,7 @@ def passive_stat_records(ctx: SourceContext, raw: dict[str, Any]) -> list[dict[s
     for index, stat_rid in enumerate(raw.get("Stats") or [], start=1):
         if not isinstance(stat_rid, int):
             continue
-        value = raw.get(f"Stat{index}Value") if index <= 5 else None
+        value = raw.get(f"Stat{index}Value")
         record = _source_stat(ctx, stat_rid, value=value)
         if record:
             records.append(record)

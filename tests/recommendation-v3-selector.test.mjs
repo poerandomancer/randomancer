@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
   analyzeRecommendationCellV3,
   evaluateCompatibilityV3,
+  evaluateDeliveryCompatibilityV3,
   isIndependentChaosEvidenceV3,
   MAX_OPTIMIZER_SUPPORTS,
   MAX_REQUIRED_SUPPORTS,
@@ -25,6 +26,38 @@ catalog = mergeRecommendationSkillCraftingV3(catalog, read('data/enriched/recomm
 const analyze = (weapon, offense) => analyzeRecommendationCellV3(
   catalog, { weapon, offenseSet: [offense] }, { offenseInventory }
 );
+
+test('live Sword, Dagger, and Trap skills use their own weapon family gates', () => {
+  for (const [name, weapon] of [
+    ['Charged Slash', 'Sword'], ['Viper Strike', 'Dagger'], ['Poison Trap', 'Trap']
+  ]) {
+    const skill = catalog.entities.find((entry) => entry.name === name);
+    assert.ok(skill, name);
+    assert.deepEqual(skill.compatibility.equipment.mainhand_tags_any_of, [weapon.toLowerCase()]);
+    assert.ok(evaluateCompatibilityV3(skill, { weapon }).ok, name);
+    assert.ok(evaluateDeliveryCompatibilityV3(skill, { weapon }).ok, name);
+    assert.equal(evaluateCompatibilityV3(skill, { weapon: 'Bow' }).ok, false);
+  }
+  const spark = catalog.entities.find((entry) => entry.name === 'Spark');
+  assert.equal(evaluateDeliveryCompatibilityV3(spark, { weapon: 'Trap' }).ok, false);
+});
+
+test('live skills with a handed or off-hand requirement need a compatible loadout', () => {
+  const cyclone = catalog.entities.find((entry) => entry.name === 'Cyclone');
+  const prowess = catalog.entities.find((entry) => entry.name === "Gladiator's Prowess");
+  const duplicity = catalog.entities.find((entry) => entry.name === 'Duplicity');
+  assert.ok(cyclone && prowess && duplicity);
+  const dualSwords = { weapon: 'One-handed Sword', offhand: 'One-handed Sword' };
+  assert.equal(evaluateCompatibilityV3(cyclone, { weapon: 'Sword' }).ok, false);
+  assert.ok(evaluateCompatibilityV3(cyclone, { weapon: 'Two-handed Sword' }).ok);
+  assert.ok(evaluateCompatibilityV3(cyclone, dualSwords).ok);
+  assert.equal(evaluateCompatibilityV3(prowess, { weapon: 'Sword' }).ok, false);
+  assert.ok(evaluateCompatibilityV3(prowess, dualSwords).ok);
+  assert.equal(evaluateCompatibilityV3(duplicity, { weapon: 'Dagger' }).ok, false);
+  assert.equal(evaluateCompatibilityV3(duplicity, { weapon: 'Bow', offhand: 'Buckler' }).ok, false);
+  assert.ok(evaluateCompatibilityV3(duplicity, { weapon: 'Dagger', offhand: 'Buckler' }).ok);
+  assert.ok(evaluateCompatibilityV3(duplicity, { weapon: 'Dagger', offhand: 'Dagger' }).ok);
+});
 
 test('Unarmed keeps native and provider-granted weapon access distinct', () => {
   const physical = analyze('Unarmed', 'physical');
@@ -313,7 +346,7 @@ test('optional Offense optimizers attach after, and never participate in, fulfil
   assert.deepEqual([MAX_REQUIRED_SUPPORTS, MAX_OPTIMIZER_SUPPORTS, MAX_TOTAL_SUPPORTS], [2, 3, 3]);
   for (const [weapon, offense, tier] of [
     ['Quarterstaff', 'freeze', 'DIRECT'],
-    ['Crossbow', 'shock', 'DIRECT'],
+    ['Crossbow', 'shock', 'SECONDARY_SUPPORT_BUNDLE'],
     ['Mace', 'ignite', 'DIRECT'],
     ['Spear', 'bleed', 'DIRECT'],
     ['Bow', 'poison', 'DIRECT'],
@@ -326,6 +359,12 @@ test('optional Offense optimizers attach after, and never participate in, fulfil
     const optimizer = supports.find((support) => support.assignedRole === 'OPTIONAL_OFFENSE_OPTIMIZER');
     if (!optimizer) continue;
     assert.ok([tier, 'POST_FULFILLMENT_PAYOFF'].includes(result.diagnostics.recommendationTier));
+    if (tier === 'SECONDARY_SUPPORT_BUNDLE') {
+      const coverage = result.diagnostics.offenseCoverage.find((entry) => entry.mechanic === offense);
+      assert.equal(coverage.state, 'support_assigned');
+      assert.ok(supports.some((support) => support.entityId === coverage.providerEntityId
+        && support.assignedRole === 'REQUIRED_ENABLE_SUPPORT'));
+    }
     assert.deepEqual(optimizer.fulfilledObligations, []);
     assert.deepEqual(optimizer.suppliedTargets, []);
     const optimizerAssignment = result.supportAssignments.find((assignment) =>
@@ -372,9 +411,11 @@ test('SUPPORT_CHAIN can use its full required capacity before one safe optimizer
     facts: [{ subject: 'supported_skill', relation: 'modifies', mechanic: 'electrocute',
       confidence: 'exact', evidence: [{ value: 'More Electrocute buildup' }] }]
   };
+  const chainEntities = catalog.entities.filter((entity) => entity.content_type !== 'support_gem'
+    || ['Lightning Attunement', 'Electrocute'].includes(entity.name));
   const run = (extraFacts = [], sourceTags = []) => selectRecommendationPackageV3({
     ...catalog,
-    entities: [...catalog.entities, { ...optimizer,
+    entities: [...chainEntities, { ...optimizer,
       provenance: { source_tags: sourceTags }, facts: [...optimizer.facts, ...extraFacts] }]
   }, { weapon: 'Mace', offenseSet: ['electrocute'] }, {
     offenseInventory, selectionSeed: 'synthetic-chain-optimizer'
@@ -584,11 +625,13 @@ test('bounded SUPPORT_CHAIN resolves Mace Electrocute in semantic support order'
     { weapon: 'Mace', offenseSet: ['electrocute'] },
     { offenseInventory, selectionSeed: 'support-chain-regression' });
   assert.equal(result.diagnostics.recommendationTier, 'SUPPORT_CHAIN');
-  assert.deepEqual(result.supportAssignments[0].supports
-    .map((support) => [support.name, support.assignedRole]), [
+  const supports = result.supportAssignments[0].supports;
+  assert.deepEqual(supports.slice(0, 2).map((support) => [support.name, support.assignedRole]), [
     ['Lightning Attunement', 'REQUIRED_PREREQUISITE_SUPPORT'],
     ['Electrocute', 'REQUIRED_ENABLE_SUPPORT']
   ]);
+  assert.ok(supports.length <= 3);
+  assert.ok(supports.slice(2).every((support) => support.assignedRole === 'OPTIONAL_OFFENSE_OPTIMIZER'));
   assert.equal(result.unresolved.length, 0);
 });
 

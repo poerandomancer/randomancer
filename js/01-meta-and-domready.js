@@ -34,10 +34,10 @@ const Dom = (() => {
 const APP_VERSION = '0.8.5';
 
 const SUPPORT = Object.freeze({
-  poe2Patch: "0.5.x",
+  poe2Patch: "1.0.0c",
   league: {
-    name: "Runes of Aldur",
-    poeNinjaSlug: "runesofaldur",
+    name: "Conquerors of Wraeclast",
+    poeNinjaSlug: "conquerorsofwraeclast",
   },
 });
 

@@ -75,7 +75,19 @@ test('obsolete Bind the Fates mechanic IDs are ignored safely', () => {
 test('weapon-family derivation collapses handed variants', () => {
   const families = equipment.deriveWeaponFamilies(core);
   assert.equal(new Set(families.map((family) => family.name)).size, families.length);
-  assert.ok(families.some((family) => family.aliases.length > 1));
+  assert.deepEqual(families.find((family) => family.name === 'Mace').aliases, [
+    'Two-handed Mace', 'One-handed Mace'
+  ]);
+  assert.deepEqual(families.find((family) => family.name === 'Sword').aliases, [
+    'Two-handed Sword', 'One-handed Sword'
+  ]);
+  assert.deepEqual(families.find((family) => family.name === 'Dagger').aliases, ['Dagger']);
+  assert.deepEqual(families.find((family) => family.name === 'Trap').aliases, ['Trap']);
+  for (const name of ['One-handed Sword', 'Dagger']) {
+    const offhand = core.Weapons['Off-Hand'].find((entry) => entry.name === name);
+    assert.deepEqual(offhand['one-handed'], [name]);
+    assert.ok(equipment.validOffhands[name].includes(name));
+  }
 });
 
 test('Bind the Fates weapon options exactly match the core Build weapon categories', async () => {
@@ -83,7 +95,8 @@ test('Bind the Fates weapon options exactly match the core Build weapon categori
   const coreWeaponCategories = equipment.deriveWeaponFamilies(core).map((family) => family.name);
 
   assert.deepEqual(coreWeaponCategories, [
-    'Mace', 'Quarterstaff', 'Bow', 'Crossbow', 'Staff', 'Talisman', 'Wand', 'Sceptre', 'Spear', 'Unarmed'
+    'Mace', 'Sword', 'Quarterstaff', 'Bow', 'Crossbow', 'Trap', 'Staff',
+    'Talisman', 'Dagger', 'Wand', 'Sceptre', 'Spear', 'Unarmed'
   ]);
   assert.match(uiSource, /return deriveWeaponFamilies\(data\)\.map\(\(family\) => family\.name\);/);
   assert.doesNotMatch(uiSource, /data\.Weapons\?\.\['(?:Two|One)-Handed'\]/);

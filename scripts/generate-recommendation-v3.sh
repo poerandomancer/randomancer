@@ -2,6 +2,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+python_command=${PYTHON:-python3}
 
 generated=(
   data/enriched/recommendation_catalog_v3.json
@@ -11,8 +12,8 @@ generated=(
   data/enriched/recommendation_unique_semantics_v3.json
 )
 
-python3 data/helperScripts/generate_recommendation_catalog_v3.py
-python3 data/helperScripts/validate_recommendation_catalog_v3.py
+"$python_command" data/helperScripts/generate_recommendation_catalog_v3.py
+"$python_command" data/helperScripts/validate_recommendation_catalog_v3.py
 node data/helperScripts/generate_recommendation_unique_semantics_v3.mjs
 
 if [[ "${1:-}" == "--check" ]]; then

@@ -3,40 +3,40 @@
     "_rid": 0,
     "Id": "fire",
     "Name": "[Fire]",
-    "LocalLevelStat": 9522,
-    "LocalQualityStat": 9992,
-    "GlobalSpellLevelStat": 10050
+    "LocalLevelStat": 9368,
+    "LocalQualityStat": 9801,
+    "GlobalSpellLevelStat": 9859
   },
   {
     "_rid": 1,
     "Id": "cold",
     "Name": "[Cold]",
-    "LocalLevelStat": 9523,
-    "LocalQualityStat": 9993,
-    "GlobalSpellLevelStat": 9897
+    "LocalLevelStat": 9369,
+    "LocalQualityStat": 9802,
+    "GlobalSpellLevelStat": 9705
   },
   {
     "_rid": 2,
     "Id": "lightning",
     "Name": "[Lightning]",
-    "LocalLevelStat": 9524,
-    "LocalQualityStat": 9994,
-    "GlobalSpellLevelStat": 9900
+    "LocalLevelStat": 9370,
+    "LocalQualityStat": 9803,
+    "GlobalSpellLevelStat": 9708
   },
   {
     "_rid": 3,
     "Id": "chaos",
     "Name": "[Chaos]",
-    "LocalLevelStat": 9525,
-    "LocalQualityStat": 9995,
-    "GlobalSpellLevelStat": 14062
+    "LocalLevelStat": 9371,
+    "LocalQualityStat": 9804,
+    "GlobalSpellLevelStat": 13829
   },
   {
     "_rid": 4,
     "Id": "spell",
     "Name": "[Spell]",
     "LocalLevelStat": null,
-    "LocalQualityStat": 9521,
+    "LocalQualityStat": 9367,
     "GlobalSpellLevelStat": null
   },
   {
@@ -44,7 +44,7 @@
     "Id": "projectile",
     "Name": "[Projectile]",
     "LocalLevelStat": null,
-    "LocalQualityStat": 18622,
+    "LocalQualityStat": 18326,
     "GlobalSpellLevelStat": null
   },
   {
@@ -52,67 +52,75 @@
     "Id": "bow",
     "Name": "[Bow]",
     "LocalLevelStat": null,
-    "LocalQualityStat": 17640,
+    "LocalQualityStat": 17332,
     "GlobalSpellLevelStat": null
   },
   {
     "_rid": 7,
-    "Id": "melee",
-    "Name": "[Melee]",
+    "Id": "sword",
+    "Name": "[Sword]",
     "LocalLevelStat": null,
-    "LocalQualityStat": 17639,
+    "LocalQualityStat": 29494,
     "GlobalSpellLevelStat": null
   },
   {
     "_rid": 8,
-    "Id": "minion",
-    "Name": "[Minion]",
+    "Id": "melee",
+    "Name": "[Melee]",
     "LocalLevelStat": null,
-    "LocalQualityStat": 9527,
-    "GlobalSpellLevelStat": 14063
-  },
-  {
-    "_rid": 9,
-    "Id": "strength",
-    "Name": "",
-    "LocalLevelStat": null,
-    "LocalQualityStat": 9997,
+    "LocalQualityStat": 17331,
     "GlobalSpellLevelStat": null
   },
   {
+    "_rid": 9,
+    "Id": "minion",
+    "Name": "[Minion]",
+    "LocalLevelStat": null,
+    "LocalQualityStat": 9373,
+    "GlobalSpellLevelStat": 13830
+  },
+  {
     "_rid": 10,
-    "Id": "dexterity",
+    "Id": "strength",
     "Name": "",
     "LocalLevelStat": null,
-    "LocalQualityStat": 9998,
+    "LocalQualityStat": 9806,
     "GlobalSpellLevelStat": null
   },
   {
     "_rid": 11,
-    "Id": "intelligence",
+    "Id": "dexterity",
     "Name": "",
     "LocalLevelStat": null,
-    "LocalQualityStat": 9999,
+    "LocalQualityStat": 9807,
     "GlobalSpellLevelStat": null
   },
   {
     "_rid": 12,
-    "Id": "aura",
-    "Name": "[Aura]",
+    "Id": "intelligence",
+    "Name": "",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
-    "GlobalSpellLevelStat": 9896
-  },
-  {
-    "_rid": 13,
-    "Id": "attack",
-    "Name": "[Attack]",
-    "LocalLevelStat": null,
-    "LocalQualityStat": 22850,
+    "LocalQualityStat": 9808,
     "GlobalSpellLevelStat": null
   },
   {
+    "_rid": 13,
+    "Id": "aura",
+    "Name": "[Aura]",
+    "LocalLevelStat": null,
+    "LocalQualityStat": 22604,
+    "GlobalSpellLevelStat": 9704
+  },
+  {
     "_rid": 14,
+    "Id": "attack",
+    "Name": "[Attack]",
+    "LocalLevelStat": null,
+    "LocalQualityStat": 22603,
+    "GlobalSpellLevelStat": null
+  },
+  {
+    "_rid": 15,
     "Id": "area",
     "Name": "[AoESkill|AoE]",
     "LocalLevelStat": null,
@@ -120,7 +128,7 @@
     "GlobalSpellLevelStat": null
   },
   {
-    "_rid": 15,
+    "_rid": 16,
     "Id": "duration",
     "Name": "[DurationSkill|Duration]",
     "LocalLevelStat": null,
@@ -128,7 +136,7 @@
     "GlobalSpellLevelStat": null
   },
   {
-    "_rid": 16,
+    "_rid": 17,
     "Id": "support",
     "Name": "[SupportGem|Support]",
     "LocalLevelStat": null,
@@ -136,15 +144,15 @@
     "GlobalSpellLevelStat": null
   },
   {
-    "_rid": 17,
+    "_rid": 18,
     "Id": "curse",
     "Name": "[Curse]",
     "LocalLevelStat": null,
-    "LocalQualityStat": 16361,
-    "GlobalSpellLevelStat": 9899
+    "LocalQualityStat": 16117,
+    "GlobalSpellLevelStat": 9707
   },
   {
-    "_rid": 18,
+    "_rid": 19,
     "Id": "chaining",
     "Name": "[Chain|Chaining]",
     "LocalLevelStat": null,
@@ -152,27 +160,19 @@
     "GlobalSpellLevelStat": null
   },
   {
-    "_rid": 19,
+    "_rid": 20,
     "Id": "totem",
     "Name": "[Totem]",
     "LocalLevelStat": null,
-    "LocalQualityStat": 10001,
-    "GlobalSpellLevelStat": null
-  },
-  {
-    "_rid": 20,
-    "Id": "trap",
-    "Name": "Trap",
-    "LocalLevelStat": null,
-    "LocalQualityStat": 17638,
+    "LocalQualityStat": 9810,
     "GlobalSpellLevelStat": null
   },
   {
     "_rid": 21,
-    "Id": "mine",
-    "Name": "Mine",
+    "Id": "trap",
+    "Name": "[Trap]",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
+    "LocalQualityStat": 17330,
     "GlobalSpellLevelStat": null
   },
   {
@@ -188,7 +188,7 @@
     "Id": "vaal",
     "Name": "Vaal",
     "LocalLevelStat": null,
-    "LocalQualityStat": 10000,
+    "LocalQualityStat": 9809,
     "GlobalSpellLevelStat": null
   },
   {
@@ -212,7 +212,7 @@
     "Id": "warcry",
     "Name": "[Warcry]",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
+    "LocalQualityStat": 27715,
     "GlobalSpellLevelStat": null
   },
   {
@@ -236,16 +236,16 @@
     "Id": "herald",
     "Name": "[Herald]",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
+    "LocalQualityStat": 27714,
     "GlobalSpellLevelStat": null
   },
   {
     "_rid": 30,
     "Id": "physical",
     "Name": "[Physical]",
-    "LocalLevelStat": 9526,
-    "LocalQualityStat": 9996,
-    "GlobalSpellLevelStat": 14061
+    "LocalLevelStat": 9372,
+    "LocalQualityStat": 9805,
+    "GlobalSpellLevelStat": 13828
   },
   {
     "_rid": 31,
@@ -260,15 +260,15 @@
     "Id": "strike",
     "Name": "[Strike]",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
-    "GlobalSpellLevelStat": 14060
+    "LocalQualityStat": 27719,
+    "GlobalSpellLevelStat": 13827
   },
   {
     "_rid": 33,
     "Id": "nova",
     "Name": "[Nova]",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
+    "LocalQualityStat": 27720,
     "GlobalSpellLevelStat": null
   },
   {
@@ -284,7 +284,7 @@
     "Id": "slam",
     "Name": "[Slam]",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
+    "LocalQualityStat": 27718,
     "GlobalSpellLevelStat": null
   },
   {
@@ -292,7 +292,7 @@
     "Id": "mark",
     "Name": "[Mark]",
     "LocalLevelStat": null,
-    "LocalQualityStat": 26761,
+    "LocalQualityStat": 26636,
     "GlobalSpellLevelStat": null
   },
   {
@@ -316,7 +316,7 @@
     "Id": "link",
     "Name": "Link",
     "LocalLevelStat": null,
-    "LocalQualityStat": 16763,
+    "LocalQualityStat": 16521,
     "GlobalSpellLevelStat": null
   },
   {
@@ -340,7 +340,7 @@
     "Id": "crossbow",
     "Name": "[Crossbow]",
     "LocalLevelStat": null,
-    "LocalQualityStat": 17641,
+    "LocalQualityStat": 17333,
     "GlobalSpellLevelStat": null
   },
   {
@@ -428,7 +428,7 @@
     "Id": "grenade",
     "Name": "[Grenade]",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
+    "LocalQualityStat": 27717,
     "GlobalSpellLevelStat": null
   },
   {
@@ -476,7 +476,7 @@
     "Id": "hazard",
     "Name": "[Hazard]",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
+    "LocalQualityStat": 27716,
     "GlobalSpellLevelStat": null
   },
   {
@@ -516,7 +516,7 @@
     "Id": "plant",
     "Name": "[Plant]",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
+    "LocalQualityStat": 27721,
     "GlobalSpellLevelStat": null
   },
   {
@@ -524,13 +524,53 @@
     "Id": "wind",
     "Name": "[Wind]",
     "LocalLevelStat": null,
-    "LocalQualityStat": null,
+    "LocalQualityStat": 27723,
     "GlobalSpellLevelStat": null
   },
   {
     "_rid": 66,
     "Id": "storm",
     "Name": "[Storm]",
+    "LocalLevelStat": null,
+    "LocalQualityStat": 27722,
+    "GlobalSpellLevelStat": null
+  },
+  {
+    "_rid": 67,
+    "Id": "undead",
+    "Name": "[Undead]",
+    "LocalLevelStat": null,
+    "LocalQualityStat": null,
+    "GlobalSpellLevelStat": null
+  },
+  {
+    "_rid": 68,
+    "Id": "bone",
+    "Name": "[BoneSkill|Bone]",
+    "LocalLevelStat": null,
+    "LocalQualityStat": null,
+    "GlobalSpellLevelStat": null
+  },
+  {
+    "_rid": 69,
+    "Id": "fragment",
+    "Name": "[Fragment]",
+    "LocalLevelStat": null,
+    "LocalQualityStat": null,
+    "GlobalSpellLevelStat": null
+  },
+  {
+    "_rid": 70,
+    "Id": "pack",
+    "Name": "[PackCompanion|Pack]",
+    "LocalLevelStat": null,
+    "LocalQualityStat": null,
+    "GlobalSpellLevelStat": null
+  },
+  {
+    "_rid": 71,
+    "Id": "active_blocking",
+    "Name": "[ActiveBlocking|Blocking]",
     "LocalLevelStat": null,
     "LocalQualityStat": null,
     "GlobalSpellLevelStat": null

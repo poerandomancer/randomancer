@@ -424,6 +424,18 @@
         "The Living Gem"
       ]
     },
+    "Master at Arms": {
+      "adjective": ["Practiced", "Resolute", "Deft"],
+      "identity": ["Armsmaster", "Veteran", "Swordmaster"],
+      "motif": ["the Arsenal", "the Measured Cut"],
+      "possessiveMotif": ["The Arsenal", "The Ring"]
+    },
+    "Knight": {
+      "adjective": ["Oathbound", "Vigilant", "Steadfast"],
+      "identity": ["Knight", "Warden", "Challenger"],
+      "motif": ["the Vigil", "the Broken Standard"],
+      "possessiveMotif": ["The Crown", "The Vigil"]
+    },
     "Deadeye": {
       "adjective": [
         "Unerring",
@@ -799,6 +811,18 @@
         "Perfect Form"
       ]
     },
+    "Assassin": {
+      "adjective": ["Unseen", "Patient", "Lethal"],
+      "identity": ["Assassin", "Cutthroat", "Silencer"],
+      "motif": ["the Last Breath", "the Black Veil"],
+      "possessiveMotif": ["Night", "The Veil"]
+    },
+    "Infiltrator": {
+      "adjective": ["Silent", "Watchful", "Unnoticed"],
+      "identity": ["Infiltrator", "Scout", "Agent"],
+      "motif": ["the Hidden Door", "the Unlit Passage"],
+      "possessiveMotif": ["The Passage", "The Watch"]
+    },
     "Shaman": {
       "adjective": [
         "Primal",
@@ -874,6 +898,24 @@
         "The Hammer",
         "The Anvil"
       ]
+    },
+    "Sword": {
+      "adjective": ["Keen", "Tempered", "Sweeping"],
+      "identity": ["Fencer", "Swordsman", "Blademaster"],
+      "motif": ["the Drawn Blade", "the First Cut"],
+      "possessiveMotif": ["The Edge", "The Blade"]
+    },
+    "Dagger": {
+      "adjective": ["Honed", "Quiet", "Swift"],
+      "identity": ["Knife Fighter", "Cutpurse", "Stalker"],
+      "motif": ["the Hidden Knife", "the Close Cut"],
+      "possessiveMotif": ["The Knife", "The Alley"]
+    },
+    "Trap": {
+      "adjective": ["Coiled", "Hidden", "Primed"],
+      "identity": ["Trapper", "Saboteur", "Snarer"],
+      "motif": ["the Buried Spring", "the Waiting Snare"],
+      "possessiveMotif": ["The Snare", "The Spring"]
     },
     "Quarterstaff": {
       "adjective": [

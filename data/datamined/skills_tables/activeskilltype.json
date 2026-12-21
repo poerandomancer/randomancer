@@ -2,7 +2,7 @@
   {
     "_rid": 0,
     "Id": "Attack",
-    "FlagStat": 2849
+    "FlagStat": 2822
   },
   {
     "_rid": 1,
@@ -12,7 +12,7 @@
   {
     "_rid": 2,
     "Id": "Projectile",
-    "FlagStat": 5974
+    "FlagStat": 5898
   },
   {
     "_rid": 3,
@@ -22,22 +22,22 @@
   {
     "_rid": 4,
     "Id": "Buff",
-    "FlagStat": 18967
+    "FlagStat": 18677
   },
   {
     "_rid": 5,
     "Id": "Minion",
-    "FlagStat": 5854
+    "FlagStat": 5779
   },
   {
     "_rid": 6,
-    "Id": "Damage",
+    "Id": "Hit",
     "FlagStat": null
   },
   {
     "_rid": 7,
     "Id": "Area",
-    "FlagStat": 9131
+    "FlagStat": 9016
   },
   {
     "_rid": 8,
@@ -46,8 +46,8 @@
   },
   {
     "_rid": 9,
-    "Id": "RequiresShield",
-    "FlagStat": 7974
+    "Id": "ShieldSkill",
+    "FlagStat": 7872
   },
   {
     "_rid": 10,
@@ -61,1392 +61,1542 @@
   },
   {
     "_rid": 12,
-    "Id": "ReservationBecomesCost",
-    "FlagStat": null
-  },
-  {
-    "_rid": 13,
-    "Id": "Trappable",
-    "FlagStat": null
-  },
-  {
-    "_rid": 14,
     "Id": "Totemable",
     "FlagStat": null
   },
   {
-    "_rid": 15,
-    "Id": "Mineable",
-    "FlagStat": null
-  },
-  {
-    "_rid": 16,
+    "_rid": 13,
     "Id": "ElementalStatus",
     "FlagStat": null
   },
   {
-    "_rid": 17,
+    "_rid": 14,
     "Id": "MinionsCanExplode",
     "FlagStat": null
   },
   {
-    "_rid": 18,
+    "_rid": 15,
     "Id": "Chains",
-    "FlagStat": 14237
+    "FlagStat": 13999
   },
   {
-    "_rid": 19,
+    "_rid": 16,
     "Id": "Melee",
-    "FlagStat": 6251
+    "FlagStat": 6173
   },
   {
-    "_rid": 20,
-    "Id": "MeleeSingleTarget",
-    "FlagStat": 9986
+    "_rid": 17,
+    "Id": "Strike",
+    "FlagStat": 9795
   },
   {
-    "_rid": 21,
+    "_rid": 18,
     "Id": "Multicastable",
     "FlagStat": null
   },
   {
-    "_rid": 22,
+    "_rid": 19,
     "Id": "TotemCastsAlone",
     "FlagStat": null
   },
   {
-    "_rid": 23,
+    "_rid": 20,
     "Id": "CausesBurning",
     "FlagStat": null
   },
   {
-    "_rid": 24,
+    "_rid": 21,
     "Id": "SummonsTotem",
-    "FlagStat": 9976
+    "FlagStat": null
   },
   {
-    "_rid": 25,
+    "_rid": 22,
     "Id": "TotemCastsWhenNotDetached",
     "FlagStat": null
   },
   {
-    "_rid": 26,
+    "_rid": 23,
     "Id": "Physical",
-    "FlagStat": 8701
+    "FlagStat": 8596
+  },
+  {
+    "_rid": 24,
+    "Id": "Fire",
+    "FlagStat": 2668
+  },
+  {
+    "_rid": 25,
+    "Id": "Cold",
+    "FlagStat": 2669
+  },
+  {
+    "_rid": 26,
+    "Id": "Lightning",
+    "FlagStat": 2670
   },
   {
     "_rid": 27,
-    "Id": "Fire",
-    "FlagStat": 2693
+    "Id": "Triggerable",
+    "FlagStat": 8586
   },
   {
     "_rid": 28,
-    "Id": "Cold",
-    "FlagStat": 2694
+    "Id": "TriggersOtherSkill",
+    "FlagStat": null
   },
   {
     "_rid": 29,
-    "Id": "Lightning",
-    "FlagStat": 2695
+    "Id": "TriggeredByTrap",
+    "FlagStat": 28084
   },
   {
     "_rid": 30,
-    "Id": "Triggerable",
-    "FlagStat": 8691
+    "Id": "ThrowsTrap",
+    "FlagStat": 28088
   },
   {
     "_rid": 31,
-    "Id": "Triggers",
-    "FlagStat": null
+    "Id": "Movement",
+    "FlagStat": 2993
   },
   {
     "_rid": 32,
-    "Id": "Trapped",
-    "FlagStat": null
-  },
-  {
-    "_rid": 33,
-    "Id": "Movement",
-    "FlagStat": 3024
-  },
-  {
-    "_rid": 34,
     "Id": "DamageOverTime",
     "FlagStat": null
   },
   {
-    "_rid": 35,
-    "Id": "RemoteMined",
-    "FlagStat": null
-  },
-  {
-    "_rid": 36,
+    "_rid": 33,
     "Id": "Triggered",
     "FlagStat": null
   },
   {
-    "_rid": 37,
+    "_rid": 34,
     "Id": "Vaal",
-    "FlagStat": 2840
+    "FlagStat": 2813
   },
   {
-    "_rid": 38,
+    "_rid": 35,
     "Id": "Aura",
-    "FlagStat": 2864
+    "FlagStat": 2837
   },
   {
-    "_rid": 39,
+    "_rid": 36,
     "Id": "CanTargetUnusableCorpse",
     "FlagStat": null
   },
   {
-    "_rid": 40,
+    "_rid": 37,
     "Id": "RangedAttack",
     "FlagStat": null
   },
   {
-    "_rid": 41,
+    "_rid": 38,
     "Id": "Chaos",
-    "FlagStat": 2747
+    "FlagStat": 2721
   },
   {
-    "_rid": 42,
+    "_rid": 39,
     "Id": "FixedSpeedProjectile",
     "FlagStat": null
   },
   {
-    "_rid": 43,
+    "_rid": 40,
     "Id": "ThresholdJewelArea",
     "FlagStat": null
   },
   {
-    "_rid": 44,
+    "_rid": 41,
     "Id": "ThresholdJewelProjectile",
     "FlagStat": null
   },
   {
-    "_rid": 45,
+    "_rid": 42,
     "Id": "ThresholdJewelDuration",
     "FlagStat": null
   },
   {
-    "_rid": 46,
+    "_rid": 43,
     "Id": "ThresholdJewelRangedAttack",
     "FlagStat": null
   },
   {
-    "_rid": 47,
+    "_rid": 44,
     "Id": "Channel",
-    "FlagStat": 5964
+    "FlagStat": 5888
   },
   {
-    "_rid": 48,
+    "_rid": 45,
     "Id": "DegenOnlySpellDamage",
     "FlagStat": null
   },
   {
-    "_rid": 49,
+    "_rid": 46,
     "Id": "InbuiltTrigger",
     "FlagStat": null
   },
   {
-    "_rid": 50,
+    "_rid": 47,
     "Id": "Golem",
     "FlagStat": null
   },
   {
-    "_rid": 51,
+    "_rid": 48,
     "Id": "Herald",
-    "FlagStat": 10208
+    "FlagStat": 10014
   },
   {
-    "_rid": 52,
+    "_rid": 49,
     "Id": "AuraAffectsEnemies",
     "FlagStat": null
   },
   {
-    "_rid": 53,
+    "_rid": 50,
     "Id": "NoRuthless",
     "FlagStat": null
   },
   {
-    "_rid": 54,
+    "_rid": 51,
     "Id": "ThresholdJewelSpellDamage",
     "FlagStat": null
   },
   {
-    "_rid": 55,
+    "_rid": 52,
     "Id": "Cascadable",
     "FlagStat": null
   },
   {
-    "_rid": 56,
+    "_rid": 53,
     "Id": "ProjectilesFromUser",
     "FlagStat": null
   },
   {
-    "_rid": 57,
+    "_rid": 54,
     "Id": "MirageArcherCanUse",
     "FlagStat": null
   },
   {
-    "_rid": 58,
+    "_rid": 55,
     "Id": "ProjectileSpiral",
     "FlagStat": null
   },
   {
-    "_rid": 59,
+    "_rid": 56,
     "Id": "SingleMainProjectile",
     "FlagStat": null
   },
   {
-    "_rid": 60,
+    "_rid": 57,
     "Id": "MinionsPersistWhenSkillRemoved",
     "FlagStat": null
   },
   {
-    "_rid": 61,
+    "_rid": 58,
     "Id": "ProjectileNumber",
-    "FlagStat": 5974
+    "FlagStat": 5898
+  },
+  {
+    "_rid": 59,
+    "Id": "Warcry",
+    "FlagStat": 3245
+  },
+  {
+    "_rid": 60,
+    "Id": "Instant",
+    "FlagStat": 7561
+  },
+  {
+    "_rid": 61,
+    "Id": "Brand",
+    "FlagStat": 7967
   },
   {
     "_rid": 62,
-    "Id": "Warcry",
-    "FlagStat": 3275
-  },
-  {
-    "_rid": 63,
-    "Id": "Instant",
-    "FlagStat": 7656
-  },
-  {
-    "_rid": 64,
-    "Id": "Brand",
-    "FlagStat": 8069
-  },
-  {
-    "_rid": 65,
     "Id": "TargetsDestructibleCorpses",
     "FlagStat": null
   },
   {
-    "_rid": 66,
+    "_rid": 63,
     "Id": "NonHitChill",
     "FlagStat": null
   },
   {
-    "_rid": 67,
+    "_rid": 64,
     "Id": "ChillingArea",
     "FlagStat": null
   },
   {
-    "_rid": 68,
+    "_rid": 65,
     "Id": "AppliesCurse",
-    "FlagStat": 2427
+    "FlagStat": 2406
   },
   {
-    "_rid": 69,
+    "_rid": 66,
     "Id": "Barrageable",
     "FlagStat": null
   },
   {
-    "_rid": 70,
+    "_rid": 67,
     "Id": "AuraDuration",
     "FlagStat": null
   },
   {
-    "_rid": 71,
+    "_rid": 68,
     "Id": "AreaSpell",
     "FlagStat": null
   },
   {
-    "_rid": 72,
+    "_rid": 69,
     "Id": "OR",
     "FlagStat": null
   },
   {
-    "_rid": 73,
+    "_rid": 70,
     "Id": "AND",
     "FlagStat": null
   },
   {
-    "_rid": 74,
+    "_rid": 71,
     "Id": "NOT",
     "FlagStat": null
   },
   {
-    "_rid": 75,
+    "_rid": 72,
     "Id": "AppliesMaim",
     "FlagStat": null
   },
   {
-    "_rid": 76,
+    "_rid": 73,
     "Id": "CreatesMinion",
-    "FlagStat": 15952
+    "FlagStat": 15708
   },
   {
-    "_rid": 77,
+    "_rid": 74,
     "Id": "Guard",
-    "FlagStat": 9139
+    "FlagStat": 9024
   },
   {
-    "_rid": 78,
+    "_rid": 75,
     "Id": "Travel",
-    "FlagStat": 9140
+    "FlagStat": 9025
   },
   {
-    "_rid": 79,
+    "_rid": 76,
     "Id": "Blink",
     "FlagStat": null
   },
   {
-    "_rid": 80,
+    "_rid": 77,
     "Id": "CanHaveBlessing",
     "FlagStat": null
   },
   {
-    "_rid": 81,
+    "_rid": 78,
     "Id": "ProjectilesNotFromUser",
     "FlagStat": null
   },
   {
-    "_rid": 82,
+    "_rid": 79,
     "Id": "AttackInPlace",
     "FlagStat": null
   },
   {
-    "_rid": 83,
+    "_rid": 80,
     "Id": "AttackInPlaceIsDefault",
     "FlagStat": null
   },
   {
-    "_rid": 84,
+    "_rid": 81,
     "Id": "Nova",
-    "FlagStat": 10002
+    "FlagStat": 9811
   },
   {
-    "_rid": 85,
+    "_rid": 82,
     "Id": "InstantNoRepeatWhenHeld",
     "FlagStat": null
   },
   {
-    "_rid": 86,
+    "_rid": 83,
     "Id": "InstantShiftAttackForLeftMouse",
     "FlagStat": null
   },
   {
-    "_rid": 87,
+    "_rid": 84,
     "Id": "AuraNotOnCaster",
-    "FlagStat": 10239
+    "FlagStat": 10045
   },
   {
-    "_rid": 88,
+    "_rid": 85,
     "Id": "Banner",
-    "FlagStat": 10240
+    "FlagStat": 10046
   },
   {
-    "_rid": 89,
+    "_rid": 86,
     "Id": "Rain",
-    "FlagStat": 10274
+    "FlagStat": 10080
   },
   {
-    "_rid": 90,
+    "_rid": 87,
     "Id": "Cooldown",
     "FlagStat": null
   },
   {
-    "_rid": 91,
+    "_rid": 88,
     "Id": "ThresholdJewelChaining",
     "FlagStat": null
   },
   {
-    "_rid": 92,
+    "_rid": 89,
     "Id": "Slam",
-    "FlagStat": 11070
+    "FlagStat": 10866
   },
   {
-    "_rid": 93,
-    "Id": "Stance",
-    "FlagStat": 11198
-  },
-  {
-    "_rid": 94,
+    "_rid": 90,
     "Id": "NonRepeatable",
     "FlagStat": null
   },
   {
-    "_rid": 95,
+    "_rid": 91,
     "Id": "UsedByTotem",
     "FlagStat": null
   },
   {
-    "_rid": 96,
+    "_rid": 92,
     "Id": "Steel",
-    "FlagStat": 11616
+    "FlagStat": 11396
+  },
+  {
+    "_rid": 93,
+    "Id": "Hex",
+    "FlagStat": 11523
+  },
+  {
+    "_rid": 94,
+    "Id": "Mark",
+    "FlagStat": 11960
+  },
+  {
+    "_rid": 95,
+    "Id": "Aegis",
+    "FlagStat": 14362
+  },
+  {
+    "_rid": 96,
+    "Id": "Orb",
+    "FlagStat": 22893
   },
   {
     "_rid": 97,
-    "Id": "Hex",
-    "FlagStat": 11743
-  },
-  {
-    "_rid": 98,
-    "Id": "Mark",
-    "FlagStat": 12193
-  },
-  {
-    "_rid": 99,
-    "Id": "Aegis",
-    "FlagStat": 14605
-  },
-  {
-    "_rid": 100,
-    "Id": "Orb",
-    "FlagStat": 23138
-  },
-  {
-    "_rid": 101,
     "Id": "KillNoDamageModifiers",
     "FlagStat": null
   },
   {
-    "_rid": 102,
+    "_rid": 98,
     "Id": "RandomElement",
-    "FlagStat": 13392
+    "FlagStat": 13154
   },
   {
-    "_rid": 103,
-    "Id": "LateConsumeCooldown",
-    "FlagStat": null
-  },
-  {
-    "_rid": 104,
+    "_rid": 99,
     "Id": "Arcane",
     "FlagStat": null
   },
   {
-    "_rid": 105,
+    "_rid": 100,
     "Id": "FixedCastTime",
     "FlagStat": null
   },
   {
-    "_rid": 106,
+    "_rid": 101,
     "Id": "RequiresOffHandNotWeapon",
     "FlagStat": null
   },
   {
-    "_rid": 107,
+    "_rid": 102,
     "Id": "Link",
-    "FlagStat": 14209
+    "FlagStat": 13971
   },
   {
-    "_rid": 108,
+    "_rid": 103,
     "Id": "Blessing",
-    "FlagStat": 14606
+    "FlagStat": 14363
   },
   {
-    "_rid": 109,
+    "_rid": 104,
     "Id": "DynamicCooldown",
     "FlagStat": null
   },
   {
-    "_rid": 110,
+    "_rid": 105,
     "Id": "Microtransaction",
     "FlagStat": null
   },
   {
-    "_rid": 111,
+    "_rid": 106,
     "Id": "OwnerCannotUse",
     "FlagStat": null
   },
   {
-    "_rid": 112,
+    "_rid": 107,
     "Id": "ProjectilesNumberModifiersNotApplied",
     "FlagStat": null
   },
   {
-    "_rid": 113,
+    "_rid": 108,
     "Id": "TotemsAreBallistae",
     "FlagStat": null
   },
   {
-    "_rid": 114,
+    "_rid": 109,
     "Id": "SkillGrantedBySupport",
-    "FlagStat": 22310
+    "FlagStat": 22061
   },
   {
-    "_rid": 115,
+    "_rid": 110,
     "Id": "CrossbowSkill",
-    "FlagStat": 18000
+    "FlagStat": 17696
   },
   {
-    "_rid": 116,
+    "_rid": 111,
     "Id": "CrossbowAmmoSkill",
-    "FlagStat": 13428
+    "FlagStat": 13190
   },
   {
-    "_rid": 117,
+    "_rid": 112,
     "Id": "UseGlobalStats",
     "FlagStat": null
   },
   {
-    "_rid": 118,
-    "Id": "ModifiesNextSkill",
-    "FlagStat": null
-  },
-  {
-    "_rid": 119,
+    "_rid": 113,
     "Id": "OngoingSkill",
     "FlagStat": null
   },
   {
-    "_rid": 120,
+    "_rid": 114,
     "Id": "UsableWhileShapeshifted",
-    "FlagStat": 17853
+    "FlagStat": 17548
+  },
+  {
+    "_rid": 115,
+    "Id": "Meta",
+    "FlagStat": 23574
+  },
+  {
+    "_rid": 116,
+    "Id": "Bear",
+    "FlagStat": 17616
+  },
+  {
+    "_rid": 117,
+    "Id": "Wolf",
+    "FlagStat": 18781
+  },
+  {
+    "_rid": 118,
+    "Id": "Invokable",
+    "FlagStat": 17632
+  },
+  {
+    "_rid": 119,
+    "Id": "CreatesSkeletonMinion",
+    "FlagStat": 17846
+  },
+  {
+    "_rid": 120,
+    "Id": "CreatesUndeadMinion",
+    "FlagStat": 17847
   },
   {
     "_rid": 121,
-    "Id": "Meta",
-    "FlagStat": 23797
+    "Id": "CreatesDemonMinion",
+    "FlagStat": 17848
   },
   {
     "_rid": 122,
-    "Id": "Bear",
-    "FlagStat": 17920
-  },
-  {
-    "_rid": 123,
-    "Id": "Wolf",
-    "FlagStat": 19071
-  },
-  {
-    "_rid": 124,
-    "Id": "Invokable",
-    "FlagStat": 17936
-  },
-  {
-    "_rid": 125,
-    "Id": "CreatesSkeletonMinion",
-    "FlagStat": 18149
-  },
-  {
-    "_rid": 126,
-    "Id": "CreatesUndeadMinion",
-    "FlagStat": 18150
-  },
-  {
-    "_rid": 127,
-    "Id": "CreatesDemonMinion",
-    "FlagStat": 18151
-  },
-  {
-    "_rid": 128,
     "Id": "CommandsMinions",
     "FlagStat": null
   },
   {
-    "_rid": 129,
+    "_rid": 123,
     "Id": "ReservesManually",
     "FlagStat": null
   },
   {
-    "_rid": 130,
+    "_rid": 124,
     "Id": "ConsumesCharges",
-    "FlagStat": 19791
+    "FlagStat": 19505
   },
   {
-    "_rid": 131,
-    "Id": "ManualCooldownConsumption",
-    "FlagStat": null
-  },
-  {
-    "_rid": 132,
+    "_rid": 125,
     "Id": "SupportedByHourglass",
     "FlagStat": null
   },
   {
-    "_rid": 133,
+    "_rid": 126,
     "Id": "SupportedByBreachlordsAmalgam",
     "FlagStat": null
   },
   {
-    "_rid": 134,
+    "_rid": 127,
     "Id": "ConsumesFullyBrokenArmour",
     "FlagStat": null
   },
   {
-    "_rid": 135,
+    "_rid": 128,
     "Id": "SkillConsumesFreeze",
     "FlagStat": null
   },
   {
-    "_rid": 136,
+    "_rid": 129,
     "Id": "SkillConsumesIgnite",
     "FlagStat": null
   },
   {
-    "_rid": 137,
+    "_rid": 130,
     "Id": "SkillConsumesShock",
     "FlagStat": null
   },
   {
-    "_rid": 138,
+    "_rid": 131,
     "Id": "Wall",
     "FlagStat": null
   },
   {
-    "_rid": 139,
+    "_rid": 132,
     "Id": "Persistent",
-    "FlagStat": 18968
+    "FlagStat": 18678
   },
   {
-    "_rid": 140,
+    "_rid": 133,
     "Id": "UsableWhileMoving",
     "FlagStat": null
   },
   {
-    "_rid": 141,
+    "_rid": 134,
     "Id": "CanBecomeArrowRain",
     "FlagStat": null
   },
   {
-    "_rid": 142,
+    "_rid": 135,
     "Id": "MultipleReservation",
     "FlagStat": null
   },
   {
-    "_rid": 143,
+    "_rid": 136,
     "Id": "SupportedByElementalDischarge",
     "FlagStat": null
   },
   {
-    "_rid": 144,
+    "_rid": 137,
     "Id": "Limit",
     "FlagStat": null
   },
   {
-    "_rid": 145,
+    "_rid": 138,
     "Id": "Singlular",
     "FlagStat": null
   },
   {
-    "_rid": 146,
+    "_rid": 139,
     "Id": "GeneratesCharges",
     "FlagStat": null
   },
   {
-    "_rid": 147,
+    "_rid": 140,
     "Id": "EmpowersOtherSkill",
-    "FlagStat": 26429
+    "FlagStat": 26298
   },
   {
-    "_rid": 148,
+    "_rid": 141,
     "Id": "PerformsFinalStrike",
-    "FlagStat": 26315
+    "FlagStat": 26179
   },
   {
-    "_rid": 149,
+    "_rid": 142,
     "Id": "PerfectTiming",
-    "FlagStat": 23927
+    "FlagStat": 23705
   },
   {
-    "_rid": 150,
-    "Id": "CanHaveMultipleOngoingSkillInstances",
-    "FlagStat": null
-  },
-  {
-    "_rid": 151,
+    "_rid": 143,
     "Id": "Sustained",
     "FlagStat": null
   },
   {
-    "_rid": 152,
+    "_rid": 144,
     "Id": "ComboStacking",
-    "FlagStat": 20328
+    "FlagStat": 20046
   },
   {
-    "_rid": 153,
+    "_rid": 145,
     "Id": "SupportedByComboFinisher",
     "FlagStat": null
   },
   {
-    "_rid": 154,
+    "_rid": 146,
     "Id": "Offering",
-    "FlagStat": 19496
+    "FlagStat": 19210
   },
   {
-    "_rid": 155,
+    "_rid": 147,
     "Id": "Retaliation",
     "FlagStat": null
   },
   {
-    "_rid": 156,
+    "_rid": 148,
     "Id": "Shapeshift",
-    "FlagStat": 24221
+    "FlagStat": 24001
   },
   {
-    "_rid": 157,
+    "_rid": 149,
     "Id": "Invocation",
-    "FlagStat": 23798
+    "FlagStat": 23575
   },
   {
-    "_rid": 158,
+    "_rid": 150,
     "Id": "Grenade",
-    "FlagStat": 19756
+    "FlagStat": 19470
   },
   {
-    "_rid": 159,
+    "_rid": 151,
     "Id": "NoDualWield",
     "FlagStat": null
   },
   {
-    "_rid": 160,
+    "_rid": 152,
     "Id": "Jumping",
     "FlagStat": null
   },
   {
-    "_rid": 161,
+    "_rid": 153,
     "Id": "CannotChain",
     "FlagStat": null
   },
   {
-    "_rid": 162,
+    "_rid": 154,
     "Id": "CreatesGroundRune",
     "FlagStat": null
   },
   {
-    "_rid": 163,
+    "_rid": 155,
     "Id": "CreatesFissure",
-    "FlagStat": 24737
+    "FlagStat": 24518
   },
   {
-    "_rid": 164,
-    "Id": "SummonsAttackTotem",
-    "FlagStat": 20205
-  },
-  {
-    "_rid": 165,
+    "_rid": 156,
     "Id": "NonWeaponAttack",
-    "FlagStat": 26329
+    "FlagStat": 26194
   },
   {
-    "_rid": 166,
+    "_rid": 157,
     "Id": "CreatesGroundEffect",
     "FlagStat": null
   },
   {
-    "_rid": 167,
+    "_rid": 158,
     "Id": "SupportedByComboMastery",
     "FlagStat": null
   },
   {
-    "_rid": 168,
+    "_rid": 159,
     "Id": "IceCrystal",
     "FlagStat": null
   },
   {
-    "_rid": 169,
+    "_rid": 160,
     "Id": "SkillConsumesPowerChargesOnUse",
     "FlagStat": null
   },
   {
-    "_rid": 170,
+    "_rid": 161,
     "Id": "SkillConsumesFrenzyChargesOnUse",
     "FlagStat": null
   },
   {
-    "_rid": 171,
+    "_rid": 162,
     "Id": "SkillConsumesEnduranceChargesOnUse",
     "FlagStat": null
   },
   {
-    "_rid": 172,
+    "_rid": 163,
     "Id": "SupportedByFerocity",
     "FlagStat": null
   },
   {
-    "_rid": 173,
+    "_rid": 164,
     "Id": "SupportedByPotential",
     "FlagStat": null
   },
   {
-    "_rid": 174,
+    "_rid": 165,
     "Id": "ProjectileNoCollision",
     "FlagStat": null
   },
   {
-    "_rid": 175,
+    "_rid": 166,
     "Id": "SupportedByExcise",
     "FlagStat": null
   },
   {
-    "_rid": 176,
+    "_rid": 167,
     "Id": "SupportedByExpanse",
     "FlagStat": null
   },
   {
-    "_rid": 177,
+    "_rid": 168,
     "Id": "SupportedByExecrate",
     "FlagStat": null
   },
   {
-    "_rid": 178,
+    "_rid": 169,
     "Id": "IsBlasphemy",
     "FlagStat": null
   },
   {
-    "_rid": 179,
+    "_rid": 170,
     "Id": "PersistentShowsCastTime",
     "FlagStat": null
   },
   {
-    "_rid": 180,
+    "_rid": 171,
     "Id": "GeneratesEnergy",
     "FlagStat": null
   },
   {
-    "_rid": 181,
+    "_rid": 172,
     "Id": "GeneratesRemnants",
-    "FlagStat": 24865
+    "FlagStat": 24652
   },
   {
-    "_rid": 182,
+    "_rid": 173,
     "Id": "CommandableMinion",
     "FlagStat": null
   },
   {
-    "_rid": 183,
+    "_rid": 174,
     "Id": "Bow",
-    "FlagStat": 7611
+    "FlagStat": 7518
   },
   {
-    "_rid": 184,
+    "_rid": 175,
     "Id": "AffectsPresence",
     "FlagStat": null
   },
   {
-    "_rid": 185,
+    "_rid": 176,
     "Id": "GainsStages",
     "FlagStat": null
   },
   {
-    "_rid": 186,
+    "_rid": 177,
     "Id": "HasSeals",
-    "FlagStat": 24738
+    "FlagStat": 24519
   },
   {
-    "_rid": 187,
+    "_rid": 178,
     "Id": "SupportedByExpand",
     "FlagStat": null
   },
   {
-    "_rid": 188,
+    "_rid": 179,
     "Id": "SupportedByUnleash",
     "FlagStat": null
   },
   {
-    "_rid": 189,
+    "_rid": 180,
     "Id": "SupportedBySalvo",
     "FlagStat": null
   },
   {
-    "_rid": 190,
+    "_rid": 181,
     "Id": "Spear",
-    "FlagStat": 18001
+    "FlagStat": 17697
   },
   {
-    "_rid": 191,
+    "_rid": 182,
     "Id": "GroundTargetedProjectile",
     "FlagStat": null
   },
   {
-    "_rid": 192,
+    "_rid": 183,
     "Id": "SupportedByFusillade",
     "FlagStat": null
   },
   {
-    "_rid": 193,
+    "_rid": 184,
     "Id": "HasUsageCondition",
     "FlagStat": null
   },
   {
-    "_rid": 194,
+    "_rid": 185,
     "Id": "SupportedByMobileAssault",
     "FlagStat": null
   },
   {
-    "_rid": 195,
-    "Id": "RequiresBuckler",
-    "FlagStat": null
-  },
-  {
-    "_rid": 196,
+    "_rid": 186,
     "Id": "UsableWhileMounted",
-    "FlagStat": 21268
+    "FlagStat": 20994
   },
   {
-    "_rid": 197,
+    "_rid": 187,
     "Id": "Companion",
     "FlagStat": null
   },
   {
-    "_rid": 198,
+    "_rid": 188,
     "Id": "ConsumesInstillment",
     "FlagStat": null
   },
   {
-    "_rid": 199,
+    "_rid": 189,
     "Id": "CanCancelActions",
     "FlagStat": null
   },
   {
-    "_rid": 200,
+    "_rid": 190,
     "Id": "SupportedByUnmoving",
     "FlagStat": null
   },
   {
-    "_rid": 201,
+    "_rid": 191,
     "Id": "SupportedByCleanse",
     "FlagStat": null
   },
   {
-    "_rid": 202,
+    "_rid": 192,
     "Id": "Hazard",
-    "FlagStat": null
+    "FlagStat": 28892
   },
   {
-    "_rid": 203,
+    "_rid": 193,
     "Id": "SupportedByRally",
     "FlagStat": null
   },
   {
-    "_rid": 204,
+    "_rid": 194,
     "Id": "SupportedByFlamepierce",
     "FlagStat": null
   },
   {
-    "_rid": 205,
+    "_rid": 195,
     "Id": "SupportedByStormchain",
     "FlagStat": null
   },
   {
-    "_rid": 206,
+    "_rid": 196,
     "Id": "SupportedByFreezefork",
     "FlagStat": null
   },
   {
-    "_rid": 207,
+    "_rid": 197,
     "Id": "Palm",
-    "FlagStat": 22318
+    "FlagStat": 22069
   },
   {
-    "_rid": 208,
+    "_rid": 198,
     "Id": "CannotSpiritStrike",
     "FlagStat": null
   },
   {
-    "_rid": 209,
+    "_rid": 199,
     "Id": "SkillConsumesBleeding",
     "FlagStat": null
   },
   {
-    "_rid": 210,
+    "_rid": 200,
     "Id": "SkillConsumesPoison",
     "FlagStat": null
   },
   {
-    "_rid": 211,
+    "_rid": 201,
     "Id": "TargetsDestructibleRareCorpses",
     "FlagStat": null
   },
   {
-    "_rid": 212,
+    "_rid": 202,
     "Id": "SupportedByAncestralAid",
     "FlagStat": null
   },
   {
-    "_rid": 213,
+    "_rid": 203,
     "Id": "MinionsAreUndamagable",
     "FlagStat": null
   },
   {
-    "_rid": 214,
+    "_rid": 204,
     "Id": "GeneratesInfusion",
-    "FlagStat": 21595
+    "FlagStat": 21324
   },
   {
-    "_rid": 215,
+    "_rid": 205,
     "Id": "SkillConsumesParried",
     "FlagStat": null
   },
   {
-    "_rid": 216,
+    "_rid": 206,
     "Id": "DetonatesAfterTime",
     "FlagStat": null
   },
   {
-    "_rid": 217,
+    "_rid": 207,
     "Id": "NoAttackOrCastTime",
     "FlagStat": null
   },
   {
-    "_rid": 218,
+    "_rid": 208,
     "Id": "CreatesCompanion",
-    "FlagStat": 22014
+    "FlagStat": 21750
   },
   {
-    "_rid": 219,
+    "_rid": 209,
     "Id": "CannotTerrainChain",
     "FlagStat": null
   },
   {
-    "_rid": 220,
+    "_rid": 210,
     "Id": "SupportedByTumult",
     "FlagStat": null
   },
   {
-    "_rid": 221,
+    "_rid": 211,
     "Id": "RequiresCharges",
     "FlagStat": null
   },
   {
-    "_rid": 222,
+    "_rid": 212,
     "Id": "CannotConsumeCharges",
     "FlagStat": null
   },
   {
-    "_rid": 223,
+    "_rid": 213,
     "Id": "ConsumesRage",
     "FlagStat": null
   },
   {
-    "_rid": 224,
+    "_rid": 214,
     "Id": "NonDamageArmourBreak",
     "FlagStat": null
   },
   {
-    "_rid": 225,
+    "_rid": 215,
     "Id": "Necrotic",
     "FlagStat": null
   },
   {
-    "_rid": 226,
+    "_rid": 216,
     "Id": "Nature",
     "FlagStat": null
   },
   {
-    "_rid": 227,
+    "_rid": 217,
     "Id": "NoAttackInPlace",
     "FlagStat": null
   },
   {
-    "_rid": 228,
+    "_rid": 218,
     "Id": "DodgeReplacement",
     "FlagStat": null
   },
   {
-    "_rid": 229,
+    "_rid": 219,
     "Id": "SupportedByDurationThree",
     "FlagStat": null
   },
   {
-    "_rid": 230,
+    "_rid": 220,
     "Id": "ToggleSpawnedObjectTargetable_DefaultOn",
     "FlagStat": null
   },
   {
-    "_rid": 231,
+    "_rid": 221,
     "Id": "ToggleSpawnedObjectTargetable_DefaultOff",
     "FlagStat": null
   },
   {
-    "_rid": 232,
+    "_rid": 222,
     "Id": "ReserveInAllSets",
-    "FlagStat": 22955
+    "FlagStat": 22710
   },
   {
-    "_rid": 233,
+    "_rid": 223,
     "Id": "Unleashable",
     "FlagStat": null
   },
   {
-    "_rid": 234,
+    "_rid": 224,
     "Id": "CannotCreateJaggedGround",
     "FlagStat": null
   },
   {
-    "_rid": 235,
+    "_rid": 225,
     "Id": "SingleLevelSkill",
     "FlagStat": null
   },
   {
-    "_rid": 236,
+    "_rid": 226,
     "Id": "SupportedByZarokh",
     "FlagStat": null
   },
   {
-    "_rid": 237,
-    "Id": "SupportedByGarukhan",
-    "FlagStat": null
-  },
-  {
-    "_rid": 238,
-    "Id": "FrozenSpite",
-    "FlagStat": null
-  },
-  {
-    "_rid": 239,
+    "_rid": 227,
     "Id": "ObjectDurability",
     "FlagStat": null
   },
   {
-    "_rid": 240,
+    "_rid": 228,
     "Id": "Detonator",
-    "FlagStat": 23658
+    "FlagStat": 23414
   },
   {
-    "_rid": 241,
+    "_rid": 229,
     "Id": "UnlimitedTotems",
-    "FlagStat": 23711
+    "FlagStat": 23471
   },
   {
-    "_rid": 242,
+    "_rid": 230,
     "Id": "SupportedByHaemoCrystals",
     "FlagStat": null
   },
   {
-    "_rid": 243,
+    "_rid": 231,
     "Id": "SupportedByFlamePillar",
     "FlagStat": null
   },
   {
-    "_rid": 244,
+    "_rid": 232,
     "Id": "CanCreateStoneElementals",
     "FlagStat": null
   },
   {
-    "_rid": 245,
+    "_rid": 233,
     "Id": "RemnantCannotBeShared",
     "FlagStat": null
   },
   {
-    "_rid": 246,
+    "_rid": 234,
     "Id": "GamepadDoNotForceSkillAtLocation",
     "FlagStat": null
   },
   {
-    "_rid": 247,
+    "_rid": 235,
     "Id": "GamepadDeflectable",
     "FlagStat": null
   },
   {
-    "_rid": 248,
+    "_rid": 236,
     "Id": "GamepadForceAllowInteraction",
     "FlagStat": null
   },
   {
-    "_rid": 249,
+    "_rid": 237,
     "Id": "Wyvern",
-    "FlagStat": 20763
+    "FlagStat": 20491
   },
   {
-    "_rid": 250,
+    "_rid": 238,
     "Id": "Plant",
-    "FlagStat": 24586
+    "FlagStat": 24368
   },
   {
-    "_rid": 251,
+    "_rid": 239,
     "Id": "Wind",
-    "FlagStat": 26421
+    "FlagStat": 26290
   },
   {
-    "_rid": 252,
+    "_rid": 240,
     "Id": "SupportedByHayoxi",
     "FlagStat": null
   },
   {
-    "_rid": 253,
+    "_rid": 241,
     "Id": "Storm",
-    "FlagStat": 24411
+    "FlagStat": 24187
   },
   {
-    "_rid": 254,
+    "_rid": 242,
     "Id": "DisableUpdateActionLocationAfterRelease",
-    "FlagStat": 24432
+    "FlagStat": 24208
   },
   {
-    "_rid": 255,
+    "_rid": 243,
     "Id": "InteractsWithElementalGround",
     "FlagStat": null
   },
   {
-    "_rid": 256,
+    "_rid": 244,
     "Id": "SupportedByNovaProjectiles",
     "FlagStat": null
   },
   {
-    "_rid": 257,
+    "_rid": 245,
     "Id": "UsedByProxy",
     "FlagStat": null
   },
   {
-    "_rid": 258,
+    "_rid": 246,
     "Id": "SupportedByEchoingCry",
     "FlagStat": null
   },
   {
-    "_rid": 259,
+    "_rid": 247,
+    "Id": "RequiresBothHands",
+    "FlagStat": null
+  },
+  {
+    "_rid": 248,
     "Id": "SpecialAncestralBoost",
     "FlagStat": null
   },
   {
-    "_rid": 260,
+    "_rid": 249,
     "Id": "Runic",
     "FlagStat": null
   },
   {
-    "_rid": 261,
-    "Id": "ActiveBlock",
-    "FlagStat": 26103
+    "_rid": 250,
+    "Id": "AppliesCoating",
+    "FlagStat": 25680
   },
   {
-    "_rid": 262,
+    "_rid": 251,
+    "Id": "ConsumesCoating",
+    "FlagStat": 25681
+  },
+  {
+    "_rid": 252,
+    "Id": "ReadiedSkill",
+    "FlagStat": null
+  },
+  {
+    "_rid": 253,
+    "Id": "RequiresReadiedStance",
+    "FlagStat": null
+  },
+  {
+    "_rid": 254,
+    "Id": "ActiveBlock",
+    "FlagStat": 25967
+  },
+  {
+    "_rid": 255,
+    "Id": "EntersReadiedStance",
+    "FlagStat": null
+  },
+  {
+    "_rid": 256,
+    "Id": "ReadiedStance",
+    "FlagStat": null
+  },
+  {
+    "_rid": 257,
     "Id": "SupportedByVruunsInevitablity",
     "FlagStat": null
   },
   {
-    "_rid": 263,
+    "_rid": 258,
     "Id": "SupportedByTulsAvalanche",
     "FlagStat": null
   },
   {
-    "_rid": 264,
+    "_rid": 259,
     "Id": "IndeterminateEmpowermentAmount",
     "FlagStat": null
   },
   {
-    "_rid": 265,
+    "_rid": 260,
     "Id": "GamepadDoNotChannelSkillAtLocation",
     "FlagStat": null
   },
   {
-    "_rid": 266,
+    "_rid": 261,
     "Id": "AffectedByCooldownRate",
     "FlagStat": null
   },
   {
-    "_rid": 267,
+    "_rid": 262,
+    "Id": "AffectedByMinionDuration",
+    "FlagStat": null
+  },
+  {
+    "_rid": 263,
     "Id": "UsedByClone",
     "FlagStat": null
   },
   {
-    "_rid": 268,
+    "_rid": 264,
     "Id": "SupportedByAncestralWarriorTotem",
     "FlagStat": null
   },
   {
-    "_rid": 269,
+    "_rid": 265,
     "Id": "SupportedBySpellTotem",
     "FlagStat": null
   },
   {
-    "_rid": 270,
+    "_rid": 266,
     "Id": "SupportedByBallistaTotem",
     "FlagStat": null
   },
   {
-    "_rid": 271,
+    "_rid": 267,
     "Id": "SupportedByMortarTotem",
     "FlagStat": null
   },
   {
-    "_rid": 272,
+    "_rid": 268,
     "Id": "SupportedByFeralInvocation",
     "FlagStat": null
   },
   {
-    "_rid": 273,
+    "_rid": 269,
+    "Id": "SupportedByDarkInvocation",
+    "FlagStat": null
+  },
+  {
+    "_rid": 270,
     "Id": "SupportedByMirageArcher",
     "FlagStat": null
   },
   {
-    "_rid": 274,
+    "_rid": 271,
     "Id": "SupportedByMirageDeadeye",
     "FlagStat": null
   },
   {
-    "_rid": 275,
+    "_rid": 272,
     "Id": "SupportedByHollowForm",
     "FlagStat": null
   },
   {
-    "_rid": 276,
+    "_rid": 273,
     "Id": "SupportedByAnimusSplinters",
     "FlagStat": null
   },
   {
-    "_rid": 277,
+    "_rid": 274,
     "Id": "HasNoCost",
     "FlagStat": null
   },
   {
-    "_rid": 278,
+    "_rid": 275,
     "Id": "SupportedByBattershout",
     "FlagStat": null
   },
   {
-    "_rid": 279,
+    "_rid": 276,
     "Id": "SupportedByRuneforgedBlades",
     "FlagStat": null
   },
   {
-    "_rid": 280,
+    "_rid": 277,
     "Id": "SupportedByExploitWeakness",
     "FlagStat": null
   },
   {
-    "_rid": 281,
+    "_rid": 278,
     "Id": "SupportedByDrainedAilment",
     "FlagStat": null
   },
   {
-    "_rid": 282,
+    "_rid": 279,
     "Id": "SkillConsumesDazed",
     "FlagStat": null
   },
   {
-    "_rid": 283,
+    "_rid": 280,
     "Id": "SupportedByDazzle",
     "FlagStat": null
   },
   {
-    "_rid": 284,
+    "_rid": 281,
     "Id": "SupportedByFrostfire",
     "FlagStat": null
   },
   {
-    "_rid": 285,
+    "_rid": 282,
     "Id": "SupportedByBitingFrost",
     "FlagStat": null
   },
   {
-    "_rid": 286,
+    "_rid": 283,
     "Id": "SupportedByJaggedGround",
     "FlagStat": null
   },
   {
-    "_rid": 287,
+    "_rid": 284,
     "Id": "SupportedByAbidingHex",
     "FlagStat": null
   },
   {
-    "_rid": 288,
+    "_rid": 285,
     "Id": "SupportedByFrenziedRiposte",
     "FlagStat": null
   },
   {
-    "_rid": 289,
+    "_rid": 286,
     "Id": "SupportedByCreepingChill",
     "FlagStat": null
+  },
+  {
+    "_rid": 287,
+    "Id": "SupportedByDemonMagus",
+    "FlagStat": null
+  },
+  {
+    "_rid": 288,
+    "Id": "CannotHaveCooldown",
+    "FlagStat": null
+  },
+  {
+    "_rid": 289,
+    "Id": "CannotHaveUsageCondition",
+    "FlagStat": null
+  },
+  {
+    "_rid": 290,
+    "Id": "OnlyGrantedFromOffhand",
+    "FlagStat": null
+  },
+  {
+    "_rid": 291,
+    "Id": "CreatesSandDisk",
+    "FlagStat": null
+  },
+  {
+    "_rid": 292,
+    "Id": "KillingBlowsSliceEnemies",
+    "FlagStat": null
+  },
+  {
+    "_rid": 293,
+    "Id": "AppliesWindBlades",
+    "FlagStat": null
+  },
+  {
+    "_rid": 294,
+    "Id": "AppliesParried",
+    "FlagStat": null
+  },
+  {
+    "_rid": 295,
+    "Id": "AppliesDecay",
+    "FlagStat": null
+  },
+  {
+    "_rid": 296,
+    "Id": "CanGainGlory",
+    "FlagStat": null
+  },
+  {
+    "_rid": 297,
+    "Id": "CreatesBuriedBlades",
+    "FlagStat": null
+  },
+  {
+    "_rid": 298,
+    "Id": "BuriedBlade",
+    "FlagStat": 27914
+  },
+  {
+    "_rid": 299,
+    "Id": "Fragment",
+    "FlagStat": 27840
+  },
+  {
+    "_rid": 300,
+    "Id": "IceFragment",
+    "FlagStat": 27903
+  },
+  {
+    "_rid": 301,
+    "Id": "OverchannelSkill",
+    "FlagStat": null
+  },
+  {
+    "_rid": 302,
+    "Id": "GrantsStealth",
+    "FlagStat": 28016
+  },
+  {
+    "_rid": 303,
+    "Id": "DoesNotBreakStealth",
+    "FlagStat": 28021
+  },
+  {
+    "_rid": 304,
+    "Id": "TicksCooldownInStealth",
+    "FlagStat": 28493
+  },
+  {
+    "_rid": 305,
+    "Id": "Bone",
+    "FlagStat": 28128
+  },
+  {
+    "_rid": 306,
+    "Id": "ChannelSkillCanRequeue",
+    "FlagStat": null
+  },
+  {
+    "_rid": 307,
+    "Id": "CreatesShades",
+    "FlagStat": 28454
+  },
+  {
+    "_rid": 308,
+    "Id": "CreatesPackCompanion",
+    "FlagStat": 28592
+  },
+  {
+    "_rid": 309,
+    "Id": "UsedByDemonShade",
+    "FlagStat": null
+  },
+  {
+    "_rid": 310,
+    "Id": "SupportedByMeginordLineage",
+    "FlagStat": null
+  },
+  {
+    "_rid": 311,
+    "Id": "SupportedByArmourImplosion",
+    "FlagStat": null
+  },
+  {
+    "_rid": 312,
+    "Id": "NotUsedByDuplicants",
+    "FlagStat": null
+  },
+  {
+    "_rid": 313,
+    "Id": "SupportedByDeadRinger",
+    "FlagStat": null
+  },
+  {
+    "_rid": 314,
+    "Id": "SupportedBySoleraisSpite",
+    "FlagStat": null
+  },
+  {
+    "_rid": 315,
+    "Id": "SupportedByBrutusBrain",
+    "FlagStat": null
+  },
+  {
+    "_rid": 316,
+    "Id": "ConsumesInfusion",
+    "FlagStat": null
+  },
+  {
+    "_rid": 317,
+    "Id": "CreatesGasCloud",
+    "FlagStat": null
+  },
+  {
+    "_rid": 318,
+    "Id": "IsTempestBell",
+    "FlagStat": null
+  },
+  {
+    "_rid": 319,
+    "Id": "Merging",
+    "FlagStat": 30091
   }
 ]

@@ -26,6 +26,18 @@
         "dexterity": 0.5
       }
     },
+    "Duelist": {
+      "passiveTreeCharacterId": 3,
+      "passiveTreeStart": "str_dex",
+      "ascendancies": [
+        "Master at Arms",
+        "Knight"
+      ],
+      "attributes": {
+        "strength": 0.5,
+        "dexterity": 0.5
+      }
+    },
     "Ranger": {
       "passiveTreeCharacterId": 2,
       "passiveTreeStart": "dex",
@@ -87,6 +99,18 @@
         "intelligence": 0.5
       }
     },
+    "Shadow": {
+      "passiveTreeCharacterId": 4,
+      "passiveTreeStart": "dex_int",
+      "ascendancies": [
+        "Assassin",
+        "Infiltrator"
+      ],
+      "attributes": {
+        "dexterity": 0.5,
+        "intelligence": 0.5
+      }
+    },
     "Druid": {
       "passiveTreeCharacterId": 11,
       "passiveTreeStart": "str_int",
@@ -110,6 +134,17 @@
         ],
         "attributes": {
           "strength": 1.0
+        }
+      },
+      {
+        "name": "Two-handed Sword",
+        "tags": [
+          "sword",
+          "melee"
+        ],
+        "attributes": {
+          "strength": 0.5,
+          "dexterity": 0.5
         }
       },
       {
@@ -142,6 +177,17 @@
         "attributes": {
           "strength": 0.5,
           "dexterity": 0.5
+        }
+      },
+      {
+        "name": "Trap",
+        "tags": [
+          "trap",
+          "ranged"
+        ],
+        "attributes": {
+          "dexterity": 0.5,
+          "intelligence": 0.5
         }
       },
       {
@@ -180,6 +226,28 @@
         ],
         "attributes": {
           "strength": 1.0
+        }
+      },
+      {
+        "name": "One-handed Sword",
+        "tags": [
+          "sword",
+          "melee"
+        ],
+        "attributes": {
+          "strength": 0.5,
+          "dexterity": 0.5
+        }
+      },
+      {
+        "name": "Dagger",
+        "tags": [
+          "dagger",
+          "melee"
+        ],
+        "attributes": {
+          "dexterity": 0.5,
+          "intelligence": 0.5
         }
       },
       {
@@ -223,6 +291,8 @@
         "name": "Shield",
         "one-handed": [
           "One-handed Mace",
+          "One-handed Sword",
+          "Dagger",
           "Spear",
           "Wand",
           "Sceptre"
@@ -242,6 +312,8 @@
         "name": "Buckler",
         "one-handed": [
           "One-handed Mace",
+          "One-handed Sword",
+          "Dagger",
           "Spear",
           "Wand",
           "Sceptre"
@@ -259,6 +331,8 @@
         "name": "Focus",
         "one-handed": [
           "One-handed Mace",
+          "One-handed Sword",
+          "Dagger",
           "Spear",
           "Wand",
           "Sceptre"
@@ -288,6 +362,8 @@
       {
         "name": "Sceptre",
         "one-handed": [
+          "One-handed Sword",
+          "Dagger",
           "Spear",
           "Wand"
         ],
@@ -313,6 +389,34 @@
         ],
         "attributes": {
           "strength": 1.0
+        }
+      },
+      {
+        "name": "One-handed Sword",
+        "one-handed": [
+          "One-handed Sword"
+        ],
+        "tags": [
+          "sword",
+          "melee"
+        ],
+        "attributes": {
+          "strength": 0.5,
+          "dexterity": 0.5
+        }
+      },
+      {
+        "name": "Dagger",
+        "one-handed": [
+          "Dagger"
+        ],
+        "tags": [
+          "dagger",
+          "melee"
+        ],
+        "attributes": {
+          "dexterity": 0.5,
+          "intelligence": 0.5
         }
       }
     ]

@@ -1,0 +1,794 @@
+{
+  "schema_version": "update_pipeline.v3",
+  "run_id": "2026-12-21T15-15-58+00-00",
+  "profile": "full-patch",
+  "poe_version": "1.0.0",
+  "status": "failed",
+  "started_at": "2026-12-21T15:15:58+00:00",
+  "finished_at": "2026-12-21T15:20:35+00:00",
+  "duration_ms": 277000,
+  "environment": {
+    "python_version": "3.9.6",
+    "cwd": "/Users/ttrombadore/git/randomancer",
+    "lang": "us",
+    "timeout": 20.0,
+    "sleep": 0.25,
+    "resume": false,
+    "disable_network": false,
+    "strict": false,
+    "fail_fast": true,
+    "semantic_stability_check": true
+  },
+  "guarantees": {
+    "orchestration_only": true,
+    "note": "This pipeline does not replace or rewrite enrichment logic. It only invokes the existing helper scripts, verifies outputs, and summarizes results."
+  },
+  "git": {
+    "available": true,
+    "branch": "1.0-release-data-refresh",
+    "commit": "5dbec2f83fc4237bad358cb31b8884945ad6babc",
+    "dirty": false
+  },
+  "steps": [
+    {
+      "name": "generate_tag_rules_js",
+      "status": "passed",
+      "duration_ms": 41,
+      "returncode": 0,
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/ttrombadore/git/randomancer/data/helperScripts/generate_tag_rules_js.py"
+      ],
+      "description": "Sync browser tag rules from the shared JSON source.",
+      "outputs": [
+        "js/generated/tag-normalization-rules.js"
+      ],
+      "warnings": [],
+      "errors": [],
+      "stdout_tail": "Wrote /Users/ttrombadore/git/randomancer/js/generated/tag-normalization-rules.js",
+      "stderr_tail": "",
+      "artifact_summary": {}
+    },
+    {
+      "name": "enrich_skills",
+      "status": "passed",
+      "duration_ms": 385,
+      "returncode": 0,
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/ttrombadore/git/randomancer/data/helperScripts/enrich_skills.py"
+      ],
+      "description": "Rebuild skills_enriched from local datamined skill tables.",
+      "outputs": [
+        "data/enriched/skills_enriched.json"
+      ],
+      "warnings": [],
+      "errors": [],
+      "stdout_tail": "[enrich_skills] Loading tables from /Users/ttrombadore/git/randomancer/data/datamined/skills_tables\n[enrich_skills] effect_tags enabled: 9981 statsets, 30151 stats\n[enrich_skills] Wrote 1492 gems (active=762 support=730) to /Users/ttrombadore/git/randomancer/data/enriched/skills_enriched.json\n[enrich_skills] Missing base=0 effect=0 granted=0",
+      "stderr_tail": "",
+      "artifact_summary": {
+        "skills_enriched": {
+          "exists": true,
+          "bytes": 3900431,
+          "sha256": "1af9fa0fe5d5f9489b203528f42f45dcaf943aa5d9e348e1fdd1fd557a177732",
+          "semantic_sha256": "930eed2a9bf8f072be12d3d86c9cb553017b4a0a77ed0097cc6c68d3dd0bbcf2",
+          "rows": 1492,
+          "active_count": 762,
+          "support_count": 730,
+          "distinct_tag_count": 818,
+          "distinct_effect_tag_count": 20,
+          "row_identity_set_sha256": "e6600f43c72ed944af3249288e4b7f23deac4ba5da300b96f53badaf8cc0ce44"
+        }
+      }
+    },
+    {
+      "name": "enrich_passives",
+      "status": "passed",
+      "duration_ms": 152,
+      "returncode": 0,
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/ttrombadore/git/randomancer/data/helperScripts/enrich_passives.py",
+        "--lang",
+        "us",
+        "--timeout",
+        "20.0"
+      ],
+      "description": "Rebuild passives_enriched and passive_scrape_report.",
+      "outputs": [
+        "data/enriched/passives_enriched.json",
+        "data/enriched/passive_scrape_report.json"
+      ],
+      "warnings": [],
+      "errors": [],
+      "stdout_tail": "Wrote 0 nodes to /Users/ttrombadore/git/randomancer/data/enriched/passives_enriched.json\nWrote scrape coverage report to /Users/ttrombadore/git/randomancer/data/enriched/passive_scrape_report.json\nBy type: {}",
+      "stderr_tail": "",
+      "artifact_summary": {
+        "passives_enriched": {
+          "exists": true,
+          "bytes": 1717,
+          "sha256": "a8e00341ce64964abc1a56ec8f80a75946bce12b77d457e6b043d69cfa2e4aa2",
+          "semantic_sha256": "75c71eb44318201c362a9d50c5183f056705ebca30bb0d3a959e80a48e84305e",
+          "nodes": 0,
+          "keystone_count": 0,
+          "ascendancy_count": 0,
+          "notable_count": 0,
+          "distinct_tag_count": 0,
+          "scrape_matched_count": 0,
+          "ascendancy_group_count": 27,
+          "row_identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "passive_scrape_report": {
+          "exists": true,
+          "bytes": 1798,
+          "sha256": "5b91c208bb88b4b9572b4d7340d902a0e31568107861b2f364b6ca5d31179b3b",
+          "semantic_sha256": "89b16acdc712532ed61aa4186b6a81bc4f006819d54ca6034c3f9ad186e4565b",
+          "totalKeystones": 0,
+          "keystonesScrapeMatched": 0,
+          "keystonesUnmatched": 0,
+          "totalAscendancyNodes": 0,
+          "ascendancyScrapeMatched": 0,
+          "ascendancyUnmatched": 0,
+          "nodesUsingScrapedLines": 0,
+          "nodesUsingDataminedFallback": 0,
+          "nodesWithTagsEnhancedByScraping": 0,
+          "nodesUsingSanitizedScrapedLines": 0,
+          "scrapeMatchesRejectedForBadLines": 0,
+          "ascendancyBlankLinesAfterMerge": 0,
+          "statlessAscendancyNodesUsingSkillFallback": 0,
+          "scrapedFragmentRejections": 0,
+          "overviewPageFallbackMatches": 0,
+          "network_error_count": 0
+        }
+      }
+    },
+    {
+      "name": "scrape_poe2db_uniques_min",
+      "status": "passed",
+      "duration_ms": 246600,
+      "returncode": 0,
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/ttrombadore/git/randomancer/data/helperScripts/scrape_poe2db_uniques_min.py",
+        "--lang",
+        "us",
+        "--timeout",
+        "20.0",
+        "--sleep",
+        "0.25"
+      ],
+      "description": "Refresh the runtime uniques scrape from PoE2DB.",
+      "outputs": [
+        "data/enriched/poe2db_uniques_min.json"
+      ],
+      "warnings": [],
+      "errors": [],
+      "stdout_tail": "",
+      "stderr_tail": "/Users/ttrombadore/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020\n  warnings.warn(",
+      "artifact_summary": {
+        "poe2db_uniques_min": {
+          "exists": true,
+          "bytes": 507610,
+          "sha256": "04ff86ff0e4b96babee32bf8b7ed2f361e0ebde9269d81fb3e9f2a96bc6b69b6",
+          "semantic_sha256": "b927a3e308f77d70905162916f6ec206ede4a8f72a7fb304e28a531f362b33d4",
+          "items": 444,
+          "slot_count": 63,
+          "distinct_tag_count": 275,
+          "items_with_granted_skills": 94,
+          "row_identity_set_sha256": "4ce614f4abf7599a92dd15e875b9a4f15f92b7230d772a03e87daacedd86d45c"
+        }
+      }
+    },
+    {
+      "name": "generate_recommendation_catalog_v3",
+      "status": "passed",
+      "duration_ms": 28845,
+      "returncode": 0,
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/ttrombadore/git/randomancer/data/helperScripts/generate_recommendation_catalog_v3.py"
+      ],
+      "description": "Build the additive semantic recommendation catalog from current enriched and datamined sources.",
+      "outputs": [
+        "data/enriched/recommendation_catalog_v3.json",
+        "data/enriched/recommendation_catalog_v3_report.json",
+        "data/enriched/recommendation_granted_skill_access_v3.json",
+        "data/enriched/recommendation_skill_crafting_v3.json"
+      ],
+      "warnings": [],
+      "errors": [],
+      "stdout_tail": "Wrote 1936 entities to /Users/ttrombadore/git/randomancer/data/enriched/recommendation_catalog_v3.json\nWrote semantic coverage report to /Users/ttrombadore/git/randomancer/data/enriched/recommendation_catalog_v3_report.json\nWrote granted skill access map to /Users/ttrombadore/git/randomancer/data/enriched/recommendation_granted_skill_access_v3.json\nWrote skill crafting map to /Users/ttrombadore/git/randomancer/data/enriched/recommendation_skill_crafting_v3.json",
+      "stderr_tail": "",
+      "artifact_summary": {
+        "recommendation_catalog_v3": {
+          "exists": true,
+          "bytes": 3127209,
+          "sha256": "14f78cebdd00a2cb1fac590030722919e7fe64d07346532c7820d1985071cba2",
+          "semantic_sha256": "4c33c867a56eb08dc2ffff8db5f69fb42e7bac4de4cba7df592829a178b66894",
+          "entity_count": 1936,
+          "fact_count": 4603,
+          "content_type_counts": {
+            "active_skill": 762,
+            "support_gem": 730,
+            "unique": 444
+          },
+          "fact_relation_counts": {
+            "consumes": 424,
+            "converts": 132,
+            "creates": 97,
+            "generates": 82,
+            "has_property": 883,
+            "inflicts": 295,
+            "modifies": 1364,
+            "occupies": 444,
+            "prevents": 441,
+            "provides": 348,
+            "replaces": 20,
+            "requires": 73
+          },
+          "candidate_role_counts": {
+            "defense": 191,
+            "enabler": 860,
+            "payoff": 203,
+            "primary_damage": 467,
+            "recovery": 157,
+            "setup_control": 308,
+            "utility": 290
+          },
+          "row_identity_set_sha256": "7254275a883b930ca708818348b4b55afe0fa800fd61b16c54b06a647c99f8e8"
+        },
+        "recommendation_catalog_v3_report": {
+          "exists": true,
+          "bytes": 25254,
+          "sha256": "51b307f2c56f34a624f5e3d4b744b5760b376cf62c773cd64a077b5ebd7d08bf",
+          "semantic_sha256": "c9910a38fb46e3d7e5ecf0558456e7331906d490632f4fe1197c6c5d6381c174",
+          "entity_count": 1936,
+          "fact_count": 4603,
+          "entities_with_facts": 1505,
+          "entities_without_facts": 431,
+          "support_entities_with_allowed_types": 698,
+          "support_entities_with_excluded_types": 275,
+          "support_family_count": 583,
+          "tiered_support_family_count": 119,
+          "tiered_support_entity_count": 263,
+          "support_entities_with_bridge_facts": 121,
+          "support_entities_with_conflicts": 47,
+          "passives_with_more_than_two_source_stats": 0,
+          "passives_with_granted_skill_links": 0
+        },
+        "recommendation_granted_skill_access_v3": {
+          "exists": true,
+          "bytes": 9352,
+          "sha256": "304dc27e4660159d533b72d8ccdfa7799218d9abb0accda19c9b8f50b6bdbe54",
+          "semantic_sha256": "b5ece3752bf55de0a4e708cd05acd77053bed96a7d37aa8be02ce036f70b6cae"
+        },
+        "recommendation_skill_crafting_v3": {
+          "exists": true,
+          "bytes": 124811,
+          "sha256": "bb40faa15849746355e2e996fc67801bbf05653fe7870d27f3e0c5fecf137919",
+          "semantic_sha256": "6331bc4681e8acb150686c424170c1b38294f5eac6533ebc07cb75410eb2c69c"
+        }
+      }
+    },
+    {
+      "name": "validate_recommendation_catalog_v3",
+      "status": "failed",
+      "duration_ms": 172,
+      "returncode": 1,
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "/Users/ttrombadore/git/randomancer/data/helperScripts/validate_recommendation_catalog_v3.py"
+      ],
+      "description": "Validate recommendation v3 schema, source parity, and semantic regression fixtures.",
+      "outputs": [],
+      "warnings": [],
+      "errors": [
+        "Exited with code 1."
+      ],
+      "stdout_tail": "",
+      "stderr_tail": "Recommendation catalog v3 validation failed with 9 error(s):\n- catalog assertion entity not found: 'Avatar of Fire'\n- catalog assertion entity not found: 'Avatar of Fire'\n- catalog assertion failed for 'Plague Bearer': {'relation': 'requires', 'mechanic': 'poison'}\n- catalog assertion entity not found: 'Galvanic Shards'\n- catalog assertion entity not found: 'Galvanic Shards'\n- catalog forbidden assertion entity not found: 'Galvanic Shards'\n- full passive stat lists were not preserved\n- passive GrantedSkill relationships were not preserved\n- ordinary notable weapon requirements were not preserved",
+      "artifact_summary": {}
+    }
+  ],
+  "artifacts": {
+    "skills_enriched": "data/enriched/skills_enriched.json",
+    "passives_enriched": "data/enriched/passives_enriched.json",
+    "poe2db_uniques_min": "data/enriched/poe2db_uniques_min.json",
+    "keystone_tooltips": "data/enriched/keystone_tooltips.json",
+    "passive_scrape_report": "data/enriched/passive_scrape_report.json",
+    "challenge_generated_pools": "data/enriched/challenge_generated_pools.json",
+    "tag_vocab_audit": "data/enriched/tag_vocab_audit.json",
+    "recommendation_catalog_v3": "data/enriched/recommendation_catalog_v3.json",
+    "recommendation_catalog_v3_report": "data/enriched/recommendation_catalog_v3_report.json",
+    "recommendation_granted_skill_access_v3": "data/enriched/recommendation_granted_skill_access_v3.json",
+    "recommendation_skill_crafting_v3": "data/enriched/recommendation_skill_crafting_v3.json"
+  },
+  "diff": {
+    "skills_enriched": {
+      "active_count": {
+        "before": 558,
+        "after": 762,
+        "delta": 204
+      },
+      "bytes": {
+        "before": 2996836,
+        "after": 3900431,
+        "delta": 903595
+      },
+      "distinct_effect_tag_count": {
+        "before": 19,
+        "after": 20,
+        "delta": 1
+      },
+      "distinct_tag_count": {
+        "before": 675,
+        "after": 818,
+        "delta": 143
+      },
+      "row_identity_set_sha256": {
+        "before": "e40b204890fe2bbe3f1cf2aef96dc7ff0c0f2da9f7a0361e0b162a78daec1f43",
+        "after": "e6600f43c72ed944af3249288e4b7f23deac4ba5da300b96f53badaf8cc0ce44"
+      },
+      "rows": {
+        "before": 1191,
+        "after": 1492,
+        "delta": 301
+      },
+      "semantic_sha256": {
+        "before": "bd1a74189be3b6ca332bd8eeb6a17ac814c71fb72209d6acf3bf7f49c1a47139",
+        "after": "930eed2a9bf8f072be12d3d86c9cb553017b4a0a77ed0097cc6c68d3dd0bbcf2"
+      },
+      "sha256": {
+        "before": "99319257db0d4ebef7f9cdf87d907ac58b2ebd62aae51feaab8161b36fc03d48",
+        "after": "1af9fa0fe5d5f9489b203528f42f45dcaf943aa5d9e348e1fdd1fd557a177732"
+      },
+      "support_count": {
+        "before": 633,
+        "after": 730,
+        "delta": 97
+      }
+    },
+    "passives_enriched": {
+      "ascendancy_count": {
+        "before": 215,
+        "after": 0,
+        "delta": -215
+      },
+      "ascendancy_group_count": {
+        "before": 23,
+        "after": 27,
+        "delta": 4
+      },
+      "bytes": {
+        "before": 1613391,
+        "after": 1717,
+        "delta": -1611674
+      },
+      "distinct_tag_count": {
+        "before": 44,
+        "after": 0,
+        "delta": -44
+      },
+      "keystone_count": {
+        "before": 34,
+        "after": 0,
+        "delta": -34
+      },
+      "nodes": {
+        "before": 1329,
+        "after": 0,
+        "delta": -1329
+      },
+      "notable_count": {
+        "before": 1080,
+        "after": 0,
+        "delta": -1080
+      },
+      "row_identity_set_sha256": {
+        "before": "aec05c74eb27bb9aadbf4a53f6ccd46d3aa8c580657fe44f9300344adea7dd03",
+        "after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "scrape_matched_count": {
+        "before": 247,
+        "after": 0,
+        "delta": -247
+      },
+      "semantic_sha256": {
+        "before": "1509969e1fea357feb60b966279745d510749726b8f67c8b8a4824f5810d50b1",
+        "after": "75c71eb44318201c362a9d50c5183f056705ebca30bb0d3a959e80a48e84305e"
+      },
+      "sha256": {
+        "before": "7945e5c386a788e0b139af54880d7b14e09afe34224bcd07fa856383cc4df6df",
+        "after": "a8e00341ce64964abc1a56ec8f80a75946bce12b77d457e6b043d69cfa2e4aa2"
+      }
+    },
+    "passive_scrape_report": {
+      "ascendancyBlankLinesAfterMerge": {
+        "before": 1,
+        "after": 0,
+        "delta": -1
+      },
+      "ascendancyScrapeMatched": {
+        "before": 213,
+        "after": 0,
+        "delta": -213
+      },
+      "ascendancyUnmatched": {
+        "before": 2,
+        "after": 0,
+        "delta": -2
+      },
+      "bytes": {
+        "before": 48021,
+        "after": 1798,
+        "delta": -46223
+      },
+      "keystonesScrapeMatched": {
+        "before": 34,
+        "after": 0,
+        "delta": -34
+      },
+      "nodesUsingDataminedFallback": {
+        "before": 1097,
+        "after": 0,
+        "delta": -1097
+      },
+      "nodesUsingSanitizedScrapedLines": {
+        "before": 232,
+        "after": 0,
+        "delta": -232
+      },
+      "nodesUsingScrapedLines": {
+        "before": 232,
+        "after": 0,
+        "delta": -232
+      },
+      "nodesWithTagsEnhancedByScraping": {
+        "before": 82,
+        "after": 0,
+        "delta": -82
+      },
+      "overviewPageFallbackMatches": {
+        "before": 117,
+        "after": 0,
+        "delta": -117
+      },
+      "scrapeMatchesRejectedForBadLines": {
+        "before": 15,
+        "after": 0,
+        "delta": -15
+      },
+      "scrapedFragmentRejections": {
+        "before": 1,
+        "after": 0,
+        "delta": -1
+      },
+      "semantic_sha256": {
+        "before": "825ad4b693d0e795b515c1b7c37e345001f5b1429486d9164c902f867263ea8a",
+        "after": "89b16acdc712532ed61aa4186b6a81bc4f006819d54ca6034c3f9ad186e4565b"
+      },
+      "sha256": {
+        "before": "598873ad45c4f7bd937c7bb40dc29b0d3b1249cd44b70ae55aeedbb7da41cc8e",
+        "after": "5b91c208bb88b4b9572b4d7340d902a0e31568107861b2f364b6ca5d31179b3b"
+      },
+      "statlessAscendancyNodesUsingSkillFallback": {
+        "before": 3,
+        "after": 0,
+        "delta": -3
+      },
+      "totalAscendancyNodes": {
+        "before": 215,
+        "after": 0,
+        "delta": -215
+      },
+      "totalKeystones": {
+        "before": 34,
+        "after": 0,
+        "delta": -34
+      }
+    },
+    "recommendation_catalog_v3": {
+      "bytes": {
+        "before": 3382108,
+        "after": 3127209,
+        "delta": -254899
+      },
+      "candidate_role_counts": {
+        "before": {
+          "defense": 423,
+          "enabler": 1279,
+          "payoff": 182,
+          "primary_damage": 346,
+          "recovery": 250,
+          "setup_control": 280,
+          "utility": 206
+        },
+        "after": {
+          "defense": 191,
+          "enabler": 860,
+          "payoff": 203,
+          "primary_damage": 467,
+          "recovery": 157,
+          "setup_control": 308,
+          "utility": 290
+        }
+      },
+      "content_type_counts": {
+        "before": {
+          "active_skill": 558,
+          "ascendancy_passive": 215,
+          "keystone": 34,
+          "passive": 1080,
+          "support_gem": 633,
+          "unique": 444
+        },
+        "after": {
+          "active_skill": 762,
+          "support_gem": 730,
+          "unique": 444
+        }
+      },
+      "entity_count": {
+        "before": 2964,
+        "after": 1936,
+        "delta": -1028
+      },
+      "fact_count": {
+        "before": 5664,
+        "after": 4603,
+        "delta": -1061
+      },
+      "fact_relation_counts": {
+        "before": {
+          "consumes": 394,
+          "converts": 128,
+          "creates": 81,
+          "exclusive_to": 215,
+          "generates": 60,
+          "has_property": 672,
+          "inflicts": 283,
+          "modifies": 2460,
+          "occupies": 444,
+          "prevents": 378,
+          "provides": 437,
+          "replaces": 27,
+          "requires": 85
+        },
+        "after": {
+          "consumes": 424,
+          "converts": 132,
+          "creates": 97,
+          "generates": 82,
+          "has_property": 883,
+          "inflicts": 295,
+          "modifies": 1364,
+          "occupies": 444,
+          "prevents": 441,
+          "provides": 348,
+          "replaces": 20,
+          "requires": 73
+        }
+      },
+      "row_identity_set_sha256": {
+        "before": "b53d26b57fca6517c4e0ec7775310921e2748d03a1f5b1b0e0a6d08ce0c7b9e6",
+        "after": "7254275a883b930ca708818348b4b55afe0fa800fd61b16c54b06a647c99f8e8"
+      },
+      "semantic_sha256": {
+        "before": "98e3b21a2d7a336ec9c8359ef54e5bb7501d9aee98f55cc16818b2a35117bf54",
+        "after": "4c33c867a56eb08dc2ffff8db5f69fb42e7bac4de4cba7df592829a178b66894"
+      },
+      "sha256": {
+        "before": "c229164324561e4bbabf173359b805a25db7f068ffa84705d0905fd51322f386",
+        "after": "14f78cebdd00a2cb1fac590030722919e7fe64d07346532c7820d1985071cba2"
+      }
+    },
+    "recommendation_catalog_v3_report": {
+      "bytes": {
+        "before": 34733,
+        "after": 25254,
+        "delta": -9479
+      },
+      "entities_with_facts": {
+        "before": 2145,
+        "after": 1505,
+        "delta": -640
+      },
+      "entities_without_facts": {
+        "before": 819,
+        "after": 431,
+        "delta": -388
+      },
+      "entity_count": {
+        "before": 2964,
+        "after": 1936,
+        "delta": -1028
+      },
+      "fact_count": {
+        "before": 5664,
+        "after": 4603,
+        "delta": -1061
+      },
+      "passives_with_granted_skill_links": {
+        "before": 50,
+        "after": 0,
+        "delta": -50
+      },
+      "passives_with_more_than_two_source_stats": {
+        "before": 181,
+        "after": 0,
+        "delta": -181
+      },
+      "semantic_sha256": {
+        "before": "ed41a33f46b9c7872b930c5cdbfc753ac14c74ceb59cc58f4a5bbd6f2635df82",
+        "after": "c9910a38fb46e3d7e5ecf0558456e7331906d490632f4fe1197c6c5d6381c174"
+      },
+      "sha256": {
+        "before": "7e8afa48ed31681b4bdaad4d51ddde0020fbc3796064bf622fa25bc7ff248653",
+        "after": "51b307f2c56f34a624f5e3d4b744b5760b376cf62c773cd64a077b5ebd7d08bf"
+      },
+      "support_entities_with_allowed_types": {
+        "before": 603,
+        "after": 698,
+        "delta": 95
+      },
+      "support_entities_with_bridge_facts": {
+        "before": 111,
+        "after": 121,
+        "delta": 10
+      },
+      "support_entities_with_conflicts": {
+        "before": 39,
+        "after": 47,
+        "delta": 8
+      },
+      "support_entities_with_excluded_types": {
+        "before": 237,
+        "after": 275,
+        "delta": 38
+      },
+      "support_family_count": {
+        "before": 474,
+        "after": 583,
+        "delta": 109
+      },
+      "tiered_support_entity_count": {
+        "before": 280,
+        "after": 263,
+        "delta": -17
+      },
+      "tiered_support_family_count": {
+        "before": 121,
+        "after": 119,
+        "delta": -2
+      }
+    },
+    "recommendation_granted_skill_access_v3": {
+      "bytes": {
+        "before": 23344,
+        "after": 9352,
+        "delta": -13992
+      },
+      "semantic_sha256": {
+        "before": "ec9c9f93959260d2f3830ad774ef6774132aa30b412d1bcf8b7426822685ece8",
+        "after": "b5ece3752bf55de0a4e708cd05acd77053bed96a7d37aa8be02ce036f70b6cae"
+      },
+      "sha256": {
+        "before": "8e8ac1951347d69da904cd680eae0269a22ebf2cb3f9f962d2de2f2dc9ab1229",
+        "after": "304dc27e4660159d533b72d8ccdfa7799218d9abb0accda19c9b8f50b6bdbe54"
+      }
+    },
+    "recommendation_skill_crafting_v3": {
+      "bytes": {
+        "before": 94312,
+        "after": 124811,
+        "delta": 30499
+      },
+      "semantic_sha256": {
+        "before": "bda63f5fcea23e2c13e6b936c3fac689939d81fc938396c648ceedc4364678ff",
+        "after": "6331bc4681e8acb150686c424170c1b38294f5eac6533ebc07cb75410eb2c69c"
+      },
+      "sha256": {
+        "before": "b37036a750a13bea8693fea18a20f4d9a2579e7fd89ccec00aeeb067d79afea0",
+        "after": "bb40faa15849746355e2e996fc67801bbf05653fe7870d27f3e0c5fecf137919"
+      }
+    }
+  },
+  "semantic_stability": {
+    "skills_enriched": {
+      "before_exists": true,
+      "after_exists": true,
+      "raw_hash_changed": true,
+      "semantic_hash_changed": true,
+      "classification": "semantic_changed",
+      "changed_count_fields": [
+        "rows",
+        "active_count",
+        "support_count",
+        "distinct_tag_count",
+        "distinct_effect_tag_count"
+      ]
+    },
+    "passives_enriched": {
+      "before_exists": true,
+      "after_exists": true,
+      "raw_hash_changed": true,
+      "semantic_hash_changed": true,
+      "classification": "semantic_changed",
+      "changed_count_fields": [
+        "nodes",
+        "distinct_tag_count",
+        "keystone_count",
+        "ascendancy_count",
+        "notable_count",
+        "scrape_matched_count",
+        "ascendancy_group_count"
+      ]
+    },
+    "passive_scrape_report": {
+      "before_exists": true,
+      "after_exists": true,
+      "raw_hash_changed": true,
+      "semantic_hash_changed": true,
+      "classification": "semantic_changed"
+    },
+    "recommendation_catalog_v3": {
+      "before_exists": true,
+      "after_exists": true,
+      "raw_hash_changed": true,
+      "semantic_hash_changed": true,
+      "classification": "semantic_changed",
+      "changed_count_fields": [
+        "entity_count",
+        "fact_count"
+      ]
+    },
+    "recommendation_catalog_v3_report": {
+      "before_exists": true,
+      "after_exists": true,
+      "raw_hash_changed": true,
+      "semantic_hash_changed": true,
+      "classification": "semantic_changed",
+      "changed_count_fields": [
+        "entity_count",
+        "fact_count",
+        "entities_with_facts",
+        "entities_without_facts",
+        "support_entities_with_allowed_types",
+        "support_entities_with_excluded_types",
+        "support_family_count",
+        "tiered_support_family_count",
+        "tiered_support_entity_count",
+        "support_entities_with_bridge_facts",
+        "support_entities_with_conflicts",
+        "passives_with_more_than_two_source_stats",
+        "passives_with_granted_skill_links"
+      ]
+    },
+    "recommendation_granted_skill_access_v3": {
+      "before_exists": true,
+      "after_exists": true,
+      "raw_hash_changed": true,
+      "semantic_hash_changed": true,
+      "classification": "semantic_changed"
+    },
+    "recommendation_skill_crafting_v3": {
+      "before_exists": true,
+      "after_exists": true,
+      "raw_hash_changed": true,
+      "semantic_hash_changed": true,
+      "classification": "semantic_changed"
+    }
+  },
+  "warnings": [
+    "passives_enriched.ascendancy_count dropped by 100.0% (215 -> 0).",
+    "passives_enriched.bytes dropped by 99.9% (1613391 -> 1717).",
+    "passives_enriched.distinct_tag_count dropped by 100.0% (44 -> 0).",
+    "passives_enriched.keystone_count dropped by 100.0% (34 -> 0).",
+    "passives_enriched.nodes dropped by 100.0% (1329 -> 0).",
+    "passives_enriched.notable_count dropped by 100.0% (1080 -> 0).",
+    "passives_enriched.scrape_matched_count dropped by 100.0% (247 -> 0)."
+  ],
+  "errors": [
+    "validate_recommendation_catalog_v3: Exited with code 1."
+  ]
+}

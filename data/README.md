@@ -37,13 +37,15 @@ That keeps the boundary you called out intact:
 ## Examples
 
 ```bash
-python data/helperScripts/update_app_data.py --profile verify-only --fail-fast
-python data/helperScripts/update_app_data.py --profile fast-local --fail-fast
-python data/helperScripts/update_app_data.py --profile full-patch --poe-version 0.4.x --resume --fail-fast
-python data/helperScripts/update_app_data.py --profile tags-only --strict
-python data/helperScripts/update_app_data.py --profile skills-only --semantic-stability-check
-python data/helperScripts/update_app_data.py --profile recommendations-only --fail-fast
+python3 data/helperScripts/update_app_data.py --profile verify-only --fail-fast
+python3 data/helperScripts/update_app_data.py --profile fast-local --fail-fast
+python3 data/helperScripts/update_app_data.py --profile full-patch --poe-version 1.0.0c --fail-fast
+python3 data/helperScripts/update_app_data.py --profile tags-only --strict
+python3 data/helperScripts/update_app_data.py --profile skills-only --semantic-stability-check
+python3 data/helperScripts/update_app_data.py --profile recommendations-only --fail-fast
 ```
+
+Add `--resume` to reuse the existing uniques scrape when retrying a refresh for the same patch.
 
 ## Recommendation enrichment v3
 
@@ -59,6 +61,15 @@ The additive recommendation v3 stage builds a unified qualitative mechanics cata
 It joins current enriched entities back to structured datamined relationships, retains scrape-backed unique and ascendancy evidence, emits typed positive and negative facts, and reports evidence that remains ambiguous or unparsed. Canonical taxonomy damage types are retained as carrier evidence without implying ailment application; seasonal Kalguuran entities remain in the catalog but are excluded by the runtime selector. Its schema and migration boundary are documented in `docs/recommendation_enrichment_v3.md`.
 
 The generator is local-only. It consumes the currently committed enriched scrape outputs; it does not make network requests itself.
+
+The 1.0 `PassiveSkills` input comes from the English game tables in GGG's
+patch CDN build `1.0.0.5.3` (1.0.0c). When refreshing it, preserve the exported
+row index as `_rid` and include `SkillType`, `MasteryGroup`, the tree-filter
+flags, `UnlockedBy`, `Stats` and all stat value columns, and `GrantedSkill`.
+The `Stats`, `SkillGems` and `ClassPassiveSkillOverrides` tables must use
+the same build's row indices. `SkillType` 0 is the character tree, 1 is
+the Atlas, and 2 is Genesis. An export that ends at
+`IsAscendancyStartingNode` is missing columns needed for enrichment.
 
 The selector also loads the small crafting, granted-access, and
 critical-profile overlays when v3 is enabled.

@@ -190,10 +190,11 @@ class GeneratedComponentPromotionTests(unittest.TestCase):
     def test_cloud_wall_and_structured_stat_promote_to_parent(self):
         gas = self.capability("Gas Arrow", "poison")
         barrier = self.capability("Voltaic Barrier", "electrocute")
-        bleed = self.capability("Exsanguinate", "bleed")
+        bleed = self.capability("Rake", "bleed")
         self.assertEqual(2, len(gas), gas)
         self.assertEqual(4, len(barrier), barrier)
         self.assertEqual(2, len(bleed), bleed)
+        self.assertFalse(self.capability("Exsanguinate", "bleed"))
         self.assertTrue(any(e.get("component") == "Gas Arrow" for fact in gas for e in fact.get("evidence", [])))
         self.assertTrue(any(
             e.get("component", "").startswith("statset:")
@@ -208,8 +209,10 @@ class GeneratedComponentPromotionTests(unittest.TestCase):
     def test_runtime_projection_preserves_normalized_semantics(self):
         semantic = lambda catalog: [(entity["id"], [{k: v for k, v in fact.items() if k != "evidence"} for fact in entity.get("facts") or []]) for entity in catalog["entities"]]
         self.assertEqual(semantic(self.full), semantic(self.runtime))
-        self.assertEqual(2964, len(self.runtime["entities"]))
-        self.assertEqual(5664, sum(len(entity.get("facts") or []) for entity in self.runtime["entities"]))
+        report_path = Path(__file__).parents[1] / "data/enriched/recommendation_catalog_v3_report.json"
+        summary = json.loads(report_path.read_text())["summary"]
+        self.assertEqual(summary["entity_count"], len(self.runtime["entities"]))
+        self.assertEqual(summary["fact_count"], sum(len(entity.get("facts") or []) for entity in self.runtime["entities"]))
         for entity in self.runtime["entities"]:
             for fact in entity.get("facts") or []:
                 self.assertTrue(all(set(proof) <= {"kind", "value"} for proof in fact.get("evidence", [])))

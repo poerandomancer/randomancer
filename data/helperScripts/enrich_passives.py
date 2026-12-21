@@ -72,6 +72,15 @@ OUTPUT_FILE = DATA_ROOT / "enriched" / "passives_enriched.json"
 OUTPUT_REPORT_FILE = DATA_ROOT / "enriched" / "passive_scrape_report.json"
 LEGACY_KEYSTONE_TOOLTIPS = DATA_ROOT / "enriched" / "keystone_tooltips.json"
 POE2DB_HOST = "https://poe2db.tw"
+CHARACTER_TREE_SKILL_TYPE = 0
+
+# The 1.0.0c client retains these rows outside the playable passive tree.
+MASTER_AT_ARMS_PLACEHOLDER_IDS = {
+    "AscendancyDuelist1Style1Choice1Notable1",  # Sustained Violence
+    "AscendancyDuelist1Style1Choice2Notable1",  # Bathed in Blood
+    "AscendancyDuelist1Style1Choice3Notable2",  # Keep them Off-Balance
+    "AscendancyDuelist1Style1Choice3Notable3",  # Lessons of Sand and Grit
+}
 
 PASSIVE_TREE_STARTS = {
     "str": 47175,
@@ -83,7 +92,8 @@ PASSIVE_TREE_STARTS = {
 }
 
 PASSIVE_TREE_CLASS_NAMES = {
-    1: "Witch", 2: "Ranger", 6: "Warrior", 7: "Sorceress",
+    1: "Witch", 2: "Ranger", 3: "Duelist", 4: "Shadow",
+    6: "Warrior", 7: "Sorceress",
     8: "Huntress", 9: "Mercenary", 10: "Monk", 11: "Druid",
 }
 
@@ -139,12 +149,14 @@ def participates_in_character_tree(node):
     """Whether a datamined node may be used for ordinary tree travel."""
     return bool(
         node
-        and node.get("SkillType") == 0
+        and node.get("SkillType") == CHARACTER_TREE_SKILL_TYPE
         and node.get("Ascendancy") is None
         and not node.get("IsAnointmentOnly")
         and not node.get("IsJustIcon")
         and not node.get("IsKeystone")
-        and node.get("MasteryGroup") is None
+        # In 1.0 a notable can belong to a mastery group and still be a
+        # connected travel node. The group's icon-only mastery cannot route.
+        and (node.get("MasteryGroup") is None or node.get("IsNotable"))
         and not node.get("IsProxyPassive")
         and not node.get("IsExpansion")
     )
@@ -166,7 +178,7 @@ def resolve_passive_ascendancy_owners(passive_skills, ascendancy_names_by_id=Non
                 continue
             owners = {
                 owner_id_by_rid[reference]
-                for reference in row.get("Unknown53") or []
+                for reference in row.get("UnlockedBy", row.get("Unknown53")) or []
                 if reference in owner_id_by_rid
             }
             if len(owners) == 1:
@@ -225,7 +237,7 @@ def ascendancy_owned_distances(tree, passive_skills, ordinary_adjacency, ordinar
     _, resolved_owners = resolve_passive_ascendancy_owners(passive_skills)
     owner_by_hash = {
         graph_id: owner for graph_id, owner in resolved_owners.items()
-        if (row := raw_by_hash.get(graph_id)) and row.get("SkillType") == 0
+        if (row := raw_by_hash.get(graph_id)) and row.get("SkillType") == CHARACTER_TREE_SKILL_TYPE
         and not row.get("IsAnointmentOnly") and not row.get("IsJustIcon")
     }
     owned_adjacency = {graph_id: set() for graph_id in owner_by_hash}
@@ -484,9 +496,8 @@ def build_ascendancy_map_from_file(entries, allowed_names=None):
 
 
 def classify_node(node, ascendancy_names_by_id, *, require_character_tree=True):
-    # The 0.5 export combines the character tree with Atlas/Masters and
-    # Genesis-tree records. Only SkillType 0 belongs in build recommendations.
-    if require_character_tree and node.get("SkillType") != 0:
+    # The export also contains Atlas and Genesis nodes.
+    if require_character_tree and node.get("SkillType") != CHARACTER_TREE_SKILL_TYPE:
         return None
     asc = node.get("Ascendancy", None)
     name = node.get("Name", "")
@@ -539,13 +550,12 @@ def format_stat(stat: dict, value) -> str:
 
 def extract_stat_lines(node: dict, stat_by_rid: dict, max_lines: int):
     stats_idxs = node.get("Stats") or []
-    values = [node.get("Stat1Value"), node.get("Stat2Value"), node.get("Stat3Value"), node.get("Stat4Value")]
     lines, raw_stats = [], []
-    for i, rid in enumerate(stats_idxs[:4]):
+    for index, rid in enumerate(stats_idxs, start=1):
         stat = stat_by_rid.get(rid)
         if not stat:
             continue
-        value = values[i] if i < len(values) else 0
+        value = node.get(f"Stat{index}Value")
         raw_stats.append({
             "rid": rid,
             "id": stat.get("Id"),
@@ -553,11 +563,10 @@ def extract_stat_lines(node: dict, stat_by_rid: dict, max_lines: int):
             "semantic": stat.get("Semantic"),
             "category": stat.get("Category", None),
         })
-        line = format_stat(stat, value)
-        if line and line not in lines:
-            lines.append(line)
-        if len(lines) >= max_lines:
-            break
+        if len(lines) < max_lines:
+            line = format_stat(stat, value)
+            if line and line not in lines:
+                lines.append(line)
     return lines, raw_stats
 
 
@@ -1415,6 +1424,18 @@ def main():
 
     stat_by_rid = {s.get("_rid"): s for s in stats}
     ascendancy_names_by_id = build_ascendancy_map_from_file(ascendancy_entries)
+    classified_nodes = [
+        (node, classification)
+        for node in passive_skills
+        if (classification := classify_node(node, ascendancy_names_by_id))
+    ]
+    if not classified_nodes:
+        sys.exit(
+            f"{INPUT_PASSIVES}: zero character-tree nodes to enrich. "
+            f"Verify the PassiveSkills export includes SkillType={CHARACTER_TREE_SKILL_TYPE} "
+            "for character passives and has keystones or notables."
+        )
+
     passive_owner_by_id, _ = resolve_passive_ascendancy_owners(passive_skills, ascendancy_names_by_id)
     tree_adjacency = build_passive_tree_adjacency(passive_tree, passive_skills)
     distance_by_start = {
@@ -1429,9 +1450,8 @@ def main():
     )
 
     target_nodes = []
-    for node in passive_skills:
-        cls = classify_node(node, ascendancy_names_by_id)
-        if cls and cls["type"] in {"keystone", "ascendancy"}:
+    for node, cls in classified_nodes:
+        if cls["type"] in {"keystone", "ascendancy"}:
             target_nodes.append({
                 "name": node.get("Name"),
                 "type": cls["type"],
@@ -1480,7 +1500,7 @@ def main():
     excluded_by_skill_type = Counter()
     for node in passive_skills:
         skill_type = node.get("SkillType")
-        if skill_type == 0:
+        if skill_type == CHARACTER_TREE_SKILL_TYPE:
             continue
         if classify_node(node, ascendancy_names_by_id, require_character_tree=False):
             excluded_by_skill_type[str(skill_type)] += 1
@@ -1488,11 +1508,7 @@ def main():
     report["excludedNonCharacterNodesBySkillType"] = dict(sorted(excluded_by_skill_type.items()))
 
     enriched_nodes = []
-    for node in passive_skills:
-        classification = classify_node(node, ascendancy_names_by_id)
-        if not classification:
-            continue
-
+    for node, classification in classified_nodes:
         datamined_lines, raw_stats = extract_stat_lines(node, stat_by_rid, max_lines=2)
         derived_tags = derive_tags(raw_stats, datamined_lines)
 
@@ -1576,6 +1592,17 @@ def main():
         if set(final_tags) - set(derived_tags):
             report["nodesWithTagsEnhancedByScraping"] += 1
 
+        flavour = node.get("FlavourText") or ""
+        if (
+            node.get("Id") in MASTER_AT_ARMS_PLACEHOLDER_IDS
+            and str(node.get("PassiveSkillGraphId")) not in passive_tree["passives"]
+            and not final_lines
+            and not raw_stats
+            and node.get("GrantedSkill") is None
+        ):
+            flavour = flavour.partition(" | [DNT]")[0].strip()
+            flavour = f"Datamined entry outside the playable passive tree. {flavour}".strip()
+
         enriched_node = {
                 "id": node.get("Id"),
                 "type": node_type,
@@ -1585,7 +1612,7 @@ def main():
                 "icon": node.get("Icon_DDSFile"),
                 "lines": final_lines,
                 "tags": final_tags,
-                "flavour": node.get("FlavourText") or "",
+                "flavour": flavour,
                 "rawStats": raw_stats,
                 "dataminedLines": datamined_lines,
                 "scrapedLines": scraped_lines,

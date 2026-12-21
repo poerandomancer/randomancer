@@ -4,61 +4,61 @@
   "summary": {
     "schema_version": "recommendation-catalog-v3.0.0",
     "ontology_version": "recommendation-ontology-v3.0.0",
-    "entity_count": 2964,
+    "entity_count": 3583,
     "content_type_counts": {
-      "active_skill": 558,
-      "ascendancy_passive": 215,
-      "keystone": 34,
-      "passive": 1080,
-      "support_gem": 633,
-      "unique": 444
+      "active_skill": 762,
+      "ascendancy_passive": 317,
+      "keystone": 39,
+      "passive": 1219,
+      "support_gem": 730,
+      "unique": 516
     },
-    "fact_count": 5664,
+    "fact_count": 7014,
     "fact_relation_counts": {
-      "consumes": 394,
-      "converts": 128,
-      "creates": 81,
-      "exclusive_to": 215,
-      "generates": 60,
-      "has_property": 672,
-      "inflicts": 283,
-      "modifies": 2460,
-      "occupies": 444,
-      "prevents": 378,
-      "provides": 437,
-      "replaces": 27,
-      "requires": 85
+      "consumes": 510,
+      "converts": 160,
+      "creates": 97,
+      "exclusive_to": 317,
+      "generates": 82,
+      "has_property": 881,
+      "inflicts": 363,
+      "modifies": 2866,
+      "occupies": 516,
+      "prevents": 487,
+      "provides": 618,
+      "replaces": 29,
+      "requires": 88
     },
     "candidate_role_counts": {
-      "defense": 423,
-      "enabler": 1279,
-      "payoff": 182,
-      "primary_damage": 346,
-      "recovery": 250,
-      "setup_control": 280,
-      "utility": 206
+      "defense": 499,
+      "enabler": 1448,
+      "payoff": 250,
+      "primary_damage": 467,
+      "recovery": 275,
+      "setup_control": 360,
+      "utility": 290
     },
     "source_versions": {
       "core_data": "unversioned",
       "offense_inventory": "OFFENSE_V1",
       "uniques": "poe2db_uniques_min_v4"
     },
-    "entities_with_facts": 2145,
-    "entities_without_facts": 819,
-    "semantic_completeness_warning_count": 2,
-    "support_entities_with_allowed_types": 603,
-    "support_entities_with_excluded_types": 237,
-    "support_family_count": 474,
-    "tiered_support_family_count": 121,
-    "tiered_support_entity_count": 280,
-    "support_entities_with_bridge_facts": 111,
-    "support_entities_with_conflicts": 39,
-    "active_skills_with_granted_access": 41,
-    "active_skills_with_crafting_metadata": 261,
+    "entities_with_facts": 2618,
+    "entities_without_facts": 965,
+    "semantic_completeness_warning_count": 3,
+    "support_entities_with_allowed_types": 698,
+    "support_entities_with_excluded_types": 275,
+    "support_family_count": 583,
+    "tiered_support_family_count": 119,
+    "tiered_support_entity_count": 263,
+    "support_entities_with_bridge_facts": 121,
+    "support_entities_with_conflicts": 47,
+    "active_skills_with_granted_access": 71,
+    "active_skills_with_crafting_metadata": 317,
     "active_skills_requiring_unique_provider": 15,
-    "passives_with_more_than_two_source_stats": 181,
-    "passives_with_granted_skill_links": 50,
-    "ordinary_notables_with_weapon_requirements": 122,
+    "passives_with_more_than_two_source_stats": 232,
+    "passives_with_granted_skill_links": 94,
+    "ordinary_notables_with_weapon_requirements": 138,
     "passive_weapon_requirements_represented": [
       "axe",
       "bow",
@@ -66,13 +66,14 @@
       "dagger",
       "flail",
       "mace",
-      "melee",
+      "martial",
       "one_handed",
       "quarterstaff",
       "shield",
       "spear",
       "staff",
       "sword",
+      "trap",
       "two_handed",
       "wand"
     ],
@@ -80,23 +81,28 @@
   },
   "coverage": {
     "passive_descriptions": {
-      "evidence_count": 2495,
-      "fact_count": 323,
-      "unparsed_count": 656,
-      "recognized_unstructured_count": 1544,
-      "structured_count": 295,
-      "structured_rate": 0.1182,
+      "evidence_count": 3034,
+      "fact_count": 383,
+      "unparsed_count": 885,
+      "recognized_unstructured_count": 1795,
+      "structured_count": 354,
+      "structured_rate": 0.1167,
       "samples": {
         "recognized_unstructured": [
           {
             "entity_id": "passive:passive_keystone_ancestral_bond",
             "kind": "scraped_passive_line",
-            "value": "Totems"
+            "value": "Totem"
           },
           {
             "entity_id": "passive:passive_keystone_ancestral_bond",
             "kind": "scraped_passive_line",
-            "value": "Totems reserve 75"
+            "value": "Charge"
+          },
+          {
+            "entity_id": "passive:passive_keystone_ancestral_bond",
+            "kind": "scraped_passive_line",
+            "value": "Totems"
           },
           {
             "entity_id": "passive:passive_keystone_ancestral_bond",
@@ -142,18 +148,38 @@
             "entity_id": "passive:passive_keystone_blood_magic",
             "kind": "scraped_passive_line",
             "value": "to Life Costs"
-          },
-          {
-            "entity_id": "passive:passive_keystone_bulwark",
-            "kind": "scraped_passive_line",
-            "value": "Dodge Roll cannot Avoid Damage"
           }
         ],
         "unparsed": [
           {
             "entity_id": "passive:passive_keystone_ancestral_bond",
             "kind": "scraped_passive_line",
-            "value": "Unlimited number of Summoned"
+            "value": "Your"
+          },
+          {
+            "entity_id": "passive:passive_keystone_ancestral_bond",
+            "kind": "scraped_passive_line",
+            "value": "Limit"
+          },
+          {
+            "entity_id": "passive:passive_keystone_ancestral_bond",
+            "kind": "scraped_passive_line",
+            "value": "is doubled"
+          },
+          {
+            "entity_id": "passive:passive_keystone_ancestral_bond",
+            "kind": "scraped_passive_line",
+            "value": "No"
+          },
+          {
+            "entity_id": "passive:passive_keystone_ancestral_bond",
+            "kind": "scraped_passive_line",
+            "value": "requirement for placing"
+          },
+          {
+            "entity_id": "passive:passive_keystone_ancestral_bond",
+            "kind": "scraped_passive_line",
+            "value": "reserve 75"
           },
           {
             "entity_id": "passive:passive_keystone_ancestral_bond",
@@ -161,65 +187,40 @@
             "value": "each"
           },
           {
-            "entity_id": "passive:passive_keystone_fire_spells_to_chaos",
+            "entity_id": "passive:passive_keystone_arcane_archery",
             "kind": "scraped_passive_line",
-            "value": "Convert"
+            "value": "You can equip a"
           },
           {
-            "entity_id": "passive:passive_keystone_fire_spells_to_chaos",
+            "entity_id": "passive:passive_keystone_arcane_archery",
             "kind": "scraped_passive_line",
-            "value": "from"
+            "value": "Wand"
           },
           {
-            "entity_id": "passive:passive_keystone_fire_spells_to_chaos",
+            "entity_id": "passive:passive_keystone_arcane_archery",
             "kind": "scraped_passive_line",
-            "value": "Contributes"
+            "value": "while wielding a"
           },
           {
-            "entity_id": "passive:passive_keystone_fire_spells_to_chaos",
+            "entity_id": "passive:passive_keystone_arcane_archery",
             "kind": "scraped_passive_line",
-            "value": "to"
+            "value": "Bow"
           },
           {
-            "entity_id": "passive:passive_keystone_fire_spells_to_chaos",
+            "entity_id": "passive:passive_keystone_arcane_archery",
             "kind": "scraped_passive_line",
-            "value": "Flammability"
-          },
-          {
-            "entity_id": "passive:passive_keystone_fire_spells_to_chaos",
-            "kind": "scraped_passive_line",
-            "value": "and"
-          },
-          {
-            "entity_id": "passive:passive_keystone_fire_spells_to_chaos",
-            "kind": "scraped_passive_line",
-            "value": "Magnitudes"
-          },
-          {
-            "entity_id": "passive:passive_keystone_fire_spells_to_chaos",
-            "kind": "scraped_passive_line",
-            "value": "inflicted with"
-          },
-          {
-            "entity_id": "passive:passive_keystone_fire_spells_to_chaos",
-            "kind": "scraped_passive_line",
-            "value": "deals"
-          },
-          {
-            "entity_id": "passive:passive_keystone_blood_magic",
-            "kind": "scraped_passive_line",
-            "value": "Converted"
+            "value": "50% less bonuses gained from"
           }
         ]
       }
     },
     "passive_stats": {
-      "evidence_count": 2294,
-      "fact_count": 1478,
-      "unparsed_count": 455,
-      "structured_count": 1104,
-      "recognized_unstructured_count": 735,
-      "structured_rate": 0.4813,
+      "evidence_count": 2667,
+      "fact_count": 1639,
+      "unparsed_count": 588,
+      "structured_count": 1211,
+      "recognized_unstructured_count": 868,
+      "structured_rate": 0.4541,
       "samples": {
         "recognized_unstructured": [
           {
@@ -253,6 +254,11 @@
             "value": "head_hunt_without_a_corpse"
           },
           {
+            "entity_id": "passive:AscendancyDuelist1Style2Choice2Notable2",
+            "kind": "stat_id",
+            "value": "tempest_of_the_mutewind_projectile_destroyed_tempests_release_snowball_nova"
+          },
+          {
             "entity_id": "passive:AscendancyRanger1Notable5_",
             "kind": "stat_id",
             "value": "chance_to_gain_1_more_frenzy_charge_%"
@@ -276,11 +282,6 @@
             "entity_id": "passive:AscendancyWitch1Notable2",
             "kind": "stat_id",
             "value": "life_reserved_by_stat_only_for_midnight_bargain_and_infernalist_%"
-          },
-          {
-            "entity_id": "passive:AscendancyWitch1Notable3",
-            "kind": "stat_id",
-            "value": "ascendancy_beidats_will_spirit_+_per_X_maximum_life"
           }
         ],
         "unparsed": [
@@ -288,6 +289,11 @@
             "entity_id": "passive:passive_keystone_ancestral_bond",
             "kind": "stat_id",
             "value": "keystone_ancestral_bond"
+          },
+          {
+            "entity_id": "passive:passive_keystone_arcane_archery",
+            "kind": "stat_id",
+            "value": "keystone_arcane_archery"
           },
           {
             "entity_id": "passive:passive_keystone_blood_magic",
@@ -298,11 +304,6 @@
             "entity_id": "passive:passive_keystone_bulwark",
             "kind": "stat_id",
             "value": "keystone_bulwark"
-          },
-          {
-            "entity_id": "passive:passive_keystone_ignore_shapeshift_restrictions",
-            "kind": "stat_id",
-            "value": "ignore_talisman_inherent_form_restriction"
           },
           {
             "entity_id": "passive:passive_keystone_conduit",
@@ -330,30 +331,30 @@
             "value": "keystone_elemental_equilibrium"
           },
           {
+            "entity_id": "passive:passive_keystone_darkness",
+            "kind": "stat_id",
+            "value": "keystone_darkness"
+          },
+          {
+            "entity_id": "passive:passive_keystone_emergency_aid",
+            "kind": "stat_id",
+            "value": "keystone_emergency_aid"
+          },
+          {
             "entity_id": "passive:passive_keystone_eternal_youth",
             "kind": "stat_id",
             "value": "keystone_eternal_youth"
-          },
-          {
-            "entity_id": "passive:passive_keystone_giants_blood",
-            "kind": "stat_id",
-            "value": "keystone_giants_blood"
-          },
-          {
-            "entity_id": "passive:passive_keystone_glancing_blows_",
-            "kind": "stat_id",
-            "value": "keystone_glancing_blows"
           }
         ]
       }
     },
     "skill_descriptions": {
-      "evidence_count": 1893,
-      "fact_count": 754,
-      "structured_count": 573,
-      "unparsed_count": 261,
-      "recognized_unstructured_count": 1059,
-      "structured_rate": 0.3027,
+      "evidence_count": 2494,
+      "fact_count": 983,
+      "structured_count": 735,
+      "unparsed_count": 357,
+      "recognized_unstructured_count": 1402,
+      "structured_rate": 0.2947,
       "samples": {
         "recognized_unstructured": [
           {
@@ -399,7 +400,7 @@
           {
             "entity_id": "skill:Metadata/Items/Gems/SupportGemFireInfusion",
             "kind": "skill_description",
-            "value": "Supports any skill that deals damage, causing them to [Gain] [Fire] Damage but deal less [Cold] and [Lightning] Damage."
+            "value": "Supports any Skill that [Hit|Hits], causing it to [Gain] [Fire] damage but deal less [Cold] and [Lightning] damage."
           },
           {
             "entity_id": "skill:Metadata/Items/Gems/SupportGemMartialTempo",
@@ -414,7 +415,7 @@
           {
             "entity_id": "skill:Metadata/Items/Gems/SupportGemMartialTempoThree",
             "kind": "skill_description",
-            "value": "Supports [Attack|Attacks], causing them to [Attack] faster at the cost of Damage."
+            "value": "Supports [Attack|Attacks], causing them to [Attack] faster at the cost of damage."
           }
         ],
         "unparsed": [
@@ -451,12 +452,12 @@
           {
             "entity_id": "skill:Metadata/Items/Gems/SupportGemMagnifiedEffect",
             "kind": "skill_description",
-            "value": "Supports any skill with an area of effect, making it larger."
+            "value": "Supports any Skill with an area of effect, making it larger."
           },
           {
             "entity_id": "skill:Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
             "kind": "skill_description",
-            "value": "Supports any skill with an area of effect, making it larger."
+            "value": "Supports any Skill with an area of effect, making it larger."
           },
           {
             "entity_id": "skill:Metadata/Items/Gems/SkillGemFlickerStrike",
@@ -482,12 +483,12 @@
       }
     },
     "skill_stats": {
-      "evidence_count": 6000,
-      "fact_count": 1887,
-      "unparsed_count": 2283,
-      "structured_count": 1330,
-      "recognized_unstructured_count": 2387,
-      "structured_rate": 0.2217,
+      "evidence_count": 8369,
+      "fact_count": 2353,
+      "unparsed_count": 3335,
+      "structured_count": 1665,
+      "recognized_unstructured_count": 3369,
+      "structured_rate": 0.1989,
       "samples": {
         "recognized_unstructured": [
           {
@@ -528,6 +529,11 @@
           {
             "entity_id": "skill:Metadata/Items/Gems/SkillGemLeapSlam",
             "kind": "stat_id",
+            "value": "display_skill_hits_with_both_weapons_when_dual_wielding"
+          },
+          {
+            "entity_id": "skill:Metadata/Items/Gems/SkillGemLeapSlam",
+            "kind": "stat_id",
             "value": "is_area_damage"
           },
           {
@@ -544,11 +550,6 @@
             "entity_id": "skill:Metadata/Items/Gems/SkillGemLeapSlam",
             "kind": "stat_id",
             "value": "skill_added_attack_time_by_distance_ms"
-          },
-          {
-            "entity_id": "skill:Metadata/Items/Gems/SkillGemLeapSlam",
-            "kind": "stat_id",
-            "value": "total_attack_time_+_ms"
           }
         ],
         "unparsed": [
@@ -616,19 +617,19 @@
       }
     },
     "skill_taxonomy_damage_types": {
-      "evidence_count": 572,
-      "fact_count": 572,
-      "structured_count": 572,
+      "evidence_count": 762,
+      "fact_count": 762,
+      "structured_count": 762,
       "structured_rate": 1.0,
       "samples": {}
     },
     "skill_types": {
-      "evidence_count": 4892,
-      "fact_count": 737,
-      "unparsed_count": 2900,
-      "recognized_unstructured_count": 1255,
-      "structured_count": 737,
-      "structured_rate": 0.1507,
+      "evidence_count": 6815,
+      "fact_count": 947,
+      "unparsed_count": 3978,
+      "recognized_unstructured_count": 1890,
+      "structured_count": 947,
+      "structured_rate": 0.139,
       "samples": {
         "recognized_unstructured": [
           {
@@ -639,7 +640,12 @@
           {
             "entity_id": "skill:Metadata/Items/Gems/SkillGemIceNova",
             "kind": "active_skill_type",
-            "value": "Damage"
+            "value": "ConsumesInfusion"
+          },
+          {
+            "entity_id": "skill:Metadata/Items/Gems/SkillGemIceNova",
+            "kind": "active_skill_type",
+            "value": "Hit"
           },
           {
             "entity_id": "skill:Metadata/Items/Gems/SkillGemIceNova",
@@ -654,6 +660,11 @@
           {
             "entity_id": "skill:Metadata/Items/Gems/SkillGemLeapSlam",
             "kind": "active_skill_type",
+            "value": "Hit"
+          },
+          {
+            "entity_id": "skill:Metadata/Items/Gems/SkillGemLeapSlam",
+            "kind": "active_skill_type",
             "value": "Melee"
           },
           {
@@ -664,6 +675,11 @@
           {
             "entity_id": "skill:Metadata/Items/Gems/SkillGemMoltenCrash",
             "kind": "active_skill_type",
+            "value": "Hit"
+          },
+          {
+            "entity_id": "skill:Metadata/Items/Gems/SkillGemMoltenCrash",
+            "kind": "active_skill_type",
             "value": "Melee"
           },
           {
@@ -674,22 +690,7 @@
           {
             "entity_id": "skill:Metadata/Items/Gems/SkillGemShieldCharge",
             "kind": "active_skill_type",
-            "value": "Melee"
-          },
-          {
-            "entity_id": "skill:Metadata/Items/Gems/SkillGemShieldCharge",
-            "kind": "active_skill_type",
-            "value": "NonWeaponAttack"
-          },
-          {
-            "entity_id": "skill:Metadata/Items/Gems/SkillGemDetonateDead",
-            "kind": "active_skill_type",
-            "value": "AreaSpell"
-          },
-          {
-            "entity_id": "skill:Metadata/Items/Gems/SkillGemDetonateDead",
-            "kind": "active_skill_type",
-            "value": "Damage"
+            "value": "Hit"
           }
         ],
         "unparsed": [
@@ -721,11 +722,6 @@
           {
             "entity_id": "skill:Metadata/Items/Gems/SkillGemIceNova",
             "kind": "active_skill_type",
-            "value": "Mineable"
-          },
-          {
-            "entity_id": "skill:Metadata/Items/Gems/SkillGemIceNova",
-            "kind": "active_skill_type",
             "value": "Multicastable"
           },
           {
@@ -741,28 +737,33 @@
           {
             "entity_id": "skill:Metadata/Items/Gems/SkillGemIceNova",
             "kind": "active_skill_type",
-            "value": "Trappable"
-          },
-          {
-            "entity_id": "skill:Metadata/Items/Gems/SkillGemIceNova",
-            "kind": "active_skill_type",
             "value": "Triggerable"
           },
           {
             "entity_id": "skill:Metadata/Items/Gems/SkillGemIceNova",
             "kind": "active_skill_type",
             "value": "Unleashable"
+          },
+          {
+            "entity_id": "skill:Metadata/Items/Gems/SkillGemIceNova",
+            "kind": "active_skill_type",
+            "value": "UsableWhileMoving"
+          },
+          {
+            "entity_id": "skill:Metadata/Items/Gems/SkillGemLeapSlam",
+            "kind": "active_skill_type",
+            "value": "Area"
           }
         ]
       }
     },
     "unique_modifiers": {
-      "evidence_count": 2141,
-      "fact_count": 535,
-      "structured_count": 488,
-      "unparsed_count": 574,
-      "recognized_unstructured_count": 1079,
-      "structured_rate": 0.2279,
+      "evidence_count": 2833,
+      "fact_count": 664,
+      "structured_count": 602,
+      "unparsed_count": 825,
+      "recognized_unstructured_count": 1406,
+      "structured_rate": 0.2125,
       "samples": {
         "recognized_unstructured": [
           {
@@ -778,17 +779,27 @@
           {
             "entity_id": "unique:Frostbreath||Slim Mace",
             "kind": "unique_mod",
-            "value": "CullingStrike against Frozen Enemies"
+            "value": "+5% to Critical Hit Chance"
+          },
+          {
+            "entity_id": "unique:Frostbreath||Slim Mace",
+            "kind": "unique_mod",
+            "value": "Culling Strike against Frozen Enemies"
           },
           {
             "entity_id": "unique:Trenchtimbre||Spiked Club",
             "kind": "unique_mod",
-            "value": "27% increased Attack Speed"
+            "value": "25% increased Melee Strike Range with this weapon"
           },
           {
             "entity_id": "unique:Trenchtimbre||Spiked Club",
             "kind": "unique_mod",
-            "value": "+1 to Level of all Minion Skills"
+            "value": "(20—30)% increased Attack Speed"
+          },
+          {
+            "entity_id": "unique:Trenchtimbre||Spiked Club",
+            "kind": "unique_mod",
+            "value": "+(1—2) to Level of all Minion Skills"
           },
           {
             "entity_id": "unique:Trenchtimbre||Spiked Club",
@@ -798,59 +809,54 @@
           {
             "entity_id": "unique:Sculpted Suffering||Warpick",
             "kind": "unique_mod",
-            "value": "+10% to CriticalDamageBonus"
+            "value": "+(5—10)% to Critical Damage Bonus"
           },
           {
             "entity_id": "unique:Sculpted Suffering||Warpick",
             "kind": "unique_mod",
-            "value": "10% increased Attack Speed"
+            "value": "(10—15)% increased Attack Speed"
           },
           {
             "entity_id": "unique:Sculpted Suffering||Warpick",
             "kind": "unique_mod",
-            "value": "ArmourBreak equal to 40% of damage from HitDamage with this weapon"
-          },
-          {
-            "entity_id": "unique:Sculpted Suffering||Warpick",
-            "kind": "unique_mod",
-            "value": "ArmourBreak enemies you kill with HitDamage Shatter"
+            "value": "Fully Armour Broken enemies you kill with Hits Shatter"
           },
           {
             "entity_id": "unique:Brutus' Lead Sprinkler||Morning Star",
             "kind": "unique_mod",
             "value": "Hits with this Weapon have 5% chance to Trigger Molten Shower per 25 Strength"
-          },
-          {
-            "entity_id": "unique:Brutus' Lead Sprinkler||Morning Star",
-            "kind": "unique_mod",
-            "value": "6% increased Attack Speed"
           }
         ],
         "unparsed": [
           {
             "entity_id": "unique:Brynhand's Mark||Wooden Club",
             "kind": "unique_mod",
-            "value": "+31 to Accuracy Rating"
+            "value": "+(30—50) to Accuracy Rating"
           },
           {
             "entity_id": "unique:Brynhand's Mark||Wooden Club",
             "kind": "unique_mod",
-            "value": "+18 to Strength"
-          },
-          {
-            "entity_id": "unique:Frostbreath||Slim Mace",
-            "kind": "unique_mod",
-            "value": "+5% to Critical Chance"
+            "value": "+(10—20) to Strength"
           },
           {
             "entity_id": "unique:Brutus' Lead Sprinkler||Morning Star",
             "kind": "unique_mod",
-            "value": "+23 to Strength"
+            "value": "Grants Skill: Level 11 Molten Shower"
+          },
+          {
+            "entity_id": "unique:Brutus' Lead Sprinkler||Morning Star",
+            "kind": "unique_mod",
+            "value": "+(15—25) to Strength"
           },
           {
             "entity_id": "unique:Olrovasara||Torment Club",
             "kind": "unique_mod",
-            "value": "+368 to Accuracy Rating"
+            "value": "+(300—400) to Accuracy Rating"
+          },
+          {
+            "entity_id": "unique:Serle's Grit||Kalguuran Forgehammer",
+            "kind": "unique_mod",
+            "value": "Grants Skill: Level 12 Runic Tempering"
           },
           {
             "entity_id": "unique:Serle's Grit||Kalguuran Forgehammer",
@@ -865,12 +871,7 @@
           {
             "entity_id": "unique:Serle's Grit||Kalguuran Forgehammer",
             "kind": "unique_mod",
-            "value": "+28 to Strength"
-          },
-          {
-            "entity_id": "unique:Hoghunt||Felled Greatclub",
-            "kind": "unique_mod",
-            "value": "+15% to Critical Chance"
+            "value": "+(20—30) to Strength"
           },
           {
             "entity_id": "unique:Hoghunt||Felled Greatclub",
@@ -880,7 +881,7 @@
           {
             "entity_id": "unique:Hrimnor's Hymn||Oak Greathammer",
             "kind": "unique_mod",
-            "value": "+12 to Strength"
+            "value": "+(10—15) to Strength"
           },
           {
             "entity_id": "unique:Hrimnor's Hymn||Oak Greathammer",

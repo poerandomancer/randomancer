@@ -2,367 +2,1531 @@
   {
     "_rid": 0,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 2779,
-    "Override": 4935
+    "SkillToOverride": 2829,
+    "Override": 5215
   },
   {
     "_rid": 1,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 2776,
-    "Override": 4936
+    "SkillToOverride": 2826,
+    "Override": 5216
   },
   {
     "_rid": 2,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 4704,
-    "Override": 4937
+    "SkillToOverride": 4984,
+    "Override": 5217
   },
   {
     "_rid": 3,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 4703,
-    "Override": 4938
+    "SkillToOverride": 4983,
+    "Override": 5218
   },
   {
     "_rid": 4,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 4694,
-    "Override": 4696
+    "SkillToOverride": 4865,
+    "Override": 4867
   },
   {
     "_rid": 5,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3389,
-    "Override": 4939
+    "SkillToOverride": 3484,
+    "Override": 5219
   },
   {
     "_rid": 6,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3390,
-    "Override": 4940
+    "SkillToOverride": 3485,
+    "Override": 5220
   },
   {
     "_rid": 7,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3011,
-    "Override": 3350
+    "SkillToOverride": 3061,
+    "Override": 3415
   },
   {
     "_rid": 8,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3040,
-    "Override": 3353
+    "SkillToOverride": 3090,
+    "Override": 3418
   },
   {
     "_rid": 9,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3095,
-    "Override": 2680
+    "SkillToOverride": 3145,
+    "Override": 2730
   },
   {
     "_rid": 10,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3127,
-    "Override": 2683
+    "SkillToOverride": 3177,
+    "Override": 2733
   },
   {
     "_rid": 11,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3168,
-    "Override": 3276
+    "SkillToOverride": 3218,
+    "Override": 3326
   },
   {
     "_rid": 12,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3196,
-    "Override": 3279
+    "SkillToOverride": 3246,
+    "Override": 3329
   },
   {
     "_rid": 13,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3480,
-    "Override": 2734
+    "SkillToOverride": 3575,
+    "Override": 2784
   },
   {
     "_rid": 14,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3463,
-    "Override": 2735
+    "SkillToOverride": 3558,
+    "Override": 2785
   },
   {
     "_rid": 15,
     "CharacterToOverrideFor": 1,
     "SkillToOverride": 1479,
-    "Override": 2737
+    "Override": 2787
   },
   {
     "_rid": 16,
     "CharacterToOverrideFor": 1,
     "SkillToOverride": 1469,
-    "Override": 2741
+    "Override": 2791
   },
   {
     "_rid": 17,
     "CharacterToOverrideFor": 1,
     "SkillToOverride": 1484,
-    "Override": 2738
+    "Override": 2788
   },
   {
     "_rid": 18,
     "CharacterToOverrideFor": 1,
     "SkillToOverride": 1475,
-    "Override": 3496
+    "Override": 3591
   },
   {
     "_rid": 19,
     "CharacterToOverrideFor": 1,
     "SkillToOverride": 1474,
-    "Override": 3497
+    "Override": 3592
   },
   {
     "_rid": 20,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3370,
-    "Override": 3373
+    "SkillToOverride": 3465,
+    "Override": 3468
   },
   {
     "_rid": 21,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3371,
-    "Override": 3374
+    "SkillToOverride": 3466,
+    "Override": 3469
   },
   {
     "_rid": 22,
     "CharacterToOverrideFor": 1,
-    "SkillToOverride": 3372,
-    "Override": 3375
+    "SkillToOverride": 3467,
+    "Override": 3470
   },
   {
     "_rid": 23,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4642,
-    "Override": 5660
+    "SkillToOverride": 4813,
+    "Override": 5993
   },
   {
     "_rid": 24,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4649,
-    "Override": 5661
+    "SkillToOverride": 4820,
+    "Override": 5994
   },
   {
     "_rid": 25,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4635,
-    "Override": 5662
+    "SkillToOverride": 4806,
+    "Override": 5995
   },
   {
     "_rid": 26,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4641,
-    "Override": 5663
+    "SkillToOverride": 4812,
+    "Override": 5996
   },
   {
     "_rid": 27,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4643,
-    "Override": 5664
+    "SkillToOverride": 4814,
+    "Override": 5997
   },
   {
     "_rid": 28,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4644,
-    "Override": 5665
+    "SkillToOverride": 4815,
+    "Override": 5998
   },
   {
     "_rid": 29,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4693,
-    "Override": 5666
+    "SkillToOverride": 4864,
+    "Override": 5999
   },
   {
     "_rid": 30,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4650,
-    "Override": 5667
+    "SkillToOverride": 4821,
+    "Override": 6000
   },
   {
     "_rid": 31,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4604,
-    "Override": 5668
+    "SkillToOverride": 4775,
+    "Override": 6001
   },
   {
     "_rid": 32,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 1925,
-    "Override": 5669
+    "SkillToOverride": 1950,
+    "Override": 6002
   },
   {
     "_rid": 33,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 1926,
-    "Override": 5670
+    "SkillToOverride": 1951,
+    "Override": 6003
   },
   {
     "_rid": 34,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 1927,
-    "Override": 5671
+    "SkillToOverride": 1952,
+    "Override": 6004
   },
   {
     "_rid": 35,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 2954,
-    "Override": 5672
+    "SkillToOverride": 3004,
+    "Override": 6005
   },
   {
     "_rid": 36,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 3646,
-    "Override": 5673
+    "SkillToOverride": 3762,
+    "Override": 6006
   },
   {
     "_rid": 37,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 3647,
-    "Override": 5674
+    "SkillToOverride": 3763,
+    "Override": 6007
   },
   {
     "_rid": 38,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 3656,
-    "Override": 5675
+    "SkillToOverride": 3772,
+    "Override": 6008
   },
   {
     "_rid": 39,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4602,
-    "Override": 5676
+    "SkillToOverride": 4773,
+    "Override": 6009
   },
   {
     "_rid": 40,
     "CharacterToOverrideFor": 8,
-    "SkillToOverride": 4603,
-    "Override": 5677
+    "SkillToOverride": 4774,
+    "Override": 6010
   },
   {
     "_rid": 41,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 4160,
-    "Override": 5678
+    "SkillToOverride": 4311,
+    "Override": 6011
   },
   {
     "_rid": 42,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 4161,
-    "Override": 5679
+    "SkillToOverride": 4312,
+    "Override": 6012
   },
   {
     "_rid": 43,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 2823,
-    "Override": 5680
+    "SkillToOverride": 2873,
+    "Override": 6013
   },
   {
     "_rid": 44,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 4708,
-    "Override": 5698
+    "SkillToOverride": 4988,
+    "Override": 6031
   },
   {
     "_rid": 45,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 4709,
-    "Override": 5699
+    "SkillToOverride": 4989,
+    "Override": 6032
   },
   {
     "_rid": 46,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 2763,
-    "Override": 5700
+    "SkillToOverride": 2813,
+    "Override": 6033
   },
   {
     "_rid": 47,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 4699,
-    "Override": 5684
+    "SkillToOverride": 4870,
+    "Override": 6017
   },
   {
     "_rid": 48,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 4700,
-    "Override": 5697
+    "SkillToOverride": 4871,
+    "Override": 6030
   },
   {
     "_rid": 49,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 2624,
-    "Override": 5685
+    "SkillToOverride": 2674,
+    "Override": 6018
   },
   {
     "_rid": 50,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 2621,
-    "Override": 5686
+    "SkillToOverride": 2671,
+    "Override": 6019
   },
   {
     "_rid": 51,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 2622,
-    "Override": 5687
+    "SkillToOverride": 2672,
+    "Override": 6020
   },
   {
     "_rid": 52,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 2633,
-    "Override": 5688
+    "SkillToOverride": 2683,
+    "Override": 6021
   },
   {
     "_rid": 53,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 1942,
-    "Override": 5689
+    "SkillToOverride": 1967,
+    "Override": 6022
   },
   {
     "_rid": 54,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 1943,
-    "Override": 5690
+    "SkillToOverride": 1968,
+    "Override": 6023
   },
   {
     "_rid": 55,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 1977,
-    "Override": 5691
+    "SkillToOverride": 2002,
+    "Override": 6024
   },
   {
     "_rid": 56,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 1966,
-    "Override": 5692
+    "SkillToOverride": 1991,
+    "Override": 6025
   },
   {
     "_rid": 57,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 3713,
-    "Override": 5693
+    "SkillToOverride": 3829,
+    "Override": 6026
   },
   {
     "_rid": 58,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 3715,
-    "Override": 5694
+    "SkillToOverride": 3831,
+    "Override": 6027
   },
   {
     "_rid": 59,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 3716,
-    "Override": 5695
+    "SkillToOverride": 3832,
+    "Override": 6028
   },
   {
     "_rid": 60,
     "CharacterToOverrideFor": 11,
-    "SkillToOverride": 3730,
-    "Override": 5696
+    "SkillToOverride": 3846,
+    "Override": 6029
+  },
+  {
+    "_rid": 61,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 4816,
+    "Override": 6035
+  },
+  {
+    "_rid": 62,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 4817,
+    "Override": 6036
+  },
+  {
+    "_rid": 63,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 4818,
+    "Override": 6037
+  },
+  {
+    "_rid": 64,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 4819,
+    "Override": 6038
+  },
+  {
+    "_rid": 65,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 4868,
+    "Override": 6040
+  },
+  {
+    "_rid": 66,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 4869,
+    "Override": 6039
+  },
+  {
+    "_rid": 67,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 1217,
+    "Override": 6041
+  },
+  {
+    "_rid": 68,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 1218,
+    "Override": 6042
+  },
+  {
+    "_rid": 69,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 1219,
+    "Override": 6043
+  },
+  {
+    "_rid": 70,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 5356,
+    "Override": 6044
+  },
+  {
+    "_rid": 71,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 5357,
+    "Override": 6045
+  },
+  {
+    "_rid": 72,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 5375,
+    "Override": 6046
+  },
+  {
+    "_rid": 73,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 4802,
+    "Override": 6047
+  },
+  {
+    "_rid": 74,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 4804,
+    "Override": 6048
+  },
+  {
+    "_rid": 75,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 4805,
+    "Override": 6049
+  },
+  {
+    "_rid": 76,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 4826,
+    "Override": 6050
+  },
+  {
+    "_rid": 77,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 2075,
+    "Override": 6051
+  },
+  {
+    "_rid": 78,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 2076,
+    "Override": 6052
+  },
+  {
+    "_rid": 79,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 2088,
+    "Override": 6053
+  },
+  {
+    "_rid": 80,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 1192,
+    "Override": 6054
+  },
+  {
+    "_rid": 81,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 1193,
+    "Override": 6055
+  },
+  {
+    "_rid": 82,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 1194,
+    "Override": 6056
+  },
+  {
+    "_rid": 83,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 1216,
+    "Override": 6057
+  },
+  {
+    "_rid": 84,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 1731,
+    "Override": 6058
+  },
+  {
+    "_rid": 85,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 1724,
+    "Override": 6059
+  },
+  {
+    "_rid": 86,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 1732,
+    "Override": 6060
+  },
+  {
+    "_rid": 87,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 5376,
+    "Override": 6061
+  },
+  {
+    "_rid": 88,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 5377,
+    "Override": 6062
+  },
+  {
+    "_rid": 89,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 5378,
+    "Override": 6063
+  },
+  {
+    "_rid": 90,
+    "CharacterToOverrideFor": 3,
+    "SkillToOverride": 5395,
+    "Override": 6064
+  },
+  {
+    "_rid": 91,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 1192,
+    "Override": 6065
+  },
+  {
+    "_rid": 92,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 1193,
+    "Override": 6066
+  },
+  {
+    "_rid": 93,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 1194,
+    "Override": 6067
+  },
+  {
+    "_rid": 94,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 1216,
+    "Override": 6068
+  },
+  {
+    "_rid": 95,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 1217,
+    "Override": 6069
+  },
+  {
+    "_rid": 96,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 1218,
+    "Override": 6070
+  },
+  {
+    "_rid": 97,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 1219,
+    "Override": 6071
+  },
+  {
+    "_rid": 98,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 1724,
+    "Override": 6072
+  },
+  {
+    "_rid": 99,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 1731,
+    "Override": 6073
+  },
+  {
+    "_rid": 100,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 1732,
+    "Override": 6074
+  },
+  {
+    "_rid": 101,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 2075,
+    "Override": 6075
+  },
+  {
+    "_rid": 102,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 2076,
+    "Override": 6076
+  },
+  {
+    "_rid": 103,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 2088,
+    "Override": 6077
+  },
+  {
+    "_rid": 104,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 4802,
+    "Override": 6078
+  },
+  {
+    "_rid": 105,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 4804,
+    "Override": 6079
+  },
+  {
+    "_rid": 106,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 4805,
+    "Override": 6080
+  },
+  {
+    "_rid": 107,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 4816,
+    "Override": 6081
+  },
+  {
+    "_rid": 108,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 4817,
+    "Override": 6082
+  },
+  {
+    "_rid": 109,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 4818,
+    "Override": 6083
+  },
+  {
+    "_rid": 110,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 4819,
+    "Override": 6084
+  },
+  {
+    "_rid": 111,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 4826,
+    "Override": 6085
+  },
+  {
+    "_rid": 112,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 4868,
+    "Override": 6086
+  },
+  {
+    "_rid": 113,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 4869,
+    "Override": 6087
+  },
+  {
+    "_rid": 114,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 5356,
+    "Override": 6088
+  },
+  {
+    "_rid": 115,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 5357,
+    "Override": 6089
+  },
+  {
+    "_rid": 116,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 5375,
+    "Override": 6090
+  },
+  {
+    "_rid": 117,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 5376,
+    "Override": 6091
+  },
+  {
+    "_rid": 118,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 5377,
+    "Override": 6092
+  },
+  {
+    "_rid": 119,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 5378,
+    "Override": 6093
+  },
+  {
+    "_rid": 120,
+    "CharacterToOverrideFor": 9,
+    "SkillToOverride": 5395,
+    "Override": 6094
+  },
+  {
+    "_rid": 121,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 2099,
+    "Override": 6095
+  },
+  {
+    "_rid": 122,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 2101,
+    "Override": 6096
+  },
+  {
+    "_rid": 123,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 4782,
+    "Override": 6097
+  },
+  {
+    "_rid": 124,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 4784,
+    "Override": 6098
+  },
+  {
+    "_rid": 125,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1980,
+    "Override": 6099
+  },
+  {
+    "_rid": 126,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1981,
+    "Override": 6100
+  },
+  {
+    "_rid": 127,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 4872,
+    "Override": 6101
+  },
+  {
+    "_rid": 128,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1258,
+    "Override": 6102
+  },
+  {
+    "_rid": 129,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1260,
+    "Override": 6103
+  },
+  {
+    "_rid": 130,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1259,
+    "Override": 6104
+  },
+  {
+    "_rid": 131,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1261,
+    "Override": 6105
+  },
+  {
+    "_rid": 132,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 3560,
+    "Override": 6106
+  },
+  {
+    "_rid": 133,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 3561,
+    "Override": 6107
+  },
+  {
+    "_rid": 134,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 4873,
+    "Override": 6108
+  },
+  {
+    "_rid": 135,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 3254,
+    "Override": 6109
+  },
+  {
+    "_rid": 136,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 3253,
+    "Override": 6110
+  },
+  {
+    "_rid": 137,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 3255,
+    "Override": 6111
+  },
+  {
+    "_rid": 138,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1977,
+    "Override": 6112
+  },
+  {
+    "_rid": 139,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1969,
+    "Override": 6113
+  },
+  {
+    "_rid": 140,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1978,
+    "Override": 6114
+  },
+  {
+    "_rid": 141,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 2120,
+    "Override": 6115
+  },
+  {
+    "_rid": 142,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 2121,
+    "Override": 6116
+  },
+  {
+    "_rid": 143,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 2111,
+    "Override": 6117
+  },
+  {
+    "_rid": 144,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1816,
+    "Override": 6118
+  },
+  {
+    "_rid": 145,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1829,
+    "Override": 6119
+  },
+  {
+    "_rid": 146,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1817,
+    "Override": 6120
+  },
+  {
+    "_rid": 147,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1283,
+    "Override": 6121
+  },
+  {
+    "_rid": 148,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1284,
+    "Override": 6122
+  },
+  {
+    "_rid": 149,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1292,
+    "Override": 6123
+  },
+  {
+    "_rid": 150,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1459,
+    "Override": 6124
+  },
+  {
+    "_rid": 151,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1467,
+    "Override": 6125
+  },
+  {
+    "_rid": 152,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 1460,
+    "Override": 6126
+  },
+  {
+    "_rid": 153,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 3171,
+    "Override": 6127
+  },
+  {
+    "_rid": 154,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 3182,
+    "Override": 6128
+  },
+  {
+    "_rid": 155,
+    "CharacterToOverrideFor": 4,
+    "SkillToOverride": 3172,
+    "Override": 6129
+  },
+  {
+    "_rid": 156,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1258,
+    "Override": 6130
+  },
+  {
+    "_rid": 157,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1259,
+    "Override": 6131
+  },
+  {
+    "_rid": 158,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1260,
+    "Override": 6132
+  },
+  {
+    "_rid": 159,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1261,
+    "Override": 6133
+  },
+  {
+    "_rid": 160,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1283,
+    "Override": 6134
+  },
+  {
+    "_rid": 161,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1284,
+    "Override": 6135
+  },
+  {
+    "_rid": 162,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1292,
+    "Override": 6136
+  },
+  {
+    "_rid": 163,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1459,
+    "Override": 6137
+  },
+  {
+    "_rid": 164,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1460,
+    "Override": 6138
+  },
+  {
+    "_rid": 165,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1467,
+    "Override": 6139
+  },
+  {
+    "_rid": 166,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1816,
+    "Override": 6140
+  },
+  {
+    "_rid": 167,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1817,
+    "Override": 6141
+  },
+  {
+    "_rid": 168,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1829,
+    "Override": 6142
+  },
+  {
+    "_rid": 169,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1969,
+    "Override": 6143
+  },
+  {
+    "_rid": 170,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1977,
+    "Override": 6144
+  },
+  {
+    "_rid": 171,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1978,
+    "Override": 6145
+  },
+  {
+    "_rid": 172,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1980,
+    "Override": 6146
+  },
+  {
+    "_rid": 173,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 1981,
+    "Override": 6147
+  },
+  {
+    "_rid": 174,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 2099,
+    "Override": 6148
+  },
+  {
+    "_rid": 175,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 2101,
+    "Override": 6149
+  },
+  {
+    "_rid": 176,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 2111,
+    "Override": 6150
+  },
+  {
+    "_rid": 177,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 2120,
+    "Override": 6151
+  },
+  {
+    "_rid": 178,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 2121,
+    "Override": 6152
+  },
+  {
+    "_rid": 179,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 3171,
+    "Override": 6153
+  },
+  {
+    "_rid": 180,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 3172,
+    "Override": 6154
+  },
+  {
+    "_rid": 181,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 3182,
+    "Override": 6155
+  },
+  {
+    "_rid": 182,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 3253,
+    "Override": 6156
+  },
+  {
+    "_rid": 183,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 3254,
+    "Override": 6157
+  },
+  {
+    "_rid": 184,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 3255,
+    "Override": 6158
+  },
+  {
+    "_rid": 185,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 3560,
+    "Override": 6159
+  },
+  {
+    "_rid": 186,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 3561,
+    "Override": 6160
+  },
+  {
+    "_rid": 187,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 4782,
+    "Override": 6161
+  },
+  {
+    "_rid": 188,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 4784,
+    "Override": 6162
+  },
+  {
+    "_rid": 189,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 4872,
+    "Override": 6163
+  },
+  {
+    "_rid": 190,
+    "CharacterToOverrideFor": 10,
+    "SkillToOverride": 4873,
+    "Override": 6164
+  },
+  {
+    "_rid": 191,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1047,
+    "Override": 6165
+  },
+  {
+    "_rid": 192,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1048,
+    "Override": 6166
+  },
+  {
+    "_rid": 193,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1049,
+    "Override": 6167
+  },
+  {
+    "_rid": 194,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1056,
+    "Override": 6168
+  },
+  {
+    "_rid": 195,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1077,
+    "Override": 6169
+  },
+  {
+    "_rid": 196,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1508,
+    "Override": 6170
+  },
+  {
+    "_rid": 197,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1509,
+    "Override": 6171
+  },
+  {
+    "_rid": 198,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1516,
+    "Override": 6172
+  },
+  {
+    "_rid": 199,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1602,
+    "Override": 6173
+  },
+  {
+    "_rid": 200,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1606,
+    "Override": 6174
+  },
+  {
+    "_rid": 201,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1608,
+    "Override": 6175
+  },
+  {
+    "_rid": 202,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1610,
+    "Override": 6176
+  },
+  {
+    "_rid": 203,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1621,
+    "Override": 6177
+  },
+  {
+    "_rid": 204,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1623,
+    "Override": 6178
+  },
+  {
+    "_rid": 205,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1726,
+    "Override": 6179
+  },
+  {
+    "_rid": 206,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 1727,
+    "Override": 6180
+  },
+  {
+    "_rid": 207,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2178,
+    "Override": 6181
+  },
+  {
+    "_rid": 208,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2179,
+    "Override": 6182
+  },
+  {
+    "_rid": 209,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2888,
+    "Override": 6183
+  },
+  {
+    "_rid": 210,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2889,
+    "Override": 6184
+  },
+  {
+    "_rid": 211,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2890,
+    "Override": 6185
+  },
+  {
+    "_rid": 212,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2896,
+    "Override": 6186
+  },
+  {
+    "_rid": 213,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2915,
+    "Override": 6187
+  },
+  {
+    "_rid": 214,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2917,
+    "Override": 6188
+  },
+  {
+    "_rid": 215,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2925,
+    "Override": 6189
+  },
+  {
+    "_rid": 216,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2926,
+    "Override": 6190
+  },
+  {
+    "_rid": 217,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 2927,
+    "Override": 6191
+  },
+  {
+    "_rid": 218,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 4331,
+    "Override": 6192
+  },
+  {
+    "_rid": 219,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 4332,
+    "Override": 6193
+  },
+  {
+    "_rid": 220,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 4339,
+    "Override": 6194
+  },
+  {
+    "_rid": 221,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 4861,
+    "Override": 6195
+  },
+  {
+    "_rid": 222,
+    "CharacterToOverrideFor": 6,
+    "SkillToOverride": 4862,
+    "Override": 6196
+  },
+  {
+    "_rid": 223,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1047,
+    "Override": 6197
+  },
+  {
+    "_rid": 224,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1048,
+    "Override": 6198
+  },
+  {
+    "_rid": 225,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1049,
+    "Override": 6199
+  },
+  {
+    "_rid": 226,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1056,
+    "Override": 6200
+  },
+  {
+    "_rid": 227,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1077,
+    "Override": 6201
+  },
+  {
+    "_rid": 228,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1508,
+    "Override": 6202
+  },
+  {
+    "_rid": 229,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1509,
+    "Override": 6203
+  },
+  {
+    "_rid": 230,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1516,
+    "Override": 6204
+  },
+  {
+    "_rid": 231,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1602,
+    "Override": 6205
+  },
+  {
+    "_rid": 232,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1606,
+    "Override": 6206
+  },
+  {
+    "_rid": 233,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1608,
+    "Override": 6207
+  },
+  {
+    "_rid": 234,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1610,
+    "Override": 6208
+  },
+  {
+    "_rid": 235,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1621,
+    "Override": 6209
+  },
+  {
+    "_rid": 236,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1623,
+    "Override": 6210
+  },
+  {
+    "_rid": 237,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1726,
+    "Override": 6211
+  },
+  {
+    "_rid": 238,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 1727,
+    "Override": 6212
+  },
+  {
+    "_rid": 239,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2178,
+    "Override": 6213
+  },
+  {
+    "_rid": 240,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2179,
+    "Override": 6214
+  },
+  {
+    "_rid": 241,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2888,
+    "Override": 6215
+  },
+  {
+    "_rid": 242,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2889,
+    "Override": 6216
+  },
+  {
+    "_rid": 243,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2890,
+    "Override": 6217
+  },
+  {
+    "_rid": 244,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2896,
+    "Override": 6218
+  },
+  {
+    "_rid": 245,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2915,
+    "Override": 6219
+  },
+  {
+    "_rid": 246,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2917,
+    "Override": 6220
+  },
+  {
+    "_rid": 247,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2925,
+    "Override": 6221
+  },
+  {
+    "_rid": 248,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2926,
+    "Override": 6222
+  },
+  {
+    "_rid": 249,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 2927,
+    "Override": 6223
+  },
+  {
+    "_rid": 250,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 4331,
+    "Override": 6224
+  },
+  {
+    "_rid": 251,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 4332,
+    "Override": 6225
+  },
+  {
+    "_rid": 252,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 4339,
+    "Override": 6226
+  },
+  {
+    "_rid": 253,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 4861,
+    "Override": 6227
+  },
+  {
+    "_rid": 254,
+    "CharacterToOverrideFor": 0,
+    "SkillToOverride": 4862,
+    "Override": 6228
   }
 ]

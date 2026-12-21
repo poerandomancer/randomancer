@@ -1,8 +1,8 @@
 {
   "schema_version": "recommendation-skill-crafting-v3.0.0",
   "catalog_schema_version": "recommendation-catalog-v3.0.0",
-  "active_skill_count": 558,
-  "craftable_active_skill_count": 261,
+  "active_skill_count": 762,
+  "craftable_active_skill_count": 317,
   "crafting_by_entity_id": {
     "skill:Metadata/Items/Gem/SkillGemAbyssalLivingBomb": {
       "types_raw": [],
@@ -11,11 +11,13 @@
     },
     "skill:Metadata/Items/Gem/SkillGemAlchemistsBoon": {
       "types_raw": [
-        "Bow"
+        "Bow",
+        "Spear"
       ],
       "schools": [],
       "weapon_affinities": [
-        "bow"
+        "bow",
+        "spear"
       ]
     },
     "skill:Metadata/Items/Gem/SkillGemAncestralCry": {
@@ -27,6 +29,20 @@
         "mace"
       ]
     },
+    "skill:Metadata/Items/Gem/SkillGemAnchorDrop": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemArcaneParry": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
     "skill:Metadata/Items/Gem/SkillGemArchmage": {
       "types_raw": [
         "Elemental"
@@ -34,6 +50,11 @@
       "schools": [
         "elemental"
       ],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemArcticCyclone": {
+      "types_raw": [],
+      "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemArmourPiercingRounds": {
@@ -65,6 +86,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCadigansMasterwork": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemAscendancyCommandFireDjinnFlameRunes": {
       "types_raw": [],
       "schools": [],
@@ -90,6 +116,21 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCommandSquireLeapSlam": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCommandSquireShieldWall": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCommandSquireWarcry": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemAscendancyCommandWaterDjinnESRecharge": {
       "types_raw": [],
       "schools": [],
@@ -106,6 +147,21 @@
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemAscendancyCorpseBeetles": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCovenantOfBeidat": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCovenantOfGhorr": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCovenantOfKtash": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -160,6 +216,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyImbuedAttacks": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemAscendancyInevitableAgony": {
       "types_raw": [],
       "schools": [],
@@ -171,6 +232,11 @@
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemAscendancyIntoTheBreach": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyLeylines": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -225,7 +291,22 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyPyromanticPact": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemAscendancyQueensProcession": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyRedbladeForge": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyRemnantsOfKalguur": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -344,16 +425,33 @@
         "talisman"
       ]
     },
+    "skill:Metadata/Items/Gem/SkillGemBeetleSwarm": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemBerserk": {
       "types_raw": [
-        "Mace"
+        "Mace",
+        "Sword"
       ],
       "schools": [],
       "weapon_affinities": [
-        "mace"
+        "mace",
+        "sword"
       ]
     },
     "skill:Metadata/Items/Gem/SkillGemBlackPowderBlitz": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemBlazingVortex": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemBlessingOfLunaris": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -372,13 +470,20 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gem/SkillGemBloodSacrifice": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemBloodhoundsMark": {
       "types_raw": [
-        "Spear"
+        "Spear",
+        "Sword"
       ],
       "schools": [],
       "weapon_affinities": [
-        "spear"
+        "spear",
+        "sword"
       ]
     },
     "skill:Metadata/Items/Gem/SkillGemBoneBlast": {
@@ -441,23 +546,28 @@
     "skill:Metadata/Items/Gem/SkillGemCombatFrenzy": {
       "types_raw": [
         "Bow",
-        "Spear"
+        "Spear",
+        "Sword"
       ],
       "schools": [],
       "weapon_affinities": [
         "bow",
-        "spear"
+        "spear",
+        "sword"
       ]
     },
     "skill:Metadata/Items/Gem/SkillGemConvalescence": {
       "types_raw": [
-        "Elemental",
-        "Occult"
+        "Elemental"
       ],
       "schools": [
-        "elemental",
-        "occult"
+        "elemental"
       ],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemCorruptedBoil": {
+      "types_raw": [],
+      "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemCrossbowRequiem": {
@@ -474,6 +584,20 @@
         "spear"
       ]
     },
+    "skill:Metadata/Items/Gem/SkillGemCyclone": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemDancingMirages": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemDarkEffigy": {
       "types_raw": [
         "Occult"
@@ -485,11 +609,13 @@
     },
     "skill:Metadata/Items/Gem/SkillGemDefianceBanner": {
       "types_raw": [
-        "Crossbow"
+        "Crossbow",
+        "Sword"
       ],
       "schools": [],
       "weapon_affinities": [
-        "crossbow"
+        "crossbow",
+        "sword"
       ]
     },
     "skill:Metadata/Items/Gem/SkillGemDetonateMinion": {
@@ -509,12 +635,14 @@
     "skill:Metadata/Items/Gem/SkillGemDreadBanner": {
       "types_raw": [
         "Crossbow",
-        "Mace"
+        "Mace",
+        "Sword"
       ],
       "schools": [],
       "weapon_affinities": [
         "crossbow",
-        "mace"
+        "mace",
+        "sword"
       ]
     },
     "skill:Metadata/Items/Gem/SkillGemElectrocutingArrow": {
@@ -578,6 +706,11 @@
       "weapon_affinities": [
         "crossbow"
       ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemEngulfInDarknessFromHitWithChaosSkills": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemEntangle": {
       "types_raw": [
@@ -654,7 +787,7 @@
       ],
       "weapon_affinities": []
     },
-    "skill:Metadata/Items/Gem/SkillGemFlameLink": {
+    "skill:Metadata/Items/Gem/SkillGemFlameEffigy": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -779,6 +912,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gem/SkillGemGeyser": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemGlacialBolt": {
       "types_raw": [
         "Crossbow"
@@ -788,6 +926,11 @@
         "crossbow"
       ]
     },
+    "skill:Metadata/Items/Gem/SkillGemGravenStakes": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemGrimFeast": {
       "types_raw": [
         "Occult"
@@ -795,6 +938,11 @@
       "schools": [
         "occult"
       ],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemGuillotineDrop": {
+      "types_raw": [],
+      "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemHailstormRounds": {
@@ -836,20 +984,29 @@
     },
     "skill:Metadata/Items/Gem/SkillGemHeraldOfBlood": {
       "types_raw": [
-        "Spear"
+        "Spear",
+        "Sword"
       ],
       "schools": [],
       "weapon_affinities": [
-        "spear"
+        "spear",
+        "sword"
       ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemHeraldOfChayula": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemHeraldOfPlague": {
       "types_raw": [
-        "Bow"
+        "Bow",
+        "Dagger & Trap"
       ],
       "schools": [],
       "weapon_affinities": [
-        "bow"
+        "bow",
+        "dagger_trap"
       ]
     },
     "skill:Metadata/Items/Gem/SkillGemHighVelocityRounds": {
@@ -860,6 +1017,11 @@
       "weapon_affinities": [
         "crossbow"
       ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemHolyflameLink": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemHydra": {
       "types_raw": [],
@@ -899,6 +1061,11 @@
       ]
     },
     "skill:Metadata/Items/Gem/SkillGemIcestorm": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemIdleHands": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -1006,6 +1173,11 @@
         "quarterstaff"
       ]
     },
+    "skill:Metadata/Items/Gem/SkillGemMechanicalLimits": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemMirageArcher": {
       "types_raw": [
         "Bow",
@@ -1026,6 +1198,15 @@
         "mace"
       ]
     },
+    "skill:Metadata/Items/Gem/SkillGemMoltenForge": {
+      "types_raw": [
+        "Mace"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "mace"
+      ]
+    },
     "skill:Metadata/Items/Gem/SkillGemMortarCannon": {
       "types_raw": [
         "Crossbow"
@@ -1034,6 +1215,11 @@
       "weapon_affinities": [
         "crossbow"
       ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemMountedCharge": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemOilBarrage": {
       "types_raw": [
@@ -1059,17 +1245,39 @@
       "types_raw": [
         "Crossbow",
         "Mace",
-        "Primal"
+        "Primal",
+        "Sword"
       ],
       "schools": [
         "primal"
       ],
       "weapon_affinities": [
         "crossbow",
-        "mace"
+        "mace",
+        "sword"
       ]
     },
     "skill:Metadata/Items/Gem/SkillGemParry": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemParryDagger": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemParryQuarterstaff": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemParrySword": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemParrySwordTwoHand": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -1211,6 +1419,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gem/SkillGemPlayerDefaultSwordShield": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword": {
       "types_raw": [],
       "schools": [],
@@ -1280,10 +1493,10 @@
     },
     "skill:Metadata/Items/Gem/SkillGemRagingSpirits": {
       "types_raw": [
-        "Elemental"
+        "Occult"
       ],
       "schools": [
-        "elemental"
+        "occult"
       ],
       "weapon_affinities": []
     },
@@ -1328,6 +1541,16 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gem/SkillGemRedirection": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemReleaseToxins": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemResonatingShield": {
       "types_raw": [
         "Mace"
@@ -1359,6 +1582,34 @@
       "weapon_affinities": [
         "mace"
       ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemScrapCollector": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemShadowAssault": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemShadowIllusion": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemShadowstep": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemShardScavenger": {
       "types_raw": [
@@ -1475,6 +1726,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gem/SkillGemSpiritOfTheFox": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemStampede": {
       "types_raw": [
         "Mace"
@@ -1483,6 +1739,11 @@
       "weapon_affinities": [
         "mace"
       ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemStoneWard": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemStormLance": {
       "types_raw": [
@@ -1519,6 +1780,16 @@
       "weapon_affinities": [
         "bow"
       ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemStormhunt": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gem/SkillGemSulphiteGrenade": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gem/SkillGemTameBeast": {
       "types_raw": [
@@ -1595,6 +1866,11 @@
         "bow"
       ]
     },
+    "skill:Metadata/Items/Gem/SkillGemTrapConduit": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemTriggeredAbyssalApparition": {
       "types_raw": [],
       "schools": [],
@@ -1617,6 +1893,7 @@
     },
     "skill:Metadata/Items/Gem/SkillGemTrinity": {
       "types_raw": [
+        "Bow",
         "Primal",
         "Spear"
       ],
@@ -1624,6 +1901,7 @@
         "primal"
       ],
       "weapon_affinities": [
+        "bow",
         "spear"
       ]
     },
@@ -1660,6 +1938,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gem/SkillGemUniqueSandsOfTimeSuspendInTime": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemUnusable": {
       "types_raw": [],
       "schools": [],
@@ -1683,6 +1966,11 @@
         "bow"
       ]
     },
+    "skill:Metadata/Items/Gem/SkillGemViridisWrath": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gem/SkillGemVoltaicMark": {
       "types_raw": [
         "Bow"
@@ -1694,11 +1982,13 @@
     },
     "skill:Metadata/Items/Gem/SkillGemWarBanner": {
       "types_raw": [
-        "Crossbow"
+        "Crossbow",
+        "Sword"
       ],
       "schools": [],
       "weapon_affinities": [
-        "crossbow"
+        "crossbow",
+        "sword"
       ]
     },
     "skill:Metadata/Items/Gem/SkillGemWhirlwindLance": {
@@ -1818,139 +2108,108 @@
     "skill:Metadata/Items/Gems/ReservationSkillGemUnknown1": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/ReservationSkillGemUnknown2": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/ReservationSkillGemUnknown3": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/ReservationSkillGemUnknown4": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/ReservationSkillGemUnknown5": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/ReservationSkillGemUnknown6": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/ReservationSkillGemUnknown7": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/ReservationSkillGemUnknown8": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/ReservationSkillGemUnknown9": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemAbyssalPact": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemAncestralWarrior": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -2002,6 +2261,11 @@
       ],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemArcticTombPlayer": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemArmourBreaker": {
       "types_raw": [
         "Mace"
@@ -2010,6 +2274,11 @@
       "weapon_affinities": [
         "mace"
       ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemArohonguiBloodMoon": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemArtilleryBallista": {
       "types_raw": [
@@ -2025,12 +2294,62 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyBloodstalker": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyConductiveRunes": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyDartTraps": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyFragmentsOfThePast": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyIntoTheShadows": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancySandOfTheSlums": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyScapegoat": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancySquireCompanion": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemAscendancySupportingFire": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemAscendancyVirtuousBarrier": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemAssassinsMark": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -2089,6 +2408,11 @@
       ],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemBallisticFleshChunk": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemBarrage": {
       "types_raw": [
         "Bow",
@@ -2113,6 +2437,16 @@
       "weapon_affinities": [
         "quarterstaff"
       ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemBastionOfLight": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemBatwingBrume": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemBearMaul": {
       "types_raw": [],
@@ -2144,6 +2478,15 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemBladeConduit": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemBladeDance": {
       "types_raw": [],
       "schools": [],
@@ -2154,6 +2497,33 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemBladeOfNight": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemBladePlunge": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemBladeVortex": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemBlasphemy": {
       "types_raw": [
         "Occult"
@@ -2161,6 +2531,16 @@
       "schools": [
         "occult"
       ],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemBlazingGlare": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemBloodHarvestReservation": {
+      "types_raw": [],
+      "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemBloodHunt": {
@@ -2171,6 +2551,34 @@
       "weapon_affinities": [
         "spear"
       ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemBloodRage": {
+      "types_raw": [
+        "Spear"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "spear"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemBloodiedBlade": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemBlueflameBracersChargedflame": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemBlueflameBracersFrostflame": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemBoneOffering": {
       "types_raw": [
@@ -2190,6 +2598,11 @@
         "mace"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemBonespearField": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemBriarpatch": {
       "types_raw": [
         "Primal"
@@ -2197,6 +2610,31 @@
       "schools": [
         "primal"
       ],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemBrinerotConduit": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemBunkerbuster": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemByrnabasTornadoCold": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemByrnabasTornadoLightning": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemCandlemakersIncinerate": {
+      "types_raw": [],
+      "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemCastCurseOnBlock": {
@@ -2295,10 +2733,29 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemChaosInfuser": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemChaosbolt": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemChargedBladeBolts": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemChargedSlash": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemChargedStaff": {
       "types_raw": [
@@ -2309,10 +2766,52 @@
         "quarterstaff"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemChayulaClone": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemChayulaCloneBodySwap": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemChayulasGrasp": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemClawRake": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemCloakOfDarkness": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemClusterTrap": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemCobraLash": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemCoilingBolts": {
       "types_raw": [],
@@ -2333,6 +2832,15 @@
       ],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemConcussiveTrap": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemConductiveRunes": {
       "types_raw": [],
       "schools": [],
@@ -2351,6 +2859,15 @@
         "occult"
       ],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemContingencyPlan": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemCorpseCloud": {
       "types_raw": [],
@@ -2377,12 +2894,57 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemCulturalBannerEzomyte": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemCulturalBannerKalguur": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemCulturalBannerKarui": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemCulturalBannerMaraketh": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemCulturalBannerVaal": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemCurtainCall": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemDarkInvocation": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemDarkPact": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemDarkTempest": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemDeadRinger": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemDeathBlast": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -2400,6 +2962,15 @@
         "occult"
       ],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemDetonate": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemDetonateDead": {
       "types_raw": [
@@ -2434,10 +3005,24 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemDominate": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemDominatingAura": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemDuplicity": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemEarthquake": {
       "types_raw": [
@@ -2446,6 +3031,15 @@
       "schools": [],
       "weapon_affinities": [
         "mace"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemEarthrend": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemEarthshatter": {
@@ -2457,6 +3051,33 @@
         "mace"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemEchoingStrikes": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemEclipse": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemElectrocutionTrap": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemEmberFusillade": {
       "types_raw": [
         "Elemental"
@@ -2464,6 +3085,16 @@
       "schools": [
         "elemental"
       ],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemEmpoweredMedallion": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemEnduringLegacyReservation": {
+      "types_raw": [],
+      "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemEnervatingNova": {
@@ -2479,6 +3110,15 @@
         "occult"
       ],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemEngage": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemEscapeShot": {
       "types_raw": [
@@ -2498,6 +3138,11 @@
       ],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemEternalManaTempest": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemEternalMarch": {
       "types_raw": [],
       "schools": [],
@@ -2512,7 +3157,35 @@
       ],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemEternalScreams": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemEtherealKnives": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemEvasiveStrike": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemEviscerate": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemExecute": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -2545,6 +3218,11 @@
         "quarterstaff"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemFangsOfAgnar": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemFerociousRoar": {
       "types_raw": [
         "Primal"
@@ -2554,6 +3232,15 @@
       ],
       "weapon_affinities": [
         "talisman"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemFireTrap": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemFirebolt": {
@@ -2593,6 +3280,11 @@
       ],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemFlamewalker": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemFlammability": {
       "types_raw": [],
       "schools": [],
@@ -2616,6 +3308,15 @@
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemFreezingTrap": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemFrostBomb": {
       "types_raw": [
@@ -2682,10 +3383,12 @@
     },
     "skill:Metadata/Items/Gems/SkillGemGhostDance": {
       "types_raw": [
+        "Dagger & Trap",
         "Quarterstaff"
       ],
       "schools": [],
       "weapon_affinities": [
+        "dagger_trap",
         "quarterstaff"
       ]
     },
@@ -2712,22 +3415,44 @@
         "spear"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemGladiatorsProwess": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemGraveCommand": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemGrimBargain": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemGrimPillars": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
     },
-    "skill:Metadata/Items/Gems/SkillGemHarbingerOfMadness": {
-      "types_raw": [],
+    "skill:Metadata/Items/Gems/SkillGemHaemorrhage": {
+      "types_raw": [
+        "Sword"
+      ],
       "schools": [],
-      "weapon_affinities": []
+      "weapon_affinities": [
+        "sword"
+      ]
     },
-    "skill:Metadata/Items/Gems/SkillGemHazardousHoldout": {
+    "skill:Metadata/Items/Gems/SkillGemHarbingerOfMadness": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -2746,6 +3471,7 @@
     },
     "skill:Metadata/Items/Gems/SkillGemHeraldOfIce": {
       "types_raw": [
+        "Bow",
         "Primal",
         "Quarterstaff"
       ],
@@ -2753,6 +3479,7 @@
         "primal"
       ],
       "weapon_affinities": [
+        "bow",
         "quarterstaff"
       ]
     },
@@ -2791,6 +3518,11 @@
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemHollowShell": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemHonourboundBlade": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -2851,6 +3583,34 @@
         "mace"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemInfernalStep": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemIntimidate": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemIzarosPrototype": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemJaggedEdge": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemKillingPalm": {
       "types_raw": [
         "Quarterstaff"
@@ -2860,7 +3620,17 @@
         "quarterstaff"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemKineticOverload": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemKnifeFlip": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemKnifeInTheDark": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -2880,6 +3650,11 @@
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemLeapingAxeCatch": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemLeechBearer": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -2926,6 +3701,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemLightningTendrils": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemLightningWarp": {
       "types_raw": [
         "Elemental"
@@ -2933,6 +3713,11 @@
       "schools": [
         "elemental"
       ],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemLiguriumSelfSacrificePlayer": {
+      "types_raw": [],
+      "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemLingeringIllusion": {
@@ -2944,6 +3729,11 @@
         "quarterstaff"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemMaligarosPerfection": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemManaTempest": {
       "types_raw": [
         "Elemental"
@@ -2951,6 +3741,11 @@
       "schools": [
         "elemental"
       ],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemManaforgedInvocation": {
+      "types_raw": [],
+      "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemMetaBowTotem": {
@@ -2988,6 +3783,34 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemMountainsWake": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemNightmare": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemNullTrap": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemOakswornFlame": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemOrbOfStorms": {
       "types_raw": [
         "Elemental"
@@ -3006,16 +3829,60 @@
       ],
       "weapon_affinities": []
     },
-    "skill:Metadata/Items/Gems/SkillGemPlagueBearer": {
+    "skill:Metadata/Items/Gems/SkillGemPerfectDraw": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemPerfectSquall": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemPerforate": {
       "types_raw": [
-        "Bow"
+        "Sword"
       ],
       "schools": [],
       "weapon_affinities": [
-        "bow"
+        "sword"
       ]
     },
-    "skill:Metadata/Items/Gems/SkillGemPlungingBlade": {
+    "skill:Metadata/Items/Gems/SkillGemPestilentVolley": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemPlagueBearer": {
+      "types_raw": [
+        "Bow",
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "bow",
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemPoisonCoating": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemPoisonTrap": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemPowerLeylines": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -3045,6 +3912,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemRadiance": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemRainOfArrows": {
       "types_raw": [
         "Bow"
@@ -3055,6 +3927,20 @@
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemRainOfBlades": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemRainOfSteel": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemRaiseHusk": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -3082,6 +3968,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemReflection": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemRefutation": {
       "types_raw": [],
       "schools": [],
@@ -3096,6 +3987,15 @@
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemRendingDash": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemRepulsion": {
       "types_raw": [],
@@ -3162,6 +4062,24 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemSandScour": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemSandblast": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemSavageFury": {
       "types_raw": [
         "Primal"
@@ -3176,6 +4094,15 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemSeethingMetal": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemSeismicCry": {
       "types_raw": [
         "Mace"
@@ -3185,17 +4112,31 @@
         "mace"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemSerpentBearer": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemShadowAmbush": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
     },
-    "skill:Metadata/Items/Gems/SkillGemShadowDash": {
+    "skill:Metadata/Items/Gems/SkillGemShadowExtraction": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemShadowThiefSlash": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
     },
-    "skill:Metadata/Items/Gems/SkillGemShadowThiefSlash": {
+    "skill:Metadata/Items/Gems/SkillGemShardOfWinter": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -3223,6 +4164,20 @@
         "mace"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemShieldThrowParryDash": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemShockAndAwe": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemShockwaveTotem": {
       "types_raw": [
         "Mace",
@@ -3235,7 +4190,26 @@
         "mace"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemShrapnelTrap": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemShroud": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemSiegeOfSands": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemSiegeOfTime": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -3246,6 +4220,11 @@
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemSigilOfPower": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemSirensScales": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -3323,10 +4302,28 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemSkewer": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemSkyfall": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemSlicingWinds": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemSmashToSmithereens": {
       "types_raw": [],
@@ -3343,6 +4340,20 @@
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemSoulCrystal": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemSoulExtraction": {
+      "types_raw": [
+        "Occult"
+      ],
+      "schools": [
+        "occult"
+      ],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemSoulforgedArrows": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -3418,6 +4429,20 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemSpiritrealmInfusions": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemSpiritsOfSolerai": {
+      "types_raw": [
+        "Elemental"
+      ],
+      "schools": [
+        "elemental"
+      ],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemStaggeringPalm": {
       "types_raw": [
         "Quarterstaff"
@@ -3432,6 +4457,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemStealthReservation": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemStormBlade": {
       "types_raw": [],
       "schools": [],
@@ -3442,12 +4472,37 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemSummonBloodboundCleric": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemSummonBloodboundCourtesan": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemSummonBloodboundFodder": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemSummonBloodboundTank": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemSummonMercenaryCompanion": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemSummonSpectre": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemSummonSpiritOfNgamahu": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -3480,6 +4535,16 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemTasaliosCharge": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTearThroughReality": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemTempestFlurry": {
       "types_raw": [
         "Quarterstaff"
@@ -3488,6 +4553,11 @@
       "weapon_affinities": [
         "quarterstaff"
       ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemTempestOfTheMutewind": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemTemporalChains": {
       "types_raw": [
@@ -3528,14 +4598,96 @@
     },
     "skill:Metadata/Items/Gems/SkillGemTrailOfCaltrops": {
       "types_raw": [
+        "Dagger & Trap",
         "Spear"
       ],
       "schools": [],
       "weapon_affinities": [
+        "dagger_trap",
         "spear"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemTransience": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemTreeWhip": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredAcceleratedGrowthOnDrench": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredBloodMoonCrystal": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredBloodNovaFromLifeFlask": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredBoneShrapnelOnPin": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredBuriedBladeFromFrenzyCharge": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredCraterFromEnduranceCharge": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredElementalDischargeOnConsumeIgnite": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredFleshChunksOnKill": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredIceFragmentsOnHit": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredImpalingBladeOnStun": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredMoonbeamFromPowerCharge": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredSandDiskBloodGround": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredSkitteringStoneOnSlam": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredThunderousImpact": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemTriggeredToxicPustuleOnPoison": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
@@ -3558,136 +4710,100 @@
     "skill:Metadata/Items/Gems/SkillGemUnknown1": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown10": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown11": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown12": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown13": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown14": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown15": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown16": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown17": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown18": {
@@ -3703,16 +4819,12 @@
     "skill:Metadata/Items/Gems/SkillGemUnknown2": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown20": {
@@ -3758,106 +4870,78 @@
     "skill:Metadata/Items/Gems/SkillGemUnknown3": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown4": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown5": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown6": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown7": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown8": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemUnknown9": {
       "types_raw": [
         "Axe",
-        "Dagger",
-        "Flail",
-        "Sword"
+        "Flail"
       ],
       "schools": [],
       "weapon_affinities": [
         "axe",
-        "dagger",
-        "flail",
-        "sword"
+        "flail"
       ]
     },
     "skill:Metadata/Items/Gems/SkillGemValakosCharge": {
@@ -3874,6 +4958,24 @@
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemViperStrike": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemVipersBite": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
     },
     "skill:Metadata/Items/Gems/SkillGemVolatileDead": {
       "types_raw": [],
@@ -3937,6 +5039,11 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/SkillGemWarmth": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/SkillGemWaveOfFrost": {
       "types_raw": [
         "Quarterstaff"
@@ -3945,6 +5052,25 @@
       "weapon_affinities": [
         "quarterstaff"
       ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemWeaponmasterTriggeredBladePillar": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/SkillGemWeaverTrap": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemWerewolfPack": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemWhirlingAssault": {
       "types_raw": [
@@ -3955,6 +5081,15 @@
         "quarterstaff"
       ]
     },
+    "skill:Metadata/Items/Gems/SkillGemWhirlingBlades": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
     "skill:Metadata/Items/Gems/SkillGemWhirlingSlash": {
       "types_raw": [
         "Spear"
@@ -3963,6 +5098,20 @@
       "weapon_affinities": [
         "spear"
       ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemWhispersOfTheDamned": {
+      "types_raw": [
+        "Dagger & Trap"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "dagger_trap"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemWindBladeAttack": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
     },
     "skill:Metadata/Items/Gems/SkillGemWindBlast": {
       "types_raw": [
@@ -4001,6 +5150,15 @@
       ],
       "weapon_affinities": [
         "talisman"
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemWorldcutter": {
+      "types_raw": [
+        "Sword"
+      ],
+      "schools": [],
+      "weapon_affinities": [
+        "sword"
       ]
     },
     "skill:Metadata/Items/Gems/SupportGemUnknown1": {
@@ -4063,7 +5221,17 @@
       "schools": [],
       "weapon_affinities": []
     },
+    "skill:Metadata/Items/Gems/UniqueSkillGemRendingDash": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
     "skill:Metadata/Items/Gems/UniqueSkillGemWitheringPresence": {
+      "types_raw": [],
+      "schools": [],
+      "weapon_affinities": []
+    },
+    "skill:Metadata/Items/Gems/UniqueSkillGemWitheringPresence2": {
       "types_raw": [],
       "schools": [],
       "weapon_affinities": []
