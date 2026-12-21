@@ -1,6 +1,7 @@
 {
   "meta": {
     "generator": "data/helperScripts/generate_challenge_pools.py",
+    "availabilityPatch": "1.0.0c",
     "strictUniqueCount": 15,
     "craftingTypeCount": 10
   },

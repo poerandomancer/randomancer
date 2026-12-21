@@ -31,8 +31,8 @@ The catalog is the data boundary consumed by the package solver. The current run
 
 Run `make recommendation-v3` from the repository root to rebuild the runtime
 recommendation-v3 artifacts. Run `make recommendation-audit` separately for
-the deterministic 270-case regression audit.
-The canonical order is catalog generation and validation followed by compact
+the deterministic 468-case regression audit.
+The canonical order is catalog generation, Challenge pool generation, validation, and compact
 unique runtime semantics generation. Use `make recommendation-v3-check` in CI or before committing to run
 the same pipeline and fail when any tracked generated artifact differs.
 
@@ -42,6 +42,28 @@ configuration overrides; offense inventory; and core weapon data. The catalog,
 compact unique semantics, and the audit output in `tmp/` are derived data. No recommendation-v3 generation step
 uses the network, timestamps, machine-local paths, random selection, or an
 untracked cache.
+
+## Content availability in 1.0.0c
+
+The 1.0.0c Conquerors of Wraeclast catalog records the patch and availability evidence by stable entity ID. The generator reads the committed crafting fields, passive tree, granted-skill links, and `data/config/content_availability.json`. Verified patch changes take precedence over those local records. Build Ideas and Challenge pools exclude `legacy` and `removed` IDs before ranking. Codex marks those entries **Legacy**, and historical builds continue to load their saved data. Lineage and granted skills still follow their separate eligibility rules. `unverified` means the available evidence is incomplete. These entries cannot prove Poison or Bleed application, though they can continue to appear in otherwise eligible roles.
+
+| Content | Confirmed exclusions in the catalog |
+| --- | --- |
+| Support gems | 50 IDs, including the Poison I–III and Bleed I–IV families, Incision, Alignment I–III, the three converted Elemental Penetration aliases, the Armour Break variants, and the Volatility supports. |
+| Active and Spirit skills | Refutation and the obsolete Future-Past grant from Hinekora’s Sight. The current amulet remains eligible. |
+| Passive tree and ascendancies | Dance with Death and five unused Master at Arms records. The 27 playable ascendancies match GGG’s export. Gore Spike, Bringer of Flame, Grinning Immolation, Seething Body, and Inner Turmoil already have no entries in the catalog. |
+| Uniques | The cached Aerisvane’s Wings and Kingsguard versions. Their current items are Pledge of Absolution and The Biting Gale. Molten Tenet is the current name for Infernoclasp. |
+
+The old Fire, Cold, and Lightning Penetration IDs all display as Elemental Penetration. The new `SupportGemElementalPenetration` ID remains obtainable. The obsolete Inexorable Critical, Ballistics, and Branching Fissures aliases use their retiring source IDs. Compound Fracture keeps the renamed Rupture ID. Alignment I and II still have positive crafting levels. Sin’s Lament and Atalui’s Bloodletting have independent Lineage acquisition evidence despite having zero crafting levels. [GGG release notes](https://pathofexile2.com/community/post/683) · [Notes mirror](https://poe2db.tw/us/Version_1.0.0) · [Lineage acquisition](https://poe2db.tw/us/Ataluis_Bloodletting)
+
+The grant audit connects Ruzhan’s Gambit, Guillotine, Serpent Bearer, and Sand Blink to their current passive or unique IDs. The live Sands of Silk entry and the cache agree on Sand Blink. The 1.0.0c fix for Volatility modifiers on Grip of Kulemak leaves its cached base item eligible. Poison and Bleed proof now requires outgoing application evidence. Existing Poison amplifiers, Bleeding payoffs, and a plant’s ability to receive Poison do not supply application. The audit checks every selected skill, support, passive, unique, and provider against the confirmed exclusions. [GGG passive tree export](https://github.com/grindinggear/poe2-skilltree-export/tree/1.0.0) · [1.0.0b notes](https://poe2db.tw/us/Version_1.0.0B) · [1.0.0c notes](https://poe2db.tw/us/Version_1.0.0C) · [Sands of Silk](https://poe2db.tw/us/Sands_of_Silk)
+
+Open checks for the next data refresh
+
+- **Frantic Rapid Attacks.** The release notes list both retirement and a rename for Rapid Attacks III. The surviving ID has no crafting level and its acquisition is unverified.
+- **Convalescence.** GGG identifies removal from the Witch’s Spirit gemcutting page. Another acquisition route remains unverified despite the client’s tier value.
+- **Changed unique grants.** The cached Dancing Mirage has no Dancing Mirages grant. Its current acquisition and grant entry need corroboration. The note titled Blue Flame Bracers has no exact cached name match.
+- **Client-only records.** The catalog retains `unverified` for zero-level records without a known acquisition route, passives whose playable placement is ambiguous, and unique records known only from an uncorroborated cache entry. Those statuses are distinct from confirmed exclusions.
 
 ## Runtime migration slice
 

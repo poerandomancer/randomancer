@@ -3,6 +3,7 @@ import { deriveWeaponFamilies } from './06-equipment.js';
 import { resolveSkillFamily } from './17-skill-family-utils.js';
 import { toMatchKey } from './tag-normalization.js';
 import { minSeverityAllowed, normalizeChallengeSeverity } from './challenge-difficulty.js';
+import { availabilityById, isUnavailable } from './content-availability.js';
 
 const STACK_PLAN = ['anchor', 'twist', 'twist'];
 
@@ -261,7 +262,8 @@ async function buildPickerContext() {
   const elementResist = ['Fire', 'Cold', 'Lightning', 'Chaos'];
 
   // ----- Skills
-  const gems = toArray(core.gems);
+  const availability = availabilityById(core.recommendationCatalogV3);
+  const gems = toArray(core.gems).filter((gem) => !isUnavailable(availability.get(`skill:${gem?.id}`)));
   const activeGems = gems.filter(g => g?.type === 'active');
   const supportGems = gems.filter(g => g?.type === 'support');
 
@@ -399,6 +401,7 @@ async function buildPickerContext() {
   const keystones = unique(
     passives
       .filter(node => node?.isKeystone || node?.type === 'keystone')
+      .filter(node => !isUnavailable(availability.get(`passive:${node.id}`)))
       // Exclude Atlas keystones (map/endgame), as Challenge contracts should focus on character identity
       .filter(node => {
         const id = String(node?.id || '');

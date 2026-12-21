@@ -3,6 +3,19 @@
   "catalog_schema_version": "recommendation-catalog-v3.0.0",
   "summary": {
     "schema_version": "recommendation-catalog-v3.0.0",
+    "availability": {
+      "patch": "1.0.0c",
+      "league": "Conquerors of Wraeclast",
+      "sources": {
+        "release_notes": "https://pathofexile2.com/community/post/683",
+        "release_notes_mirror": "https://poe2db.tw/us/Version_1.0.0",
+        "patch_b": "https://poe2db.tw/us/Version_1.0.0B",
+        "patch_c": "https://poe2db.tw/us/Version_1.0.0C",
+        "passive_tree": "https://github.com/grindinggear/poe2-skilltree-export/tree/1.0.0",
+        "lineage_acquisition": "https://poe2db.tw/us/Ataluis_Bloodletting",
+        "unique_acquisition": "https://poe2db.tw/us/Unique_item"
+      }
+    },
     "ontology_version": "recommendation-ontology-v3.0.0",
     "entity_count": 3583,
     "content_type_counts": {
@@ -13,7 +26,7 @@
       "support_gem": 730,
       "unique": 516
     },
-    "fact_count": 7014,
+    "fact_count": 6995,
     "fact_relation_counts": {
       "consumes": 510,
       "converts": 160,
@@ -21,7 +34,7 @@
       "exclusive_to": 317,
       "generates": 82,
       "has_property": 881,
-      "inflicts": 363,
+      "inflicts": 344,
       "modifies": 2866,
       "occupies": 516,
       "prevents": 487,
@@ -35,7 +48,7 @@
       "payoff": 250,
       "primary_damage": 467,
       "recovery": 275,
-      "setup_control": 360,
+      "setup_control": 343,
       "utility": 290
     },
     "source_versions": {
@@ -43,19 +56,26 @@
       "offense_inventory": "OFFENSE_V1",
       "uniques": "poe2db_uniques_min_v4"
     },
+    "availability_status_counts": {
+      "available": 2301,
+      "legacy": 56,
+      "removed": 4,
+      "unverified": 1222
+    },
+    "unused_availability_overrides": [],
     "entities_with_facts": 2618,
     "entities_without_facts": 965,
-    "semantic_completeness_warning_count": 3,
+    "semantic_completeness_warning_count": 18,
     "support_entities_with_allowed_types": 698,
     "support_entities_with_excluded_types": 275,
     "support_family_count": 583,
     "tiered_support_family_count": 119,
     "tiered_support_entity_count": 263,
-    "support_entities_with_bridge_facts": 121,
+    "support_entities_with_bridge_facts": 110,
     "support_entities_with_conflicts": 47,
-    "active_skills_with_granted_access": 71,
+    "active_skills_with_granted_access": 75,
     "active_skills_with_crafting_metadata": 317,
-    "active_skills_requiring_unique_provider": 15,
+    "active_skills_requiring_unique_provider": 18,
     "passives_with_more_than_two_source_stats": 232,
     "passives_with_granted_skill_links": 94,
     "ordinary_notables_with_weapon_requirements": 138,

@@ -1,6 +1,7 @@
 import { ensureDataPreload } from './08-data-load.js';
 import { normalizeUniqueSlotLabel } from './19-uniques-adapter.js';
 import { canonicalizeTag, displayTag, isNoiseTag } from './tag-normalization.js';
+import { availabilityById, isUnavailable } from './content-availability.js';
 
 const state = {
   pillar: 'ascendancy',
@@ -215,6 +216,11 @@ function renderGroupAccordion(groupName, items, keyPrefix) {
 }
 
 function getEntryMeta(entry) {
+  const label = isUnavailable(entry.availability) ? 'Legacy' : '';
+  return [label, getEntryTypeMeta(entry)].filter(Boolean).join(' · ');
+}
+
+function getEntryTypeMeta(entry) {
   if (entry.type === 'skill') return `Crafting: ${entry.extraFields?.craftingType || 'Implicit'}`;
   if (entry.type === 'uniques') {
     const base = entry.extraFields?.base;
@@ -400,6 +406,7 @@ function render() {
 
 function buildIndex() {
   const data = window.DATA || {};
+  const availability = availabilityById(data.recommendationCatalogV3);
   const out = [];
   const passives = data.passivesEnriched?.nodes || [];
   const ascMetaMap = data.ascendancyByName || {};
@@ -485,8 +492,8 @@ function buildIndex() {
 
   const gems = Array.isArray(data.gems) ? data.gems : [];
   gems.forEach((g) => {
-    if (!isBrowsableSkill(g)) return;
     const sid = g.id || g.base_item?.id || g.name;
+    if (!isUnavailable(availability.get(`skill:${sid}`)) && !isBrowsableSkill(g)) return;
     const name = g.name || g.base_item?.display_name || sid;
     if (!sid || !name) return;
     const text = g.description || g.support_text || '';
@@ -568,6 +575,10 @@ function buildIndex() {
     sourceRef: 'placeholder'
   });
 
+  for (const entry of out) {
+    const entityId = ['ascendancy_node', 'keystone', 'notable'].includes(entry.type) ? `passive:${entry.id}` : entry.id;
+    entry.availability = availability.get(entityId);
+  }
   state.index = out;
 }
 
