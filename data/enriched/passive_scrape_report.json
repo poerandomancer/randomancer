@@ -1,27 +1,897 @@
 {
-  "totalKeystones": 0,
-  "keystonesScrapeMatched": 0,
+  "totalKeystones": 39,
+  "keystonesScrapeMatched": 39,
   "keystonesUnmatched": 0,
-  "totalAscendancyNodes": 0,
-  "ascendancyScrapeMatched": 0,
-  "ascendancyUnmatched": 0,
-  "nodesUsingScrapedLines": 0,
-  "nodesUsingDataminedFallback": 0,
-  "nodesWithTagsEnhancedByScraping": 0,
-  "nodesUsingSanitizedScrapedLines": 0,
-  "scrapeMatchesRejectedForBadLines": 0,
-  "badScrapeLineSamples": [],
-  "ascendancyBlankLinesAfterMerge": 0,
-  "statlessAscendancyNodesUsingSkillFallback": 0,
-  "scrapedFragmentRejections": 0,
-  "overviewPageFallbackMatches": 0,
-  "unmatchedNames": [],
-  "networkErrors": [],
-  "excludedNonCharacterNodes": 2278,
+  "totalAscendancyNodes": 317,
+  "ascendancyScrapeMatched": 305,
+  "ascendancyUnmatched": 12,
+  "nodesUsingScrapedLines": 325,
+  "nodesUsingDataminedFallback": 1250,
+  "nodesWithTagsEnhancedByScraping": 108,
+  "nodesUsingSanitizedScrapedLines": 325,
+  "scrapeMatchesRejectedForBadLines": 19,
+  "badScrapeLineSamples": [
+    {
+      "name": "Iron Reflexes",
+      "type": "keystone",
+      "reason": "mostly_single_word_lines",
+      "rawSample": [
+        "Converts",
+        "all",
+        "Evasion Rating",
+        "to",
+        "Armour"
+      ],
+      "sanitizedSample": [
+        "Converts",
+        "all",
+        "Evasion Rating",
+        "to",
+        "Armour"
+      ]
+    },
+    {
+      "name": "Glancing Blows",
+      "type": "keystone",
+      "reason": "mostly_single_word_lines",
+      "rawSample": [
+        "Chance to",
+        "Evade",
+        "is",
+        "Unlucky",
+        "Deflect",
+        "Lucky"
+      ],
+      "sanitizedSample": [
+        "Chance to",
+        "Evade",
+        "is",
+        "Unlucky",
+        "Deflect",
+        "Lucky"
+      ]
+    },
+    {
+      "name": "Elemental Equilibrium",
+      "type": "keystone",
+      "reason": "mostly_single_word_lines",
+      "rawSample": [
+        "Create",
+        "Lightning",
+        "Infusion",
+        "Remnants",
+        "instead of",
+        "Fire"
+      ],
+      "sanitizedSample": [
+        "Create",
+        "Lightning",
+        "Infusion",
+        "Remnants",
+        "instead of",
+        "Fire"
+      ]
+    },
+    {
+      "name": "Hollow Palm Technique",
+      "type": "keystone",
+      "reason": "contains_metadata_lines",
+      "rawSample": [
+        "Can",
+        "Attack",
+        "as though using a",
+        "Quarterstaff",
+        "while both of your hand slots are empty",
+        "Unarmed Attacks"
+      ],
+      "sanitizedSample": [
+        "Can",
+        "Attack",
+        "as though using a",
+        "Quarterstaff",
+        "while both of your hand slots are empty",
+        "Unarmed Attacks"
+      ]
+    },
+    {
+      "name": "Embrace the Night",
+      "type": "keystone",
+      "reason": "contains_metadata_lines",
+      "rawSample": [
+        "You have no",
+        "Spirit",
+        "Base Maximum Nightguard is 100",
+        "+10 to Maximum Nightguard per Level",
+        "If you would lose",
+        "Energy Shield"
+      ],
+      "sanitizedSample": [
+        "You have no",
+        "Spirit",
+        "Base Maximum Nightguard is 100",
+        "+10 to Maximum Nightguard per Level",
+        "If you would lose",
+        "Energy Shield"
+      ]
+    },
+    {
+      "name": "Hulking Form",
+      "type": "ascendancy",
+      "reason": "no_meaningful_ascendancy_lines",
+      "rawSample": [
+        "% more Damage against",
+        "Heavy Stunned",
+        "Enemies"
+      ],
+      "sanitizedSample": [
+        "% more Damage against",
+        "Heavy Stunned Enemies"
+      ]
+    },
+    {
+      "name": "Support Straps",
+      "type": "ascendancy",
+      "reason": "no_meaningful_ascendancy_lines",
+      "rawSample": [
+        "Thorns",
+        "damage",
+        "base physical damage reduction rating no display"
+      ],
+      "sanitizedSample": [
+        "Thorns damage",
+        "base physical damage reduction rating no display"
+      ]
+    },
+    {
+      "name": "Shaper of Storms",
+      "type": "ascendancy",
+      "reason": "no_meaningful_ascendancy_lines",
+      "rawSample": [
+        "Ascendancy:",
+        "Stormweaver",
+        "Character:",
+        "Sorceress",
+        "All Damage",
+        "from"
+      ],
+      "sanitizedSample": [
+        "All Damage from Hits",
+        "Contributes to Shock Chance"
+      ]
+    },
+    {
+      "name": "Shaper of Winter",
+      "type": "ascendancy",
+      "reason": "no_meaningful_ascendancy_lines",
+      "rawSample": [
+        "Ascendancy:",
+        "Stormweaver",
+        "Character:",
+        "Sorceress",
+        "All Damage",
+        "from"
+      ],
+      "sanitizedSample": [
+        "All Damage from Hits",
+        "Contributes to Chill Magnitude"
+      ]
+    },
+    {
+      "name": "Barya of Ruzhan",
+      "type": "ascendancy",
+      "reason": "contains_metadata_lines",
+      "rawSample": [
+        "Ascendancy:",
+        "Disciple of Varashta",
+        "Character:",
+        "Sorceress",
+        "Grants Skill:",
+        "Ruzhan, the Blazing Sword"
+      ],
+      "sanitizedSample": [
+        "ascendancy enable fire djinn passive",
+        "\"You have forsaken your duty to my",
+        "{dekhara} will have their justice. You must pay.\""
+      ]
+    },
+    {
+      "name": "Ruzhan's Gambit",
+      "type": "ascendancy",
+      "reason": "contains_metadata_lines",
+      "rawSample": [
+        "Command",
+        "Projectile",
+        ",",
+        "AoE",
+        ",",
+        "Fire"
+      ],
+      "sanitizedSample": [
+        "Command Projectile AoE Fire",
+        "20) Cost: (4 47) Mana",
+        "base deal no damage",
+        "can perform skill while moving"
+      ]
+    },
+    {
+      "name": "Ruzhan's Reckoning",
+      "type": "ascendancy",
+      "reason": "contains_metadata_lines",
+      "rawSample": [
+        "Command",
+        "AoE",
+        ",",
+        "Fire",
+        "Level:",
+        "(1"
+      ],
+      "sanitizedSample": [
+        "Command AoE Fire Level:",
+        "68) Mana Requires: Level (1",
+        "base deal no damage",
+        "can perform skill while moving"
+      ]
+    }
+  ],
+  "ascendancyBlankLinesAfterMerge": 4,
+  "statlessAscendancyNodesUsingSkillFallback": 3,
+  "scrapedFragmentRejections": 2,
+  "overviewPageFallbackMatches": 113,
+  "unmatchedNames": [
+    "Bathed in Blood",
+    "Bolstering Implants",
+    "Heat Mirage",
+    "Keep them Off-Balance",
+    "Motoric Implants",
+    "Neurological Implants",
+    "Sustained Violence",
+    "Tale Woman's Attunement",
+    "Weapon Mastery: Giant Maul",
+    "Weaving Cold",
+    "Weaving Fire",
+    "Weaving Lightning"
+  ],
+  "networkErrors": [
+    "Keep them Off-Balance: HTTP Error 404: Not Found",
+    "Weapon Mastery: Giant Maul: HTTP Error 404: Not Found"
+  ],
+  "excludedNonCharacterNodes": 703,
   "excludedNonCharacterNodesBySkillType": {
-    "None": 2278
+    "1": 606,
+    "2": 97
   },
-  "ordinaryNotablesMissingFromGraph": [],
+  "ordinaryNotablesMissingFromGraph": [
+    {
+      "id": "heralds20",
+      "name": "Agonising Calamity",
+      "passiveSkillGraphId": 43088
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_2",
+      "name": "Ancient Reserve",
+      "passiveSkillGraphId": 50654
+    },
+    {
+      "id": "fire44",
+      "name": "Archon of the Flame",
+      "passiveSkillGraphId": 33646
+    },
+    {
+      "id": "armour_and_evasion54_",
+      "name": "Armour applies to Elemental Damage and Deflection",
+      "passiveSkillGraphId": 32835
+    },
+    {
+      "id": "attack_speed8",
+      "name": "Attack Speed",
+      "passiveSkillGraphId": 59275
+    },
+    {
+      "id": "DeliriumAnoint_AugmentedFlesh",
+      "name": "Augmented Flesh",
+      "passiveSkillGraphId": 17696
+    },
+    {
+      "id": "stun_threshold_from_energy_shield9",
+      "name": "Austerity Measures",
+      "passiveSkillGraphId": 61493
+    },
+    {
+      "id": "DeliriumAnoint_BastionOfLight",
+      "name": "Bastion of Light",
+      "passiveSkillGraphId": 37846
+    },
+    {
+      "id": "mace7",
+      "name": "Bone Breaker",
+      "passiveSkillGraphId": 644
+    },
+    {
+      "id": "marks11",
+      "name": "Break Focus",
+      "passiveSkillGraphId": 15051
+    },
+    {
+      "id": "energy_shield30",
+      "name": "Calibration",
+      "passiveSkillGraphId": 21935
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_8",
+      "name": "Calloused Marrow",
+      "passiveSkillGraphId": 9390
+    },
+    {
+      "id": "criticals84",
+      "name": "Careful Assassin",
+      "passiveSkillGraphId": 46197
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_19",
+      "name": "Certain Hand",
+      "passiveSkillGraphId": 20452
+    },
+    {
+      "id": "spirit23",
+      "name": "Changing Times",
+      "passiveSkillGraphId": 54023
+    },
+    {
+      "id": "knockback20_",
+      "name": "Clear Space",
+      "passiveSkillGraphId": 57805
+    },
+    {
+      "id": "dodge_roll_distance3_",
+      "name": "Close Call",
+      "passiveSkillGraphId": 31089
+    },
+    {
+      "id": "armour_and_evasion15",
+      "name": "Comforted Heart",
+      "passiveSkillGraphId": 23229
+    },
+    {
+      "id": "heralds16_",
+      "name": "Coming Calamity",
+      "passiveSkillGraphId": 28044
+    },
+    {
+      "id": "spell_criticals15",
+      "name": "Controlling Magic",
+      "passiveSkillGraphId": 13823
+    },
+    {
+      "id": "energy_shield_recovery15",
+      "name": "Covering Ward",
+      "passiveSkillGraphId": 59596
+    },
+    {
+      "id": "poison5",
+      "name": "Creeping Toxins",
+      "passiveSkillGraphId": 48692
+    },
+    {
+      "id": "criticals30",
+      "name": "Critical Exploit",
+      "passiveSkillGraphId": 57204
+    },
+    {
+      "id": "enemies_on_low_life12",
+      "name": "Damage against Enemies on Low Life",
+      "passiveSkillGraphId": 21558
+    },
+    {
+      "id": "DeliriumAnoint_DarkEntropy",
+      "name": "Dark Entropy",
+      "passiveSkillGraphId": 20495
+    },
+    {
+      "id": "trap7",
+      "name": "Deadly Mechanism",
+      "passiveSkillGraphId": 10002
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_13",
+      "name": "Deep Venom",
+      "passiveSkillGraphId": 4617
+    },
+    {
+      "id": "stun_threshold_if_no_recent_stun11",
+      "name": "Deft Recovery",
+      "passiveSkillGraphId": 63981
+    },
+    {
+      "id": "DeliriumAnoint_DesertsScorn",
+      "name": "Desert's Scorn",
+      "passiveSkillGraphId": 37967
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_20",
+      "name": "Diabolical Opportunity",
+      "passiveSkillGraphId": 25341
+    },
+    {
+      "id": "caster_staff8",
+      "name": "Directed Forces",
+      "passiveSkillGraphId": 17676
+    },
+    {
+      "id": "spirit16",
+      "name": "Domineering Presence",
+      "passiveSkillGraphId": 33760
+    },
+    {
+      "id": "DeliriumAnoint_Dominion",
+      "name": "Dominion",
+      "passiveSkillGraphId": 26214
+    },
+    {
+      "id": "maximum_resistances13",
+      "name": "Elemental Resistances",
+      "passiveSkillGraphId": 35907
+    },
+    {
+      "id": "fire46",
+      "name": "Embodiment of Flame",
+      "passiveSkillGraphId": 57286
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_7",
+      "name": "Enduring Threats",
+      "passiveSkillGraphId": 11615
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_1",
+      "name": "Ephemeral Contact",
+      "passiveSkillGraphId": 32578
+    },
+    {
+      "id": "evasion6",
+      "name": "Escape Strategy",
+      "passiveSkillGraphId": 5227
+    },
+    {
+      "id": "axe6",
+      "name": "Executioner",
+      "passiveSkillGraphId": 27348
+    },
+    {
+      "id": "fire84",
+      "name": "Fire Damage",
+      "passiveSkillGraphId": 45460
+    },
+    {
+      "id": "mercenary_fire3",
+      "name": "Fire Damage",
+      "passiveSkillGraphId": 13578
+    },
+    {
+      "id": "fire_penetration26",
+      "name": "Fire Penetration",
+      "passiveSkillGraphId": 18019
+    },
+    {
+      "id": "dagger2",
+      "name": "First Strike",
+      "passiveSkillGraphId": 8408
+    },
+    {
+      "id": "life_flasks56",
+      "name": "Flask Notable",
+      "passiveSkillGraphId": 40207
+    },
+    {
+      "id": "fortify_flasks6",
+      "name": "Fortified Brews",
+      "passiveSkillGraphId": 53959
+    },
+    {
+      "id": "fragment38_",
+      "name": "Fragment Skill Damage",
+      "passiveSkillGraphId": 57489
+    },
+    {
+      "id": "fragment39",
+      "name": "Fragment Skill Damage",
+      "passiveSkillGraphId": 7368
+    },
+    {
+      "id": "fragment40",
+      "name": "Fragment Skill Damage",
+      "passiveSkillGraphId": 51887
+    },
+    {
+      "id": "DeliriumAnoint_GraceOfTheAncestors",
+      "name": "Grace of the Ancestors",
+      "passiveSkillGraphId": 27704
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_11",
+      "name": "Grand Tribute",
+      "passiveSkillGraphId": 57206
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_22",
+      "name": "Grim Grit",
+      "passiveSkillGraphId": 63656
+    },
+    {
+      "id": "DeliriumAnoint_GrowingPeril",
+      "name": "Growing Peril",
+      "passiveSkillGraphId": 13844
+    },
+    {
+      "id": "criticals54_",
+      "name": "Heartbreaking",
+      "passiveSkillGraphId": 13407
+    },
+    {
+      "id": "criticals53",
+      "name": "Heartstopping",
+      "passiveSkillGraphId": 38537
+    },
+    {
+      "id": "fortify_flasks12",
+      "name": "Heavy Draught",
+      "passiveSkillGraphId": 11616
+    },
+    {
+      "id": "slow_mitigation28",
+      "name": "Heavy Momentum",
+      "passiveSkillGraphId": 13572
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_16",
+      "name": "Heightened Shadows",
+      "passiveSkillGraphId": 58943
+    },
+    {
+      "id": "damage_from_mana9_",
+      "name": "Hidden Reserves",
+      "passiveSkillGraphId": 56526
+    },
+    {
+      "id": "marks1",
+      "name": "Hold Focus",
+      "passiveSkillGraphId": 59047
+    },
+    {
+      "id": "caster_staff4",
+      "name": "Implement of the Weaver",
+      "passiveSkillGraphId": 8489
+    },
+    {
+      "id": "damage_from_mana11",
+      "name": "Inner Self",
+      "passiveSkillGraphId": 27551
+    },
+    {
+      "id": "auras16",
+      "name": "Inspirational",
+      "passiveSkillGraphId": 15302
+    },
+    {
+      "id": "slow_mitigation25",
+      "name": "Into the Fray",
+      "passiveSkillGraphId": 36704
+    },
+    {
+      "id": "glory6_",
+      "name": "Invigorating Grandeur",
+      "passiveSkillGraphId": 50023
+    },
+    {
+      "id": "DeliriumAnoint_KaomsBlessing",
+      "name": "Kaom's Blessing",
+      "passiveSkillGraphId": 3663
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_24",
+      "name": "Kingslayer",
+      "passiveSkillGraphId": 64435
+    },
+    {
+      "id": "flasks14",
+      "name": "Lasting Concoctions",
+      "passiveSkillGraphId": 43695
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_23",
+      "name": "Lavish Soul",
+      "passiveSkillGraphId": 34953
+    },
+    {
+      "id": "DeliriumAnoint_LordOfTheSquall",
+      "name": "Lord of the Squall",
+      "passiveSkillGraphId": 27779
+    },
+    {
+      "id": "energy_shield_and_armour36",
+      "name": "Lysanda of Myr",
+      "passiveSkillGraphId": 42223
+    },
+    {
+      "id": "DeliriumAnoint_MagnumOpus",
+      "name": "Magnum Opus",
+      "passiveSkillGraphId": 39568
+    },
+    {
+      "id": "marks17",
+      "name": "Marked Agility",
+      "passiveSkillGraphId": 44756
+    },
+    {
+      "id": "marks9",
+      "name": "Marked for Death",
+      "passiveSkillGraphId": 36976
+    },
+    {
+      "id": "marks12",
+      "name": "Marked for Sickness",
+      "passiveSkillGraphId": 63830
+    },
+    {
+      "id": "bow10",
+      "name": "Master Fletcher",
+      "passiveSkillGraphId": 38607
+    },
+    {
+      "id": "slow_mitigation33",
+      "name": "Master of Time",
+      "passiveSkillGraphId": 27214
+    },
+    {
+      "id": "minion_offence56",
+      "name": "Minion Damage",
+      "passiveSkillGraphId": 43820
+    },
+    {
+      "id": "slow_mitigation7_",
+      "name": "Momentum",
+      "passiveSkillGraphId": 63579
+    },
+    {
+      "id": "DeliriumAnoint_MysticAvalanche",
+      "name": "Mystic Avalanche",
+      "passiveSkillGraphId": 35046
+    },
+    {
+      "id": "marks10",
+      "name": "No Escape",
+      "passiveSkillGraphId": 20165
+    },
+    {
+      "id": "attack20",
+      "name": "Opportunist",
+      "passiveSkillGraphId": 36819
+    },
+    {
+      "id": "poise38_",
+      "name": "Outmanouver",
+      "passiveSkillGraphId": 25573
+    },
+    {
+      "id": "DeliriumAnoint_Paragon",
+      "name": "Paragon",
+      "passiveSkillGraphId": 20686
+    },
+    {
+      "id": "elemental31",
+      "name": "Phantasmal Forces",
+      "passiveSkillGraphId": 56614
+    },
+    {
+      "id": "accuracy35",
+      "name": "Pinpoint Shot",
+      "passiveSkillGraphId": 16816
+    },
+    {
+      "id": "poison26",
+      "name": "Poison Duration",
+      "passiveSkillGraphId": 8432
+    },
+    {
+      "id": "flasks4",
+      "name": "Potent Concoctions",
+      "passiveSkillGraphId": 59142
+    },
+    {
+      "id": "triggers28",
+      "name": "Precise Invocations",
+      "passiveSkillGraphId": 49150
+    },
+    {
+      "id": "DeliriumAnoint_ProsperosDue_",
+      "name": "Prospero's Due",
+      "passiveSkillGraphId": 14559
+    },
+    {
+      "id": "minion_defence47",
+      "name": "Reformed Barrier",
+      "passiveSkillGraphId": 46726
+    },
+    {
+      "id": "DeliriumAnoint_ReplenishingHorde",
+      "name": "Replenishing Horde",
+      "passiveSkillGraphId": 21251
+    },
+    {
+      "id": "quarterstaff5_",
+      "name": "Resonating Impact",
+      "passiveSkillGraphId": 28122
+    },
+    {
+      "id": "hazards2",
+      "name": "Shredding Contraptions",
+      "passiveSkillGraphId": 14211
+    },
+    {
+      "id": "links11_",
+      "name": "Spirit Bonds",
+      "passiveSkillGraphId": 57097
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_21",
+      "name": "Spiritkeeper",
+      "passiveSkillGraphId": 46501
+    },
+    {
+      "id": "dexterity101_",
+      "name": "Spritely",
+      "passiveSkillGraphId": 54422
+    },
+    {
+      "id": "poise40",
+      "name": "Stancebreak",
+      "passiveSkillGraphId": 51694
+    },
+    {
+      "id": "enemies_on_low_life10",
+      "name": "Stars Aligned",
+      "passiveSkillGraphId": 2486
+    },
+    {
+      "id": "weapon_swapping9",
+      "name": "Steady Footing",
+      "passiveSkillGraphId": 47782
+    },
+    {
+      "id": "DeliriumAnoint_StormsRebuke_",
+      "name": "Storm's Rebuke",
+      "passiveSkillGraphId": 22726
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_17",
+      "name": "Stratified Wards",
+      "passiveSkillGraphId": 55791
+    },
+    {
+      "id": "links6",
+      "name": "Strong Links",
+      "passiveSkillGraphId": 37458
+    },
+    {
+      "id": "criticals55_",
+      "name": "Struck Through",
+      "passiveSkillGraphId": 39369
+    },
+    {
+      "id": "one_handed5",
+      "name": "Sweep and Slice",
+      "passiveSkillGraphId": 47154
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_15",
+      "name": "Terse Curses",
+      "passiveSkillGraphId": 38544
+    },
+    {
+      "id": "DeliriumAnoint_ThaumaturgicGenerator",
+      "name": "Thaumaturgic Generator",
+      "passiveSkillGraphId": 56666
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_12",
+      "name": "Toll of Agony",
+      "passiveSkillGraphId": 55477
+    },
+    {
+      "id": "wand8",
+      "name": "Tools of the Betrayed",
+      "passiveSkillGraphId": 26683
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_25",
+      "name": "Twice Bled",
+      "passiveSkillGraphId": 12628
+    },
+    {
+      "id": "links5",
+      "name": "Twinned Tethers",
+      "passiveSkillGraphId": 50389
+    },
+    {
+      "id": "wand4",
+      "name": "Twisted Implement",
+      "passiveSkillGraphId": 58717
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_10",
+      "name": "Twisted Steel",
+      "passiveSkillGraphId": 63475
+    },
+    {
+      "id": "shadow_stealth27",
+      "name": "Umbral Assault",
+      "passiveSkillGraphId": 10054
+    },
+    {
+      "id": "stun_threshold12",
+      "name": "Unbreaking",
+      "passiveSkillGraphId": 53921
+    },
+    {
+      "id": "stun_threshold_if_no_recent_stun10_",
+      "name": "Unbroken Concentration",
+      "passiveSkillGraphId": 55352
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_4",
+      "name": "Unbuckling Resilience",
+      "passiveSkillGraphId": 15375
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_3",
+      "name": "Unburdened Shadow",
+      "passiveSkillGraphId": 45061
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_5",
+      "name": "Uncompromising Efficacy",
+      "passiveSkillGraphId": 24389
+    },
+    {
+      "id": "DeliriumAnoint_Unfettered",
+      "name": "Unfettered",
+      "passiveSkillGraphId": 10169
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_6",
+      "name": "Unfettered Hysteria",
+      "passiveSkillGraphId": 14833
+    },
+    {
+      "id": "slow_mitigation22",
+      "name": "Unflinching",
+      "passiveSkillGraphId": 21491
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_14",
+      "name": "Unrighteous Rally",
+      "passiveSkillGraphId": 11642
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_18",
+      "name": "Unsavored Feast",
+      "passiveSkillGraphId": 58078
+    },
+    {
+      "id": "AbyssJewelHistoricOverrideNotable_T_T_9",
+      "name": "Vainglorious",
+      "passiveSkillGraphId": 26534
+    },
+    {
+      "id": "crossbow25",
+      "name": "Well Maintained Tools",
+      "passiveSkillGraphId": 38990
+    },
+    {
+      "id": "chaos40",
+      "name": "Withering Hex",
+      "passiveSkillGraphId": 2293
+    }
+  ],
   "classPassiveOverrides": {
     "totalRecords": 255,
     "resolvedForeignKeys": 255,

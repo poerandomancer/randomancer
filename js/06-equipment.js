@@ -1,6 +1,8 @@
 // Neutral equipment-family data and hard Path of Exile 2 loadout rules.
 const validOffhands = {
   'One-handed Mace': ['One-handed Mace', 'Shield', 'Buckler', 'Focus', 'Sceptre'],
+  'One-handed Sword': ['One-handed Sword', 'Shield', 'Buckler', 'Focus', 'Sceptre'],
+  Dagger: ['Dagger', 'Shield', 'Buckler', 'Focus', 'Sceptre'],
   Spear: ['Shield', 'Buckler', 'Focus', 'Sceptre'],
   Wand: ['Shield', 'Buckler', 'Focus', 'Sceptre'],
   Sceptre: ['Shield', 'Buckler', 'Focus', 'Wand']
@@ -28,8 +30,10 @@ const poeNinjaModesByWeaponFamily = Object.freeze({
     'Unknown / Sceptre', 'Wand / Sceptre', 'Spear / Sceptre', 'Mace / Sceptre',
     'Two Handed Mace / Sceptre', 'Talisman / Sceptre'
   ]),
-  // poe.ninja currently has no no-weapon mode; retaining the explicit empty
-  // mapping prevents the integration vocabulary from defining rollability.
+  // Keep league, class and skill filters for families without verified modes.
+  Sword: Object.freeze([]),
+  Dagger: Object.freeze([]),
+  Trap: Object.freeze([]),
   Unarmed: Object.freeze([])
 });
 

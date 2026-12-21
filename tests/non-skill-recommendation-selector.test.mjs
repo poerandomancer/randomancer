@@ -87,6 +87,24 @@ test('catalog passive class overrides cannot leak through selection fallback', (
   assert.deepEqual(forRanger.map((entry) => entry.id), ['default']);
 });
 
+test('1.0 class replacements stay separate at a shared tree slot', () => {
+  const production = JSON.parse(fs.readFileSync(new URL('../data/enriched/recommendation_catalog_v3.json', import.meta.url)));
+  const ids = ['criticals3', 'shadow_class_start19', 'monk_class_start14'];
+  const slot = ids.map((id) => {
+    const passive = production.entities.find((entry) => entry.source_id === id);
+    assert.ok(passive, id);
+    return { ...passive, facts: [fact('freeze')] };
+  });
+  for (const [className, characterId, expected] of [
+    ['Shadow', 4, 'shadow_class_start19'], ['Monk', 10, 'monk_class_start14']
+  ]) {
+    const result = selectNonSkillRecommendations(catalog(slot), {
+      ...snap, className, passiveTreeCharacterId: characterId, passiveTreeStart: 'dex_int'
+    }, pkg);
+    assert.deepEqual(result.passives.notables.map((entry) => entry.id), [expected]);
+  }
+});
+
 test('off-hand uniques require a one-handed rolled weapon', () => {
   const offHands = [
     entity('shield', 'unique', ['freeze'], { compatibility: { access: {}, equipment: { slot: 'Shield', base: 'Tower Shield' } } }),
@@ -496,16 +514,19 @@ test('future and unresolved weapon requirements fail closed without fallback', (
   }
 });
 
-test('production Coated Knife dagger restriction rejects unrelated live weapons', () => {
+test('production Blighted Blade dagger restriction rejects unrelated live weapons', () => {
   const production = JSON.parse(fs.readFileSync(new URL('../data/enriched/recommendation_catalog_v3.json', import.meta.url)));
-  const coatedBlade = production.entities.find((candidate) => ['Coated Blade', 'Coated Knife'].includes(candidate.name)
+  const passive = production.entities.find((candidate) => candidate.source_id === 'dagger17'
     && candidate.content_type === 'passive');
-  assert.ok(coatedBlade, 'expected the production dagger poison notable');
-  assert.deepEqual(coatedBlade.compatibility.passive_weapon.requirements_any_of, ['dagger']);
-  assert.deepEqual(coatedBlade.compatibility.passive_weapon.compatible_weapon_family_ids, []);
-  const base = { ...snap, offenseList: ['Poison'], passiveTreeStart: coatedBlade.passive_tree_starts[0] };
+  assert.equal(passive.name, 'Blighted Blade');
+  assert.deepEqual(passive.compatibility.passive_weapon.requirements_any_of, ['dagger']);
+  assert.deepEqual(passive.compatibility.passive_weapon.compatible_weapon_family_ids, ['dagger']);
+  const candidates = catalog([{ ...passive, facts: [fact('poison')] }]);
+  const base = { ...snap, offenseList: ['Poison'], passiveTreeStart: passive.passive_tree_starts[0] };
+  assert.deepEqual(selectNonSkillRecommendations(candidates,
+    { ...base, weaponFamily: 'Dagger' }, null).passives.notables.map((entry) => entry.id), ['dagger17']);
   for (const weaponFamily of ['Bow', 'Mace']) {
-    assert.deepEqual(selectNonSkillRecommendations(catalog([coatedBlade]),
+    assert.deepEqual(selectNonSkillRecommendations(candidates,
       { ...base, weaponFamily }, null).passives.notables, []);
   }
 });

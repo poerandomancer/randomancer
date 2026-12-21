@@ -1,23 +1,23 @@
 {
   "schema_version": "update_pipeline.v3",
-  "run_id": "2026-12-21T15-15-58+00-00",
+  "run_id": "2026-12-21T16-04-55+00-00",
   "profile": "full-patch",
-  "poe_version": "1.0.0",
-  "status": "failed",
-  "started_at": "2026-12-21T15:15:58+00:00",
-  "finished_at": "2026-12-21T15:20:35+00:00",
-  "duration_ms": 277000,
+  "poe_version": "1.0.0c",
+  "status": "passed",
+  "started_at": "2026-12-21T16:04:55+00:00",
+  "finished_at": "2026-12-21T16:07:44+00:00",
+  "duration_ms": 169000,
   "environment": {
-    "python_version": "3.9.6",
-    "cwd": "/Users/ttrombadore/git/randomancer",
+    "python_version": "3.12.14",
+    "cwd": "/workspace/randomancer",
     "lang": "us",
     "timeout": 20.0,
     "sleep": 0.25,
-    "resume": false,
+    "resume": true,
     "disable_network": false,
     "strict": false,
     "fail_fast": true,
-    "semantic_stability_check": true
+    "semantic_stability_check": false
   },
   "guarantees": {
     "orchestration_only": true,
@@ -25,19 +25,19 @@
   },
   "git": {
     "available": true,
-    "branch": "1.0-release-data-refresh",
-    "commit": "5dbec2f83fc4237bad358cb31b8884945ad6babc",
-    "dirty": false
+    "branch": "codex/poe2-1.0-data-rebuild",
+    "commit": "32bb02b30810cf7cebf02f4f631e6e7db4950f3d",
+    "dirty": true
   },
   "steps": [
     {
       "name": "generate_tag_rules_js",
       "status": "passed",
-      "duration_ms": 41,
+      "duration_ms": 35,
       "returncode": 0,
       "command": [
-        "/Library/Developer/CommandLineTools/usr/bin/python3",
-        "/Users/ttrombadore/git/randomancer/data/helperScripts/generate_tag_rules_js.py"
+        "/workspace/scratch/poe-release/venv/bin/python",
+        "/workspace/randomancer/data/helperScripts/generate_tag_rules_js.py"
       ],
       "description": "Sync browser tag rules from the shared JSON source.",
       "outputs": [
@@ -45,18 +45,18 @@
       ],
       "warnings": [],
       "errors": [],
-      "stdout_tail": "Wrote /Users/ttrombadore/git/randomancer/js/generated/tag-normalization-rules.js",
+      "stdout_tail": "Wrote /workspace/randomancer/js/generated/tag-normalization-rules.js",
       "stderr_tail": "",
       "artifact_summary": {}
     },
     {
       "name": "enrich_skills",
       "status": "passed",
-      "duration_ms": 385,
+      "duration_ms": 767,
       "returncode": 0,
       "command": [
-        "/Library/Developer/CommandLineTools/usr/bin/python3",
-        "/Users/ttrombadore/git/randomancer/data/helperScripts/enrich_skills.py"
+        "/workspace/scratch/poe-release/venv/bin/python",
+        "/workspace/randomancer/data/helperScripts/enrich_skills.py"
       ],
       "description": "Rebuild skills_enriched from local datamined skill tables.",
       "outputs": [
@@ -64,14 +64,14 @@
       ],
       "warnings": [],
       "errors": [],
-      "stdout_tail": "[enrich_skills] Loading tables from /Users/ttrombadore/git/randomancer/data/datamined/skills_tables\n[enrich_skills] effect_tags enabled: 9981 statsets, 30151 stats\n[enrich_skills] Wrote 1492 gems (active=762 support=730) to /Users/ttrombadore/git/randomancer/data/enriched/skills_enriched.json\n[enrich_skills] Missing base=0 effect=0 granted=0",
+      "stdout_tail": "[enrich_skills] Loading tables from /workspace/randomancer/data/datamined/skills_tables\n[enrich_skills] effect_tags enabled: 9981 statsets, 30151 stats\n[enrich_skills] Wrote 1492 gems (active=762 support=730) to /workspace/randomancer/data/enriched/skills_enriched.json\n[enrich_skills] Missing base=0 effect=0 granted=0",
       "stderr_tail": "",
       "artifact_summary": {
         "skills_enriched": {
           "exists": true,
-          "bytes": 3900431,
-          "sha256": "1af9fa0fe5d5f9489b203528f42f45dcaf943aa5d9e348e1fdd1fd557a177732",
-          "semantic_sha256": "930eed2a9bf8f072be12d3d86c9cb553017b4a0a77ed0097cc6c68d3dd0bbcf2",
+          "bytes": 3900095,
+          "sha256": "56d31a3c002fe314fafe72970b7c9e09d3aaa106ee9c73639b8a4a0de980d0e4",
+          "semantic_sha256": "51e4788b93f6a8252819671f1fe205d87edbbde51175847ba5b8130200677afb",
           "rows": 1492,
           "active_count": 762,
           "support_count": 730,
@@ -84,11 +84,11 @@
     {
       "name": "enrich_passives",
       "status": "passed",
-      "duration_ms": 152,
+      "duration_ms": 101918,
       "returncode": 0,
       "command": [
-        "/Library/Developer/CommandLineTools/usr/bin/python3",
-        "/Users/ttrombadore/git/randomancer/data/helperScripts/enrich_passives.py",
+        "/workspace/scratch/poe-release/venv/bin/python",
+        "/workspace/randomancer/data/helperScripts/enrich_passives.py",
         "--lang",
         "us",
         "--timeout",
@@ -101,61 +101,62 @@
       ],
       "warnings": [],
       "errors": [],
-      "stdout_tail": "Wrote 0 nodes to /Users/ttrombadore/git/randomancer/data/enriched/passives_enriched.json\nWrote scrape coverage report to /Users/ttrombadore/git/randomancer/data/enriched/passive_scrape_report.json\nBy type: {}",
+      "stdout_tail": "Wrote 1575 nodes to /workspace/randomancer/data/enriched/passives_enriched.json\nWrote scrape coverage report to /workspace/randomancer/data/enriched/passive_scrape_report.json\nBy type: {'keystone': 39, 'ascendancy': 317, 'notable': 1219}",
       "stderr_tail": "",
       "artifact_summary": {
         "passives_enriched": {
           "exists": true,
-          "bytes": 1717,
-          "sha256": "a8e00341ce64964abc1a56ec8f80a75946bce12b77d457e6b043d69cfa2e4aa2",
-          "semantic_sha256": "75c71eb44318201c362a9d50c5183f056705ebca30bb0d3a959e80a48e84305e",
-          "nodes": 0,
-          "keystone_count": 0,
-          "ascendancy_count": 0,
-          "notable_count": 0,
-          "distinct_tag_count": 0,
-          "scrape_matched_count": 0,
+          "bytes": 2031503,
+          "sha256": "60f93b04121bc7bda5739ef2014c31925377b070bc23aa30aeea6b196bc058e7",
+          "semantic_sha256": "78262914a801311df1143dfb03e728fa295493f9ee32ae6844482291df0ad2a0",
+          "nodes": 1575,
+          "keystone_count": 39,
+          "ascendancy_count": 317,
+          "notable_count": 1219,
+          "distinct_tag_count": 45,
+          "scrape_matched_count": 346,
           "ascendancy_group_count": 27,
-          "row_identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          "row_identity_set_sha256": "a92bebe13bf31caa48b5c1bf32903024bd05ae3bae020b85c1a0c17bd55d1561"
         },
         "passive_scrape_report": {
           "exists": true,
-          "bytes": 1798,
-          "sha256": "5b91c208bb88b4b9572b4d7340d902a0e31568107861b2f364b6ca5d31179b3b",
-          "semantic_sha256": "89b16acdc712532ed61aa4186b6a81bc4f006819d54ca6034c3f9ad186e4565b",
-          "totalKeystones": 0,
-          "keystonesScrapeMatched": 0,
+          "bytes": 22052,
+          "sha256": "5dabfdf09b5c25343748595dc885fed153e9051bfa1f3b6b1ada198896cada98",
+          "semantic_sha256": "08626a004aa0d4b43c0539743d90cd93545de4a58412abe666cf65019ffc556e",
+          "totalKeystones": 39,
+          "keystonesScrapeMatched": 39,
           "keystonesUnmatched": 0,
-          "totalAscendancyNodes": 0,
-          "ascendancyScrapeMatched": 0,
-          "ascendancyUnmatched": 0,
-          "nodesUsingScrapedLines": 0,
-          "nodesUsingDataminedFallback": 0,
-          "nodesWithTagsEnhancedByScraping": 0,
-          "nodesUsingSanitizedScrapedLines": 0,
-          "scrapeMatchesRejectedForBadLines": 0,
-          "ascendancyBlankLinesAfterMerge": 0,
-          "statlessAscendancyNodesUsingSkillFallback": 0,
-          "scrapedFragmentRejections": 0,
-          "overviewPageFallbackMatches": 0,
-          "network_error_count": 0
+          "totalAscendancyNodes": 317,
+          "ascendancyScrapeMatched": 305,
+          "ascendancyUnmatched": 12,
+          "nodesUsingScrapedLines": 325,
+          "nodesUsingDataminedFallback": 1250,
+          "nodesWithTagsEnhancedByScraping": 108,
+          "nodesUsingSanitizedScrapedLines": 325,
+          "scrapeMatchesRejectedForBadLines": 19,
+          "ascendancyBlankLinesAfterMerge": 4,
+          "statlessAscendancyNodesUsingSkillFallback": 3,
+          "scrapedFragmentRejections": 2,
+          "overviewPageFallbackMatches": 113,
+          "network_error_count": 2
         }
       }
     },
     {
       "name": "scrape_poe2db_uniques_min",
       "status": "passed",
-      "duration_ms": 246600,
+      "duration_ms": 2509,
       "returncode": 0,
       "command": [
-        "/Library/Developer/CommandLineTools/usr/bin/python3",
-        "/Users/ttrombadore/git/randomancer/data/helperScripts/scrape_poe2db_uniques_min.py",
+        "/workspace/scratch/poe-release/venv/bin/python",
+        "/workspace/randomancer/data/helperScripts/scrape_poe2db_uniques_min.py",
         "--lang",
         "us",
         "--timeout",
         "20.0",
         "--sleep",
-        "0.25"
+        "0.25",
+        "--resume"
       ],
       "description": "Refresh the runtime uniques scrape from PoE2DB.",
       "outputs": [
@@ -163,30 +164,30 @@
       ],
       "warnings": [],
       "errors": [],
-      "stdout_tail": "",
-      "stderr_tail": "/Users/ttrombadore/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020\n  warnings.warn(",
+      "stdout_tail": "[done] refreshed 512 listing records; 516 total",
+      "stderr_tail": "",
       "artifact_summary": {
         "poe2db_uniques_min": {
           "exists": true,
-          "bytes": 507610,
-          "sha256": "04ff86ff0e4b96babee32bf8b7ed2f361e0ebde9269d81fb3e9f2a96bc6b69b6",
-          "semantic_sha256": "b927a3e308f77d70905162916f6ec206ede4a8f72a7fb304e28a531f362b33d4",
-          "items": 444,
-          "slot_count": 63,
-          "distinct_tag_count": 275,
-          "items_with_granted_skills": 94,
-          "row_identity_set_sha256": "4ce614f4abf7599a92dd15e875b9a4f15f92b7230d772a03e87daacedd86d45c"
+          "bytes": 631486,
+          "sha256": "83edb1e0095986814d33e4b110f19ba33f0581a3cf0e81a780f21a227b4ab537",
+          "semantic_sha256": "3512ea1aebfec050576a2d721a6320150497c28ac949b6c9dd9e338805793b09",
+          "items": 516,
+          "slot_count": 35,
+          "distinct_tag_count": 433,
+          "items_with_granted_skills": 164,
+          "row_identity_set_sha256": "13f9ae139ea1d390f2b06c171f00366735707c683a304cc86cac096dc1874e28"
         }
       }
     },
     {
       "name": "generate_recommendation_catalog_v3",
       "status": "passed",
-      "duration_ms": 28845,
+      "duration_ms": 59725,
       "returncode": 0,
       "command": [
-        "/Library/Developer/CommandLineTools/usr/bin/python3",
-        "/Users/ttrombadore/git/randomancer/data/helperScripts/generate_recommendation_catalog_v3.py"
+        "/workspace/scratch/poe-release/venv/bin/python",
+        "/workspace/randomancer/data/helperScripts/generate_recommendation_catalog_v3.py"
       ],
       "description": "Build the additive semantic recommendation catalog from current enriched and datamined sources.",
       "outputs": [
@@ -197,55 +198,59 @@
       ],
       "warnings": [],
       "errors": [],
-      "stdout_tail": "Wrote 1936 entities to /Users/ttrombadore/git/randomancer/data/enriched/recommendation_catalog_v3.json\nWrote semantic coverage report to /Users/ttrombadore/git/randomancer/data/enriched/recommendation_catalog_v3_report.json\nWrote granted skill access map to /Users/ttrombadore/git/randomancer/data/enriched/recommendation_granted_skill_access_v3.json\nWrote skill crafting map to /Users/ttrombadore/git/randomancer/data/enriched/recommendation_skill_crafting_v3.json",
+      "stdout_tail": "Wrote 3583 entities to /workspace/randomancer/data/enriched/recommendation_catalog_v3.json\nWrote semantic coverage report to /workspace/randomancer/data/enriched/recommendation_catalog_v3_report.json\nWrote granted skill access map to /workspace/randomancer/data/enriched/recommendation_granted_skill_access_v3.json\nWrote skill crafting map to /workspace/randomancer/data/enriched/recommendation_skill_crafting_v3.json",
       "stderr_tail": "",
       "artifact_summary": {
         "recommendation_catalog_v3": {
           "exists": true,
-          "bytes": 3127209,
-          "sha256": "14f78cebdd00a2cb1fac590030722919e7fe64d07346532c7820d1985071cba2",
-          "semantic_sha256": "4c33c867a56eb08dc2ffff8db5f69fb42e7bac4de4cba7df592829a178b66894",
-          "entity_count": 1936,
-          "fact_count": 4603,
+          "bytes": 4249539,
+          "sha256": "ff40ed86e0e0bbec7e3aa87b068cce5974f5ab8cae318be3710e83ef15b9399e",
+          "semantic_sha256": "4291331bb8174480a6d288b982edc3d0c5d437e03aa3b9442a6da173f65fa1f7",
+          "entity_count": 3583,
+          "fact_count": 7014,
           "content_type_counts": {
             "active_skill": 762,
+            "ascendancy_passive": 317,
+            "keystone": 39,
+            "passive": 1219,
             "support_gem": 730,
-            "unique": 444
+            "unique": 516
           },
           "fact_relation_counts": {
-            "consumes": 424,
-            "converts": 132,
+            "consumes": 510,
+            "converts": 160,
             "creates": 97,
+            "exclusive_to": 317,
             "generates": 82,
-            "has_property": 883,
-            "inflicts": 295,
-            "modifies": 1364,
-            "occupies": 444,
-            "prevents": 441,
-            "provides": 348,
-            "replaces": 20,
-            "requires": 73
+            "has_property": 881,
+            "inflicts": 363,
+            "modifies": 2866,
+            "occupies": 516,
+            "prevents": 487,
+            "provides": 618,
+            "replaces": 29,
+            "requires": 88
           },
           "candidate_role_counts": {
-            "defense": 191,
-            "enabler": 860,
-            "payoff": 203,
+            "defense": 499,
+            "enabler": 1448,
+            "payoff": 250,
             "primary_damage": 467,
-            "recovery": 157,
-            "setup_control": 308,
+            "recovery": 275,
+            "setup_control": 360,
             "utility": 290
           },
-          "row_identity_set_sha256": "7254275a883b930ca708818348b4b55afe0fa800fd61b16c54b06a647c99f8e8"
+          "row_identity_set_sha256": "dcc94cb8c05ff2d80a575c839cc202f4a4e1411ef1c7894850be2790dc0282a5"
         },
         "recommendation_catalog_v3_report": {
           "exists": true,
-          "bytes": 25254,
-          "sha256": "51b307f2c56f34a624f5e3d4b744b5760b376cf62c773cd64a077b5ebd7d08bf",
-          "semantic_sha256": "c9910a38fb46e3d7e5ecf0558456e7331906d490632f4fe1197c6c5d6381c174",
-          "entity_count": 1936,
-          "fact_count": 4603,
-          "entities_with_facts": 1505,
-          "entities_without_facts": 431,
+          "bytes": 34784,
+          "sha256": "c7d214d3c04354daa30dc42f89fb45eadf709a17f67ddb9589da599e496c2f2a",
+          "semantic_sha256": "dc7f266774221339e3a19677399b4f8012ed4b0c45641ce14115b031675a0b41",
+          "entity_count": 3583,
+          "fact_count": 7014,
+          "entities_with_facts": 2618,
+          "entities_without_facts": 965,
           "support_entities_with_allowed_types": 698,
           "support_entities_with_excluded_types": 275,
           "support_family_count": 583,
@@ -253,14 +258,14 @@
           "tiered_support_entity_count": 263,
           "support_entities_with_bridge_facts": 121,
           "support_entities_with_conflicts": 47,
-          "passives_with_more_than_two_source_stats": 0,
-          "passives_with_granted_skill_links": 0
+          "passives_with_more_than_two_source_stats": 232,
+          "passives_with_granted_skill_links": 94
         },
         "recommendation_granted_skill_access_v3": {
           "exists": true,
-          "bytes": 9352,
-          "sha256": "304dc27e4660159d533b72d8ccdfa7799218d9abb0accda19c9b8f50b6bdbe54",
-          "semantic_sha256": "b5ece3752bf55de0a4e708cd05acd77053bed96a7d37aa8be02ce036f70b6cae"
+          "bytes": 39806,
+          "sha256": "b21ae7f2abb67379273d8f558c54fd553321cdd7ad9aae293599ac8ff83b219b",
+          "semantic_sha256": "2cff3d38b95b229b50fa8992bb861901e653692a2bc7c0d65d20a82d8a57176f"
         },
         "recommendation_skill_crafting_v3": {
           "exists": true,
@@ -272,22 +277,144 @@
     },
     {
       "name": "validate_recommendation_catalog_v3",
-      "status": "failed",
-      "duration_ms": 172,
-      "returncode": 1,
+      "status": "passed",
+      "duration_ms": 339,
+      "returncode": 0,
       "command": [
-        "/Library/Developer/CommandLineTools/usr/bin/python3",
-        "/Users/ttrombadore/git/randomancer/data/helperScripts/validate_recommendation_catalog_v3.py"
+        "/workspace/scratch/poe-release/venv/bin/python",
+        "/workspace/randomancer/data/helperScripts/validate_recommendation_catalog_v3.py"
       ],
       "description": "Validate recommendation v3 schema, source parity, and semantic regression fixtures.",
       "outputs": [],
       "warnings": [],
-      "errors": [
-        "Exited with code 1."
-      ],
-      "stdout_tail": "",
-      "stderr_tail": "Recommendation catalog v3 validation failed with 9 error(s):\n- catalog assertion entity not found: 'Avatar of Fire'\n- catalog assertion entity not found: 'Avatar of Fire'\n- catalog assertion failed for 'Plague Bearer': {'relation': 'requires', 'mechanic': 'poison'}\n- catalog assertion entity not found: 'Galvanic Shards'\n- catalog assertion entity not found: 'Galvanic Shards'\n- catalog forbidden assertion entity not found: 'Galvanic Shards'\n- full passive stat lists were not preserved\n- passive GrantedSkill relationships were not preserved\n- ordinary notable weapon requirements were not preserved",
+      "errors": [],
+      "stdout_tail": "Recommendation catalog v3 validation passed: 3583 entities, 7014 facts.",
+      "stderr_tail": "",
       "artifact_summary": {}
+    },
+    {
+      "name": "generate_challenge_pools",
+      "status": "passed",
+      "duration_ms": 91,
+      "returncode": 0,
+      "command": [
+        "/workspace/scratch/poe-release/venv/bin/python",
+        "/workspace/randomancer/data/helperScripts/generate_challenge_pools.py",
+        "--skills-enriched",
+        "data/enriched/skills_enriched.json",
+        "--uniques",
+        "data/enriched/poe2db_uniques_min.json",
+        "--overrides",
+        "data/config/challenge_unique_granted_skill_overrides.json",
+        "--out",
+        "data/enriched/challenge_generated_pools.json"
+      ],
+      "description": "Rebuild challenge mode generated pools from enriched skills + uniques data.",
+      "outputs": [
+        "data/enriched/challenge_generated_pools.json"
+      ],
+      "warnings": [],
+      "errors": [],
+      "stdout_tail": "[challenge-pools] wrote data/enriched/challenge_generated_pools.json",
+      "stderr_tail": "",
+      "artifact_summary": {
+        "challenge_generated_pools": {
+          "exists": true,
+          "bytes": 13360,
+          "sha256": "64c9578ce3b598395c1663e5c8edb117109c02505bb16bb1f8a7db7f90fce5a2",
+          "semantic_sha256": "2a9b9f1049e3938791012f07dcb625ff7255768eba5ad778d7d7b2786735d465",
+          "strict_unique_count": 15,
+          "crafting_type_count": 10,
+          "strict_unique_identity_set_sha256": "7e1887ad8693430860df54acdc96ab955b3529565e7e5cec854c43cd413885a8",
+          "crafting_type_identity_set_sha256": "34759dcd31594fe1a1d34b4ce2d550972a2c22e75879b53ae31a66760441e1ed"
+        }
+      }
+    },
+    {
+      "name": "generate_keystone_tooltips",
+      "status": "passed",
+      "duration_ms": 1122,
+      "returncode": 0,
+      "command": [
+        "/workspace/scratch/poe-release/venv/bin/python",
+        "/workspace/randomancer/data/helperScripts/generate_keystone_tooltips.py",
+        "--passives-enriched",
+        "data/enriched/passives_enriched.json",
+        "--out",
+        "data/enriched/keystone_tooltips.json",
+        "--lang",
+        "us",
+        "--timeout",
+        "20.0",
+        "--allow-fallback"
+      ],
+      "description": "Rebuild keystone tooltips from passives_enriched + PoE2DB.",
+      "outputs": [
+        "data/enriched/keystone_tooltips.json"
+      ],
+      "warnings": [],
+      "errors": [],
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "artifact_summary": {
+        "keystone_tooltips": {
+          "exists": true,
+          "bytes": 8679,
+          "sha256": "98ab23a967c368bc7a3fa022551183053fb89d39816fead1ca2197f23f23b980",
+          "semantic_sha256": "9ee3cf63737f3dfe22a965231188729e3c53b0369fb36e0b6daa1236f0458922",
+          "entries": 39,
+          "line_count": 293
+        }
+      }
+    },
+    {
+      "name": "validate_tag_normalization",
+      "status": "passed",
+      "duration_ms": 176,
+      "returncode": 0,
+      "command": [
+        "/workspace/scratch/poe-release/venv/bin/python",
+        "/workspace/randomancer/data/helperScripts/validate_tag_normalization.py"
+      ],
+      "description": "Run tag normalization regression checks.",
+      "outputs": [],
+      "warnings": [],
+      "errors": [],
+      "stdout_tail": "[validate_tag_normalization] Running checks (mode=default)...\n[validate_tag_normalization] WARN: Family-local aliases likely redundant with shared/global normalization: 1\n[validate_tag_normalization] WARN:   - family=__library_overlay__ alias=companions global=companion local=companion redundant=True\n[validate_tag_normalization] PASS",
+      "stderr_tail": "",
+      "artifact_summary": {}
+    },
+    {
+      "name": "audit_tag_vocab",
+      "status": "passed",
+      "duration_ms": 182,
+      "returncode": 0,
+      "command": [
+        "/workspace/scratch/poe-release/venv/bin/python",
+        "/workspace/randomancer/data/helperScripts/audit_tag_vocab.py",
+        "--json-out",
+        "data/enriched/tag_vocab_audit.json"
+      ],
+      "description": "Generate the machine-readable tag vocabulary audit.",
+      "outputs": [
+        "data/enriched/tag_vocab_audit.json"
+      ],
+      "warnings": [],
+      "errors": [],
+      "stdout_tail": "  - evasion: 108\n  - hit: 105\n  - strength: 70\n  - intelligence: 63\n  - dexterity: 59\n  - critical_hit: 54\n\n## skill_families_queries\ndistinct raw tags: 37\ndistinct canonical tags: 36\ncollisions (raw -> same canonical), top 10:\n  - bleed: bleed, bleeding\ntop canonical tags:\n  - spell: 9\n  - attack: 5\n  - fire: 4\n  - cold: 4\n  - lightning: 4\n  - shapeshift: 4\n  - chaos: 2\n  - plant: 2\n  - bleed: 2\n  - physical: 1\n\nWrote JSON report to /workspace/randomancer/data/enriched/tag_vocab_audit.json",
+      "stderr_tail": "",
+      "artifact_summary": {
+        "tag_vocab_audit": {
+          "exists": true,
+          "bytes": 4609,
+          "sha256": "ebe8f1157028b2aacad015c7e402cce255912d2ab0e7a84b9e68ef68a8bc6abf",
+          "semantic_sha256": "37247571f3cf9daa4a3a783d8992b15ebe3a96c6c5a9577b8a37c8f23dcb0dfa",
+          "total_distinct_raw_count": 1334,
+          "total_distinct_canonical_count": 1333,
+          "total_rejected_count": 0,
+          "total_collision_count": 1
+        }
+      }
     }
   ],
   "artifacts": {
@@ -304,495 +431,248 @@
     "recommendation_skill_crafting_v3": "data/enriched/recommendation_skill_crafting_v3.json"
   },
   "diff": {
-    "skills_enriched": {
-      "active_count": {
-        "before": 558,
-        "after": 762,
-        "delta": 204
-      },
-      "bytes": {
-        "before": 2996836,
-        "after": 3900431,
-        "delta": 903595
-      },
-      "distinct_effect_tag_count": {
-        "before": 19,
-        "after": 20,
-        "delta": 1
-      },
-      "distinct_tag_count": {
-        "before": 675,
-        "after": 818,
-        "delta": 143
-      },
-      "row_identity_set_sha256": {
-        "before": "e40b204890fe2bbe3f1cf2aef96dc7ff0c0f2da9f7a0361e0b162a78daec1f43",
-        "after": "e6600f43c72ed944af3249288e4b7f23deac4ba5da300b96f53badaf8cc0ce44"
-      },
-      "rows": {
-        "before": 1191,
-        "after": 1492,
-        "delta": 301
-      },
-      "semantic_sha256": {
-        "before": "bd1a74189be3b6ca332bd8eeb6a17ac814c71fb72209d6acf3bf7f49c1a47139",
-        "after": "930eed2a9bf8f072be12d3d86c9cb553017b4a0a77ed0097cc6c68d3dd0bbcf2"
-      },
-      "sha256": {
-        "before": "99319257db0d4ebef7f9cdf87d907ac58b2ebd62aae51feaab8161b36fc03d48",
-        "after": "1af9fa0fe5d5f9489b203528f42f45dcaf943aa5d9e348e1fdd1fd557a177732"
-      },
-      "support_count": {
-        "before": 633,
-        "after": 730,
-        "delta": 97
-      }
-    },
     "passives_enriched": {
-      "ascendancy_count": {
-        "before": 215,
-        "after": 0,
-        "delta": -215
-      },
-      "ascendancy_group_count": {
-        "before": 23,
-        "after": 27,
-        "delta": 4
-      },
       "bytes": {
-        "before": 1613391,
-        "after": 1717,
-        "delta": -1611674
+        "before": 1935896,
+        "after": 2031503,
+        "delta": 95607
       },
       "distinct_tag_count": {
-        "before": 44,
-        "after": 0,
-        "delta": -44
-      },
-      "keystone_count": {
-        "before": 34,
-        "after": 0,
-        "delta": -34
-      },
-      "nodes": {
-        "before": 1329,
-        "after": 0,
-        "delta": -1329
-      },
-      "notable_count": {
-        "before": 1080,
-        "after": 0,
-        "delta": -1080
-      },
-      "row_identity_set_sha256": {
-        "before": "aec05c74eb27bb9aadbf4a53f6ccd46d3aa8c580657fe44f9300344adea7dd03",
-        "after": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        "before": 42,
+        "after": 45,
+        "delta": 3
       },
       "scrape_matched_count": {
-        "before": 247,
-        "after": 0,
-        "delta": -247
+        "before": 39,
+        "after": 346,
+        "delta": 307
       },
       "semantic_sha256": {
-        "before": "1509969e1fea357feb60b966279745d510749726b8f67c8b8a4824f5810d50b1",
-        "after": "75c71eb44318201c362a9d50c5183f056705ebca30bb0d3a959e80a48e84305e"
+        "before": "b6c44d9eb1701f0add6fd86945f371893e0462472e613135271ffac166861bda",
+        "after": "78262914a801311df1143dfb03e728fa295493f9ee32ae6844482291df0ad2a0"
       },
       "sha256": {
-        "before": "7945e5c386a788e0b139af54880d7b14e09afe34224bcd07fa856383cc4df6df",
-        "after": "a8e00341ce64964abc1a56ec8f80a75946bce12b77d457e6b043d69cfa2e4aa2"
+        "before": "b85b8395fb4d4ef5bd531672bd3d34b9e1e1c832a2dd3169ec0ff45fbba36a56",
+        "after": "60f93b04121bc7bda5739ef2014c31925377b070bc23aa30aeea6b196bc058e7"
+      }
+    },
+    "poe2db_uniques_min": {
+      "semantic_sha256": {
+        "before": "aca3175aafaaf9f822ebfb1b2f2842aac79024ffba53627e2d5e3ef2128e850b",
+        "after": "3512ea1aebfec050576a2d721a6320150497c28ac949b6c9dd9e338805793b09"
+      },
+      "sha256": {
+        "before": "14e7e07f8256c3c5d0b3c15766bbcf86303eb19340d03d58b0351bf7bbb0ad04",
+        "after": "83edb1e0095986814d33e4b110f19ba33f0581a3cf0e81a780f21a227b4ab537"
       }
     },
     "passive_scrape_report": {
       "ascendancyBlankLinesAfterMerge": {
-        "before": 1,
-        "after": 0,
-        "delta": -1
+        "before": 81,
+        "after": 4,
+        "delta": -77
       },
       "ascendancyScrapeMatched": {
-        "before": 213,
-        "after": 0,
-        "delta": -213
+        "before": 0,
+        "after": 305,
+        "delta": 305
       },
       "ascendancyUnmatched": {
-        "before": 2,
-        "after": 0,
-        "delta": -2
+        "before": 317,
+        "after": 12,
+        "delta": -305
       },
       "bytes": {
-        "before": 48021,
-        "after": 1798,
-        "delta": -46223
+        "before": 26492,
+        "after": 22052,
+        "delta": -4440
       },
-      "keystonesScrapeMatched": {
-        "before": 34,
-        "after": 0,
-        "delta": -34
+      "network_error_count": {
+        "before": 0,
+        "after": 2,
+        "delta": 2
       },
       "nodesUsingDataminedFallback": {
-        "before": 1097,
-        "after": 0,
-        "delta": -1097
+        "before": 1541,
+        "after": 1250,
+        "delta": -291
       },
       "nodesUsingSanitizedScrapedLines": {
-        "before": 232,
-        "after": 0,
-        "delta": -232
+        "before": 34,
+        "after": 325,
+        "delta": 291
       },
       "nodesUsingScrapedLines": {
-        "before": 232,
-        "after": 0,
-        "delta": -232
+        "before": 34,
+        "after": 325,
+        "delta": 291
       },
       "nodesWithTagsEnhancedByScraping": {
-        "before": 82,
-        "after": 0,
-        "delta": -82
+        "before": 18,
+        "after": 108,
+        "delta": 90
       },
       "overviewPageFallbackMatches": {
-        "before": 117,
-        "after": 0,
-        "delta": -117
+        "before": 0,
+        "after": 113,
+        "delta": 113
       },
       "scrapeMatchesRejectedForBadLines": {
-        "before": 15,
-        "after": 0,
-        "delta": -15
+        "before": 5,
+        "after": 19,
+        "delta": 14
       },
       "scrapedFragmentRejections": {
-        "before": 1,
-        "after": 0,
-        "delta": -1
+        "before": 0,
+        "after": 2,
+        "delta": 2
       },
       "semantic_sha256": {
-        "before": "825ad4b693d0e795b515c1b7c37e345001f5b1429486d9164c902f867263ea8a",
-        "after": "89b16acdc712532ed61aa4186b6a81bc4f006819d54ca6034c3f9ad186e4565b"
+        "before": "ec2ce481d15464a42708e07483f31b2c09cbe3fb1c115e6670718c687e8fc8ce",
+        "after": "08626a004aa0d4b43c0539743d90cd93545de4a58412abe666cf65019ffc556e"
       },
       "sha256": {
-        "before": "598873ad45c4f7bd937c7bb40dc29b0d3b1249cd44b70ae55aeedbb7da41cc8e",
-        "after": "5b91c208bb88b4b9572b4d7340d902a0e31568107861b2f364b6ca5d31179b3b"
+        "before": "5234812dab46094613941b129e5ed61eed0735d143e3d8d4aa281c6dd5c7d7f6",
+        "after": "5dabfdf09b5c25343748595dc885fed153e9051bfa1f3b6b1ada198896cada98"
       },
       "statlessAscendancyNodesUsingSkillFallback": {
-        "before": 3,
-        "after": 0,
-        "delta": -3
+        "before": 0,
+        "after": 3,
+        "delta": 3
+      }
+    },
+    "tag_vocab_audit": {
+      "bytes": {
+        "before": 4607,
+        "after": 4609,
+        "delta": 2
       },
-      "totalAscendancyNodes": {
-        "before": 215,
-        "after": 0,
-        "delta": -215
+      "semantic_sha256": {
+        "before": "80c55e267774591109bc49d4ff02edfd6c7a8334e26e2969daa577886f0460af",
+        "after": "37247571f3cf9daa4a3a783d8992b15ebe3a96c6c5a9577b8a37c8f23dcb0dfa"
       },
-      "totalKeystones": {
-        "before": 34,
-        "after": 0,
-        "delta": -34
+      "sha256": {
+        "before": "58dc5ed74bf2aa956754141bbe05cafa6509128b157c4355c9d5138fe46a6a78",
+        "after": "ebe8f1157028b2aacad015c7e402cce255912d2ab0e7a84b9e68ef68a8bc6abf"
+      },
+      "total_distinct_canonical_count": {
+        "before": 1330,
+        "after": 1333,
+        "delta": 3
+      },
+      "total_distinct_raw_count": {
+        "before": 1331,
+        "after": 1334,
+        "delta": 3
       }
     },
     "recommendation_catalog_v3": {
       "bytes": {
-        "before": 3382108,
-        "after": 3127209,
-        "delta": -254899
+        "before": 4240466,
+        "after": 4249539,
+        "delta": 9073
       },
       "candidate_role_counts": {
         "before": {
-          "defense": 423,
-          "enabler": 1279,
-          "payoff": 182,
-          "primary_damage": 346,
-          "recovery": 250,
-          "setup_control": 280,
-          "utility": 206
+          "defense": 490,
+          "enabler": 1444,
+          "payoff": 248,
+          "primary_damage": 467,
+          "recovery": 270,
+          "setup_control": 361,
+          "utility": 290
         },
         "after": {
-          "defense": 191,
-          "enabler": 860,
-          "payoff": 203,
+          "defense": 499,
+          "enabler": 1448,
+          "payoff": 250,
           "primary_damage": 467,
-          "recovery": 157,
-          "setup_control": 308,
+          "recovery": 275,
+          "setup_control": 360,
           "utility": 290
         }
       },
-      "content_type_counts": {
-        "before": {
-          "active_skill": 558,
-          "ascendancy_passive": 215,
-          "keystone": 34,
-          "passive": 1080,
-          "support_gem": 633,
-          "unique": 444
-        },
-        "after": {
-          "active_skill": 762,
-          "support_gem": 730,
-          "unique": 444
-        }
-      },
-      "entity_count": {
-        "before": 2964,
-        "after": 1936,
-        "delta": -1028
-      },
       "fact_count": {
-        "before": 5664,
-        "after": 4603,
-        "delta": -1061
+        "before": 6976,
+        "after": 7014,
+        "delta": 38
       },
       "fact_relation_counts": {
         "before": {
-          "consumes": 394,
-          "converts": 128,
-          "creates": 81,
-          "exclusive_to": 215,
-          "generates": 60,
-          "has_property": 672,
-          "inflicts": 283,
-          "modifies": 2460,
-          "occupies": 444,
-          "prevents": 378,
-          "provides": 437,
+          "consumes": 508,
+          "converts": 157,
+          "creates": 97,
+          "exclusive_to": 317,
+          "generates": 82,
+          "has_property": 881,
+          "inflicts": 362,
+          "modifies": 2846,
+          "occupies": 516,
+          "prevents": 482,
+          "provides": 612,
           "replaces": 27,
-          "requires": 85
+          "requires": 89
         },
         "after": {
-          "consumes": 424,
-          "converts": 132,
+          "consumes": 510,
+          "converts": 160,
           "creates": 97,
+          "exclusive_to": 317,
           "generates": 82,
-          "has_property": 883,
-          "inflicts": 295,
-          "modifies": 1364,
-          "occupies": 444,
-          "prevents": 441,
-          "provides": 348,
-          "replaces": 20,
-          "requires": 73
+          "has_property": 881,
+          "inflicts": 363,
+          "modifies": 2866,
+          "occupies": 516,
+          "prevents": 487,
+          "provides": 618,
+          "replaces": 29,
+          "requires": 88
         }
       },
-      "row_identity_set_sha256": {
-        "before": "b53d26b57fca6517c4e0ec7775310921e2748d03a1f5b1b0e0a6d08ce0c7b9e6",
-        "after": "7254275a883b930ca708818348b4b55afe0fa800fd61b16c54b06a647c99f8e8"
-      },
       "semantic_sha256": {
-        "before": "98e3b21a2d7a336ec9c8359ef54e5bb7501d9aee98f55cc16818b2a35117bf54",
-        "after": "4c33c867a56eb08dc2ffff8db5f69fb42e7bac4de4cba7df592829a178b66894"
+        "before": "86832946dd35a5acb84f047fff19c91bb70d0c1ef6fc18016671ac2af5fec2b6",
+        "after": "4291331bb8174480a6d288b982edc3d0c5d437e03aa3b9442a6da173f65fa1f7"
       },
       "sha256": {
-        "before": "c229164324561e4bbabf173359b805a25db7f068ffa84705d0905fd51322f386",
-        "after": "14f78cebdd00a2cb1fac590030722919e7fe64d07346532c7820d1985071cba2"
+        "before": "f60cd8c0ae80061985493b603e72a4581131834f76eae71f117e25c193ca1018",
+        "after": "ff40ed86e0e0bbec7e3aa87b068cce5974f5ab8cae318be3710e83ef15b9399e"
       }
     },
     "recommendation_catalog_v3_report": {
-      "bytes": {
-        "before": 34733,
-        "after": 25254,
-        "delta": -9479
-      },
-      "entities_with_facts": {
-        "before": 2145,
-        "after": 1505,
-        "delta": -640
-      },
-      "entities_without_facts": {
-        "before": 819,
-        "after": 431,
-        "delta": -388
-      },
-      "entity_count": {
-        "before": 2964,
-        "after": 1936,
-        "delta": -1028
-      },
       "fact_count": {
-        "before": 5664,
-        "after": 4603,
-        "delta": -1061
-      },
-      "passives_with_granted_skill_links": {
-        "before": 50,
-        "after": 0,
-        "delta": -50
-      },
-      "passives_with_more_than_two_source_stats": {
-        "before": 181,
-        "after": 0,
-        "delta": -181
-      },
-      "semantic_sha256": {
-        "before": "ed41a33f46b9c7872b930c5cdbfc753ac14c74ceb59cc58f4a5bbd6f2635df82",
-        "after": "c9910a38fb46e3d7e5ecf0558456e7331906d490632f4fe1197c6c5d6381c174"
-      },
-      "sha256": {
-        "before": "7e8afa48ed31681b4bdaad4d51ddde0020fbc3796064bf622fa25bc7ff248653",
-        "after": "51b307f2c56f34a624f5e3d4b744b5760b376cf62c773cd64a077b5ebd7d08bf"
-      },
-      "support_entities_with_allowed_types": {
-        "before": 603,
-        "after": 698,
-        "delta": 95
-      },
-      "support_entities_with_bridge_facts": {
-        "before": 111,
-        "after": 121,
-        "delta": 10
-      },
-      "support_entities_with_conflicts": {
-        "before": 39,
-        "after": 47,
-        "delta": 8
-      },
-      "support_entities_with_excluded_types": {
-        "before": 237,
-        "after": 275,
+        "before": 6976,
+        "after": 7014,
         "delta": 38
       },
-      "support_family_count": {
-        "before": 474,
-        "after": 583,
-        "delta": 109
+      "semantic_sha256": {
+        "before": "30e329d0690f62d93edea7874065d4facae53136d671f58fb81f879aff80f13f",
+        "after": "dc7f266774221339e3a19677399b4f8012ed4b0c45641ce14115b031675a0b41"
       },
-      "tiered_support_entity_count": {
-        "before": 280,
-        "after": 263,
-        "delta": -17
-      },
-      "tiered_support_family_count": {
-        "before": 121,
-        "after": 119,
-        "delta": -2
+      "sha256": {
+        "before": "d9860caeff8cb5e9c490dbf54518f031c9bf69308e47c234473113c7e200db39",
+        "after": "c7d214d3c04354daa30dc42f89fb45eadf709a17f67ddb9589da599e496c2f2a"
       }
     },
     "recommendation_granted_skill_access_v3": {
       "bytes": {
-        "before": 23344,
-        "after": 9352,
-        "delta": -13992
+        "before": 9314,
+        "after": 39806,
+        "delta": 30492
       },
       "semantic_sha256": {
-        "before": "ec9c9f93959260d2f3830ad774ef6774132aa30b412d1bcf8b7426822685ece8",
-        "after": "b5ece3752bf55de0a4e708cd05acd77053bed96a7d37aa8be02ce036f70b6cae"
+        "before": "7210ee2e35343cee1aa7ec04d0f97f64afe4855acabfbcdaf57d44aca5d04ed0",
+        "after": "2cff3d38b95b229b50fa8992bb861901e653692a2bc7c0d65d20a82d8a57176f"
       },
       "sha256": {
-        "before": "8e8ac1951347d69da904cd680eae0269a22ebf2cb3f9f962d2de2f2dc9ab1229",
-        "after": "304dc27e4660159d533b72d8ccdfa7799218d9abb0accda19c9b8f50b6bdbe54"
-      }
-    },
-    "recommendation_skill_crafting_v3": {
-      "bytes": {
-        "before": 94312,
-        "after": 124811,
-        "delta": 30499
-      },
-      "semantic_sha256": {
-        "before": "bda63f5fcea23e2c13e6b936c3fac689939d81fc938396c648ceedc4364678ff",
-        "after": "6331bc4681e8acb150686c424170c1b38294f5eac6533ebc07cb75410eb2c69c"
-      },
-      "sha256": {
-        "before": "b37036a750a13bea8693fea18a20f4d9a2579e7fd89ccec00aeeb067d79afea0",
-        "after": "bb40faa15849746355e2e996fc67801bbf05653fe7870d27f3e0c5fecf137919"
+        "before": "3713388e431f6b21f8bfe90caa0048b90e2d5bef9f43d237ba83be451012352e",
+        "after": "b21ae7f2abb67379273d8f558c54fd553321cdd7ad9aae293599ac8ff83b219b"
       }
     }
   },
-  "semantic_stability": {
-    "skills_enriched": {
-      "before_exists": true,
-      "after_exists": true,
-      "raw_hash_changed": true,
-      "semantic_hash_changed": true,
-      "classification": "semantic_changed",
-      "changed_count_fields": [
-        "rows",
-        "active_count",
-        "support_count",
-        "distinct_tag_count",
-        "distinct_effect_tag_count"
-      ]
-    },
-    "passives_enriched": {
-      "before_exists": true,
-      "after_exists": true,
-      "raw_hash_changed": true,
-      "semantic_hash_changed": true,
-      "classification": "semantic_changed",
-      "changed_count_fields": [
-        "nodes",
-        "distinct_tag_count",
-        "keystone_count",
-        "ascendancy_count",
-        "notable_count",
-        "scrape_matched_count",
-        "ascendancy_group_count"
-      ]
-    },
-    "passive_scrape_report": {
-      "before_exists": true,
-      "after_exists": true,
-      "raw_hash_changed": true,
-      "semantic_hash_changed": true,
-      "classification": "semantic_changed"
-    },
-    "recommendation_catalog_v3": {
-      "before_exists": true,
-      "after_exists": true,
-      "raw_hash_changed": true,
-      "semantic_hash_changed": true,
-      "classification": "semantic_changed",
-      "changed_count_fields": [
-        "entity_count",
-        "fact_count"
-      ]
-    },
-    "recommendation_catalog_v3_report": {
-      "before_exists": true,
-      "after_exists": true,
-      "raw_hash_changed": true,
-      "semantic_hash_changed": true,
-      "classification": "semantic_changed",
-      "changed_count_fields": [
-        "entity_count",
-        "fact_count",
-        "entities_with_facts",
-        "entities_without_facts",
-        "support_entities_with_allowed_types",
-        "support_entities_with_excluded_types",
-        "support_family_count",
-        "tiered_support_family_count",
-        "tiered_support_entity_count",
-        "support_entities_with_bridge_facts",
-        "support_entities_with_conflicts",
-        "passives_with_more_than_two_source_stats",
-        "passives_with_granted_skill_links"
-      ]
-    },
-    "recommendation_granted_skill_access_v3": {
-      "before_exists": true,
-      "after_exists": true,
-      "raw_hash_changed": true,
-      "semantic_hash_changed": true,
-      "classification": "semantic_changed"
-    },
-    "recommendation_skill_crafting_v3": {
-      "before_exists": true,
-      "after_exists": true,
-      "raw_hash_changed": true,
-      "semantic_hash_changed": true,
-      "classification": "semantic_changed"
-    }
-  },
-  "warnings": [
-    "passives_enriched.ascendancy_count dropped by 100.0% (215 -> 0).",
-    "passives_enriched.bytes dropped by 99.9% (1613391 -> 1717).",
-    "passives_enriched.distinct_tag_count dropped by 100.0% (44 -> 0).",
-    "passives_enriched.keystone_count dropped by 100.0% (34 -> 0).",
-    "passives_enriched.nodes dropped by 100.0% (1329 -> 0).",
-    "passives_enriched.notable_count dropped by 100.0% (1080 -> 0).",
-    "passives_enriched.scrape_matched_count dropped by 100.0% (247 -> 0)."
-  ],
-  "errors": [
-    "validate_recommendation_catalog_v3: Exited with code 1."
-  ],
+  "semantic_stability": {},
+  "warnings": [],
+  "errors": [],
   "report_files": {
-    "timestamped": "data/reports/update_runs/update_report_20261221_152035.json",
     "stable": "data/reports/update_runs/latest.json"
   }
 }

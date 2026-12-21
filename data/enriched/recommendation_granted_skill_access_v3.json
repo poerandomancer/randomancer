@@ -2,24 +2,495 @@
   "schema_version": "recommendation-granted-skill-access-v3.0.0",
   "catalog_schema_version": "recommendation-catalog-v3.0.0",
   "access_by_entity_id": {
+    "skill:Metadata/Items/Gem/SkillGemAscendancyAlignFate": {
+      "ascendancy": "Oracle",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Fateful Vision",
+          "passive_id": "AscendancyDruid1Notable5",
+          "ascendancy": "Oracle",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Align Fate"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyAncestralSpirits": {
+      "ascendancy": "Warbringer",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Answered Call",
+          "passive_id": "AscendancyWarrior2Notable6",
+          "ascendancy": "Warbringer",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Ancestral Spirits"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyBloodBoil": {
+      "ascendancy": "Ritualist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Corrupted Lifeforce",
+          "passive_id": "AscendancyHuntress3Notable6",
+          "ascendancy": "Ritualist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Blood Boil"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCadigansMasterwork": {
+      "ascendancy": "Infiltrator",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "The Grand Heist",
+          "passive_id": "AscendancyShadow2Notable4",
+          "ascendancy": "Infiltrator",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Cadigan's Masterwork"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCommandSquireLeapSlam": {
+      "ascendancy": "Knight",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Engagement Training",
+          "passive_id": "AscendancyDuelist2Notable2_",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Rapid Reposition"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCommandSquireShieldWall": {
+      "ascendancy": "Knight",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Defensive Training",
+          "passive_id": "AscendancyDuelist2Notable3",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Bolstered Bulwark"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCommandSquireWarcry": {
+      "ascendancy": "Knight",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Mastery Training",
+          "passive_id": "AscendancyDuelist2Notable4_",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Fervent Cry"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCovenantOfBeidat": {
+      "ascendancy": "Infernalist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Surrender to Beidat",
+          "passive_id": "AscendancyWitch1Notable8_1",
+          "ascendancy": "Infernalist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Covenant of Beidat"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCovenantOfGhorr": {
+      "ascendancy": "Infernalist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Surrender to Ghorr",
+          "passive_id": "AscendancyWitch1Notable8_2",
+          "ascendancy": "Infernalist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Covenant of Ghorr"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCovenantOfKtash": {
+      "ascendancy": "Infernalist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Surrender to K'Tash",
+          "passive_id": "AscendancyWitch1Notable8_3",
+          "ascendancy": "Infernalist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Covenant of K'Tash"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyDemonForm": {
+      "ascendancy": "Infernalist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Mastered Darkness",
+          "passive_id": "AscendancyWitch1Notable6",
+          "ascendancy": "Infernalist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Demon Form"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyElementalExpression": {
+      "ascendancy": "Invoker",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "...and Scatter Them to the Winds",
+          "passive_id": "AscendancyMonk2Notable7_",
+          "ascendancy": "Invoker",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Elemental Expression"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyElementalStorm": {
+      "ascendancy": "Stormweaver",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Tempest Caller",
+          "passive_id": "AscendancySorceress1Notable3",
+          "ascendancy": "Stormweaver",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Elemental Storm"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyEncasedInJade": {
+      "ascendancy": "Warbringer",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Jade Heritage",
+          "passive_id": "AscendancyWarrior2Notable3",
+          "ascendancy": "Warbringer",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Encase in Jade"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyExplosiveConcoction": {
+      "ascendancy": "Pathfinder",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Brew Concoction",
+          "passive_id": "AscendancyRanger3Notable7_Choice",
+          "ascendancy": "Pathfinder",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Explosive Concoction"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyFulminatingConcoction": {
+      "ascendancy": "Pathfinder",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Brew Concoction",
+          "passive_id": "AscendancyRanger3Notable7_Choice",
+          "ascendancy": "Pathfinder",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Fulminating Concoction"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyHollowFocus": {
+      "ascendancy": "Martial Artist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Hollow Focus Technique",
+          "passive_id": "AscendancyMonk1Notable3",
+          "ascendancy": "Martial Artist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Hollow Focus"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyHollowResonance": {
+      "ascendancy": "Martial Artist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Hollow Resonance Technique",
+          "passive_id": "AscendancyMonk1Notable4",
+          "ascendancy": "Martial Artist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Hollow Resonance"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyInevitableAgony": {
+      "ascendancy": "Chronomancer",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Inevitability",
+          "passive_id": "AscendancySorceress2Notable3",
+          "ascendancy": "Chronomancer",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Inevitable Agony"
+        }
+      ]
+    },
     "skill:Metadata/Items/Gem/SkillGemAscendancyLifeRemnants": {
+      "ascendancy": "Blood Mage",
       "requires_unique_provider": true,
       "requires_granted_source": true,
       "granted_sources": [
         {
+          "kind": "ascendancy_passive",
+          "passive_name": "Sanguimancy",
+          "passive_id": "AscendancyWitch2Notable3",
+          "ascendancy": "Blood Mage",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Life Remnants"
+        },
+        {
           "kind": "unique",
           "unique_name": "The Covenant",
-          "unique_id": "The Covenant||Runemastered Altar Robe",
-          "slot": "Vaal Body Armour",
-          "base": "Runemastered Altar Robe",
+          "unique_id": "The Covenant||Altar Robe",
+          "slot": "Body Armours",
+          "base": "Altar Robe",
           "requirements": {
-            "level": 55,
+            "level": 40,
             "str": null,
             "dex": null,
-            "int": 87
+            "int": 65
           },
-          "granted_level": 18,
-          "source_value": "Level 18 Life Remnants"
+          "granted_level": 10,
+          "source_value": "Level 10 Life Remnants"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyManifestWeapon": {
+      "ascendancy": "Smith of Kitava",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Against the Anvil",
+          "passive_id": "AscendancyWarrior3Notable3",
+          "ascendancy": "Smith of Kitava",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Manifest Weapon"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyMeditate": {
+      "ascendancy": "Invoker",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "The Soul Springs Eternal",
+          "passive_id": "AscendancyMonk2Notable9",
+          "ascendancy": "Invoker",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Meditate"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyMomentOfVulnerability": {
+      "ascendancy": "Oracle",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Converging Paths",
+          "passive_id": "AscendancyDruid1Notable4",
+          "ascendancy": "Oracle",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Moment of Vulnerability"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyPoisonousConcoction": {
+      "ascendancy": "Pathfinder",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Brew Concoction",
+          "passive_id": "AscendancyRanger3Notable7_Choice",
+          "ascendancy": "Pathfinder",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Acidic Concoction"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyPyromanticPact": {
+      "ascendancy": "Infernalist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Pyromantic Pact",
+          "passive_id": "AscendancyWitch1Notable9",
+          "ascendancy": "Infernalist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Pyromantic Pact"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyQueensProcession": {
+      "ascendancy": "Ritualist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Devotion to the King",
+          "passive_id": "AscendancyHuntress3Notable8",
+          "ascendancy": "Ritualist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Queen's Procession"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyRitualSacrifice": {
+      "ascendancy": "Ritualist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "As the Whispers Demand",
+          "passive_id": "AscendancyHuntress3Notable7",
+          "ascendancy": "Ritualist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Ritual Sacrifice"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyShatteringConcoction": {
+      "ascendancy": "Pathfinder",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Brew Concoction",
+          "passive_id": "AscendancyRanger3Notable7_Choice",
+          "ascendancy": "Pathfinder",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Shattering Concoction"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancySorceryWard": {
+      "ascendancy": "Witchhunter",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Obsessive Rituals",
+          "passive_id": "AscendancyMercenary2Notable5",
+          "ascendancy": "Witchhunter",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Sorcery Ward"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyTemporalRift": {
+      "ascendancy": "Chronomancer",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Footprints in the Sand",
+          "passive_id": "AscendancySorceress2Notable1_",
+          "ascendancy": "Chronomancer",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Temporal Rift"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyTimeFreeze": {
+      "ascendancy": "Chronomancer",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Ultimate Command",
+          "passive_id": "AscendancySorceress2Notable2",
+          "ascendancy": "Chronomancer",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Time Freeze"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyTimeSnap": {
+      "ascendancy": "Chronomancer",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Unbound Encore",
+          "passive_id": "AscendancySorceress2Notable6",
+          "ascendancy": "Chronomancer",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Time Snap"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyVividStampede": {
+      "ascendancy": "Spirit Walker",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Vivid Stampede",
+          "passive_id": "AscendancyHuntress2Notable1",
+          "ascendancy": "Spirit Walker",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Vivid Stampede"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendanyMetaDeadeyeMarks": {
+      "ascendancy": "Deadeye",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Called Shots",
+          "passive_id": "AscendancyRanger1Notable7",
+          "ascendancy": "Deadeye",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Called Shots"
         }
       ]
     },
@@ -39,8 +510,8 @@
             "dex": 34,
             "int": null
           },
-          "granted_level": 15,
-          "source_value": "Level 15 Black Powder Blitz"
+          "granted_level": 11,
+          "source_value": "Level 11 Black Powder Blitz"
         }
       ]
     },
@@ -52,16 +523,37 @@
           "kind": "unique",
           "unique_name": "Spire of Ire",
           "unique_id": "Spire of Ire||Helix Spear",
-          "slot": "Spear",
+          "slot": "Spears",
           "base": "Helix Spear",
           "requirements": {
-            "level": 65,
-            "str": 36,
+            "level": 61,
+            "str": 34,
+            "dex": 84,
+            "int": null
+          },
+          "granted_level": 14,
+          "source_value": "Level 14 Chaotic Surge"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemCrossbowRequiem": {
+      "requires_unique_provider": true,
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "unique",
+          "unique_name": "The Last Lament",
+          "unique_id": "The Last Lament||Desolate Crossbow",
+          "slot": "Crossbows",
+          "base": "Desolate Crossbow",
+          "requirements": {
+            "level": 75,
+            "str": 89,
             "dex": 89,
             "int": null
           },
-          "granted_level": 18,
-          "source_value": "Level 18 Chaotic Surge"
+          "granted_level": 17,
+          "source_value": "Level 17 Requiem"
         }
       ]
     },
@@ -73,7 +565,7 @@
           "kind": "unique",
           "unique_name": "Murkshaft",
           "unique_id": "Murkshaft||Toxic Quiver",
-          "slot": "Quiver",
+          "slot": "Quivers",
           "base": "Toxic Quiver",
           "requirements": {
             "level": 39,
@@ -81,8 +573,29 @@
             "dex": null,
             "int": null
           },
-          "granted_level": 17,
-          "source_value": "Level 17 Bursting Fen Toad"
+          "granted_level": 10,
+          "source_value": "Level 10 Bursting Fen Toad"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemFeastOfFlesh": {
+      "requires_unique_provider": true,
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "unique",
+          "unique_name": "The Unborn Lich",
+          "unique_id": "The Unborn Lich||Ravenous Staff",
+          "slot": "Staves",
+          "base": "Ravenous Staff",
+          "requirements": {
+            "level": 65,
+            "str": null,
+            "dex": null,
+            "int": 114
+          },
+          "granted_level": null,
+          "source_value": "Feast of Flesh"
         }
       ]
     },
@@ -94,7 +607,7 @@
           "kind": "unique",
           "unique_name": "Double Vision",
           "unique_id": "Double Vision||Dyad Crossbow",
-          "slot": "Crossbow",
+          "slot": "Crossbows",
           "base": "Dyad Crossbow",
           "requirements": {
             "level": 20,
@@ -102,8 +615,22 @@
             "dex": 22,
             "int": null
           },
-          "granted_level": 15,
-          "source_value": "Level 15 Gemini Surge"
+          "granted_level": 6,
+          "source_value": "Level 6 Gemini Surge"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemHeraldOfChayula": {
+      "ascendancy": "Acolyte of Chayula",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Archon of Chayula",
+          "passive_id": "AscendancyMonk3Notable10",
+          "ascendancy": "Acolyte of Chayula",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Herald of Chayula"
         }
       ]
     },
@@ -115,7 +642,7 @@
           "kind": "unique",
           "unique_name": "The Whispering Ice",
           "unique_id": "The Whispering Ice||Permafrost Staff",
-          "slot": "Staff",
+          "slot": "Staves",
           "base": "Permafrost Staff",
           "requirements": {
             "level": 75,
@@ -123,8 +650,22 @@
             "dex": null,
             "int": 114
           },
-          "granted_level": 18,
-          "source_value": "Level 18 Icestorm"
+          "granted_level": 17,
+          "source_value": "Level 17 Icestorm"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemMountedCharge": {
+      "ascendancy": "Knight",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Glorious Entrance",
+          "passive_id": "AscendancyDuelist2Notable5",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Liberator's Chariot"
         }
       ]
     },
@@ -136,7 +677,7 @@
           "kind": "unique",
           "unique_name": "Fairgraves' Curse",
           "unique_id": "Fairgraves' Curse||Artillery Bow",
-          "slot": "Bow",
+          "slot": "Bows",
           "base": "Artillery Bow",
           "requirements": {
             "level": 45,
@@ -144,8 +685,8 @@
             "dex": 80,
             "int": null
           },
-          "granted_level": 18,
-          "source_value": "Level 18 Phantasmal Arrow"
+          "granted_level": 11,
+          "source_value": "Level 11 Phantasmal Arrow"
         }
       ]
     },
@@ -157,7 +698,7 @@
           "kind": "unique",
           "unique_name": "Adonia's Ego",
           "unique_id": "Adonia's Ego||Siphoning Wand",
-          "slot": "Ezomyte Wand",
+          "slot": "Wands",
           "base": "Siphoning Wand",
           "requirements": {
             "level": 65,
@@ -165,8 +706,186 @@
             "dex": null,
             "int": 23
           },
-          "granted_level": null,
-          "source_value": "Pinnacle of Power"
+          "granted_level": 15,
+          "source_value": "Level 15 Pinnacle of Power"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemTriggeredAbyssalApparition": {
+      "ascendancy": "Abyssal Lich",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Steward of Kulemak",
+          "passive_id": "AscendancyAltWitch1Notable4",
+          "ascendancy": "Abyssal Lich",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Abyssal Apparition"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena": {
+      "ascendancy": "Master at Arms",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Formative Years",
+          "passive_id": "AscendancyDuelist1StyleSelection1",
+          "ascendancy": "Master at Arms",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Blood of the Arena"
+        },
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Master at Arms",
+          "passive_id": "AscendancyDuelist1RequiredNode_",
+          "ascendancy": "Master at Arms",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Blood of the Arena"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyDartTraps": {
+      "ascendancy": "Infiltrator",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Target: The Lord's Labyrinth",
+          "passive_id": "AscendancyShadow2Notable2",
+          "ascendancy": "Infiltrator",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Dart Traps"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyIntoTheShadows": {
+      "ascendancy": "Assassin",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Into the Shadows",
+          "passive_id": "AscendancyShadow1Notable7",
+          "ascendancy": "Assassin",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Into The Shadows"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancySandOfTheSlums": {
+      "ascendancy": "Master at Arms",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Lessons in War",
+          "passive_id": "AscendancyDuelist1StyleSelection2",
+          "ascendancy": "Master at Arms",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Sand of the Dunes"
+        },
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Master at Arms",
+          "passive_id": "AscendancyDuelist1RequiredNode_",
+          "ascendancy": "Master at Arms",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Sand of the Dunes"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancySquireCompanion": {
+      "ascendancy": "Knight",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Esteemed Mentor",
+          "passive_id": "AscendancyDuelist2Notable1",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Summon Squire"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancySupportingFire": {
+      "ascendancy": "Tactician",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Unleash Hell!",
+          "passive_id": "AscendancyMercenary1Notable9_",
+          "ascendancy": "Tactician",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Supporting Fire"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemAscendancyVirtuousBarrier": {
+      "ascendancy": "Gemling Legionnaire",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Essence of Virtue",
+          "passive_id": "AscendancyMercenary3Notable1_",
+          "ascendancy": "Gemling Legionnaire",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Virtuous Barrier"
+        },
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Implanted Gems",
+          "passive_id": "AscendancyMercenary3Notable2",
+          "ascendancy": "Gemling Legionnaire",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Virtuous Barrier"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemAssassinsMark": {
+      "ascendancy": "Assassin",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Marked for Death",
+          "passive_id": "AscendancyShadow1Notable4",
+          "ascendancy": "Assassin",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Assassin's Mark"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemBrinerotConduit": {
+      "ascendancy": "Master at Arms",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Traditions of Combat",
+          "passive_id": "AscendancyDuelist1StyleSelection3",
+          "ascendancy": "Master at Arms",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Conduit of the Stormy Seas"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemChayulaClone": {
+      "ascendancy": "Acolyte of Chayula",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Threads of Chaos",
+          "passive_id": "AscendancyMonk3Notable2",
+          "ascendancy": "Acolyte of Chayula",
+          "source_kind": "passive_line",
+          "source_value": "Grants Skill: Keeper of the Flame"
         }
       ]
     },
@@ -181,34 +900,151 @@
           "slot": "Gloves",
           "base": "Utility Wraps",
           "requirements": {
-            "level": 65,
+            "level": 61,
             "str": null,
-            "dex": 44,
-            "int": 44
+            "dex": 42,
+            "int": 42
           },
-          "granted_level": 18,
-          "source_value": "Level 18 Crackling Palm"
+          "granted_level": 14,
+          "source_value": "Level 14 Crackling Palm"
         }
       ]
     },
-    "skill:Metadata/Items/Gems/SkillGemFuturePast": {
-      "requires_unique_provider": true,
+    "skill:Metadata/Items/Gems/SkillGemCulturalBannerEzomyte": {
+      "ascendancy": "Knight",
       "requires_granted_source": true,
       "granted_sources": [
         {
-          "kind": "unique",
-          "unique_name": "Hinekora's Sight",
-          "unique_id": "Hinekora's Sight||Stellar Amulet",
-          "slot": "Amulet",
-          "base": "Stellar Amulet",
-          "requirements": {
-            "level": 44,
-            "str": null,
-            "dex": null,
-            "int": null
-          },
-          "granted_level": 13,
-          "source_value": "Level 13 Future-Past"
+          "kind": "ascendancy_passive",
+          "passive_name": "Bannerlord",
+          "passive_id": "AscendancyDuelist2Notable6",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Ezomyte Standard"
+        },
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Bannerlord of the Ezomyte",
+          "passive_id": "AscendancyDuelist2Notable6d",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Ezomyte Standard"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemCulturalBannerKalguur": {
+      "ascendancy": "Knight",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Bannerlord",
+          "passive_id": "AscendancyDuelist2Notable6",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Kalguuran Standard"
+        },
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Bannerlord of the Kalguur",
+          "passive_id": "AscendancyDuelist2Notable6e",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Kalguuran Standard"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemCulturalBannerKarui": {
+      "ascendancy": "Knight",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Bannerlord",
+          "passive_id": "AscendancyDuelist2Notable6",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Karui Standard"
+        },
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Bannerlord of the Karui",
+          "passive_id": "AscendancyDuelist2Notable6b",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Karui Standard"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemCulturalBannerMaraketh": {
+      "ascendancy": "Knight",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Bannerlord",
+          "passive_id": "AscendancyDuelist2Notable6",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Maraketh Standard"
+        },
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Bannerlord of the Maraketh",
+          "passive_id": "AscendancyDuelist2Notable6a",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Maraketh Standard"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemCulturalBannerVaal": {
+      "ascendancy": "Knight",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Bannerlord",
+          "passive_id": "AscendancyDuelist2Notable6",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Vaal Standard"
+        },
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Bannerlord of the Vaal",
+          "passive_id": "AscendancyDuelist2Notable6c_",
+          "ascendancy": "Knight",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Vaal Standard"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemDemonMagus": {
+      "ascendancy": "Infernalist",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Vassal of K'Tash",
+          "passive_id": "AscendancyWitch1Notable7",
+          "ascendancy": "Infernalist",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Demon Magus"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemDominate": {
+      "ascendancy": "Blood Mage",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Dominion of Blood",
+          "passive_id": "AscendancyWitch2Notable9",
+          "ascendancy": "Blood Mage",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Dominate"
         }
       ]
     },
@@ -220,7 +1056,7 @@
           "kind": "unique",
           "unique_name": "Nightfall",
           "unique_id": "Nightfall||Glacial Fortress",
-          "slot": "Shield",
+          "slot": "Tower Shields",
           "base": "Glacial Fortress",
           "requirements": {
             "level": 70,
@@ -228,29 +1064,8 @@
             "dex": null,
             "int": null
           },
-          "granted_level": 18,
-          "source_value": "Level 18 Soaring Midnight"
-        }
-      ]
-    },
-    "skill:Metadata/Items/Gems/SkillGemHisWinnowingFlame": {
-      "requires_unique_provider": true,
-      "requires_granted_source": true,
-      "granted_sources": [
-        {
-          "kind": "unique",
-          "unique_name": "The Unborn Lich",
-          "unique_id": "The Unborn Lich||Ravenous Staff",
-          "slot": "Staff",
-          "base": "Ravenous Staff",
-          "requirements": {
-            "level": 65,
-            "str": null,
-            "dex": null,
-            "int": 114
-          },
-          "granted_level": 19,
-          "source_value": "Level 19 His Winnowing Flame"
+          "granted_level": 16,
+          "source_value": "Level 16 Soaring Midnight"
         }
       ]
     },
@@ -262,7 +1077,7 @@
           "kind": "unique",
           "unique_name": "Hysseg's Claw",
           "unique_id": "Hysseg's Claw||Familial Talisman",
-          "slot": "Talisman",
+          "slot": "Talismans",
           "base": "Familial Talisman",
           "requirements": {
             "level": 16,
@@ -270,8 +1085,36 @@
             "dex": null,
             "int": 16
           },
-          "granted_level": 14,
-          "source_value": "Level 14 Cackling Companions"
+          "granted_level": 5,
+          "source_value": "Level 5 Cackling Companions"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemIzarosPrototype": {
+      "ascendancy": "Infiltrator",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "The Grand Heist",
+          "passive_id": "AscendancyShadow2Notable4",
+          "ascendancy": "Infiltrator",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Izaro's Prototype"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemLeechBearer": {
+      "ascendancy": "Blood Mage",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Sanguine Tides",
+          "passive_id": "AscendancyWitch2Notable1",
+          "ascendancy": "Blood Mage",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Blood Reservoir"
         }
       ]
     },
@@ -283,7 +1126,7 @@
           "kind": "unique",
           "unique_name": "Atziri's Contempt",
           "unique_id": "Atziri's Contempt||Pronged Spear",
-          "slot": "Vaal Spear",
+          "slot": "Spears",
           "base": "Pronged Spear",
           "requirements": {
             "level": 72,
@@ -291,8 +1134,8 @@
             "dex": 115,
             "int": null
           },
-          "granted_level": 18,
-          "source_value": "Level 18 Shattering Spite"
+          "granted_level": 17,
+          "source_value": "Level 17 Shattering Spite"
         }
       ]
     },
@@ -304,7 +1147,7 @@
           "kind": "unique",
           "unique_name": "Lightning Coil",
           "unique_id": "Lightning Coil||Ancestral Mail",
-          "slot": "Body Armour",
+          "slot": "Body Armours",
           "base": "Ancestral Mail",
           "requirements": {
             "level": 50,
@@ -312,8 +1155,30 @@
             "dex": 44,
             "int": null
           },
-          "granted_level": 13,
-          "source_value": "Level 13 Valako's Charge"
+          "granted_level": 12,
+          "source_value": "Level 12 Valako's Charge"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemWeaponmasterTriggeredBladePillar": {
+      "ascendancy": "Master at Arms",
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Formative Years",
+          "passive_id": "AscendancyDuelist1StyleSelection1",
+          "ascendancy": "Master at Arms",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Blades of the Blackguard"
+        },
+        {
+          "kind": "ascendancy_passive",
+          "passive_name": "Master at Arms",
+          "passive_id": "AscendancyDuelist1RequiredNode_",
+          "ascendancy": "Master at Arms",
+          "source_kind": "scraped_passive_line",
+          "source_value": "Grants Skill: Blades of the Blackguard"
         }
       ]
     }

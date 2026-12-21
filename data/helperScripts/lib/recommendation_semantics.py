@@ -1193,6 +1193,20 @@ def _text_ailment_facts(
 ) -> list[dict[str, Any]]:
     facts: list[dict[str, Any]] = []
     for mechanic, terms in AILMENT_TEXT_TERMS.items():
+        if mechanic == "electrocute" and subject == "supported_skill" and re.search(
+            r"(?:^|_)lightning(?:_lightning)?_damage_to_electrocute(?:_|$)", normalized
+        ):
+            facts.extend([
+                make_fact(
+                    "provides", subject=subject, source_kind=source_kind, source_value=text,
+                    mechanic="electrocute", condition="lightning_damage", confidence="exact",
+                ),
+                make_fact(
+                    "requires", subject=subject, source_kind=source_kind, source_value=text,
+                    mechanic="lightning", confidence="exact",
+                ),
+            ])
+            continue
         buildup = bool(
             re.search(
                 rf"(?:apply|applies|applying|contribute|contributes|contributing)"
@@ -1249,7 +1263,8 @@ def _text_ailment_facts(
             delivered_environment = bool(
                 re.search(
                     r"(?:cause|causes|causing|create|creates|creating|leave|leaves|leaving|release|releases)"
-                    r"(?:_[a-z0-9]+){0,10}_(?:burst_of_)?poison(?:_poison)?_(?:gas|cloud|on_hit)(?:_|$)",
+                    r"(?:_[a-z0-9]+){0,10}_(?:burst_of_)?poison(?:_poison)?_(?:gas|cloud|on_hit)(?:_|$)"
+                    r"|(?:^|_)(?:gas|cloud)(?:_[a-z0-9]+){0,5}_(?:inflicts?|applies)_(?:necrotic_)?poison(?:_|$)",
                     normalized,
                 )
             )
@@ -1285,7 +1300,11 @@ def _text_ailment_facts(
                         r"(?:you_are|player_is|inflicted_(?:on|with)_you|on_self|to_be_inflicted_with)(?:_|$)",
                         normalized,
                     ) else "enemy",
-                    delivery="attack_hit" if "attack" in normalized else ("spell_hit" if "spell" in normalized else ("generic_hit" if "hit" in normalized else "skill")),
+                    delivery="skill" if delivered_environment else (
+                        "attack_hit" if "attack" in normalized else
+                        "spell_hit" if "spell" in normalized else
+                        "generic_hit" if "hit" in normalized else "skill"
+                    ),
                 )
             )
     return facts
@@ -1432,7 +1451,9 @@ def parse_text(value: Any, source_kind: str, subject: str) -> list[dict[str, Any
     ))
 
     stored_damage_requirement = re.search(
-        r"(?:store|stores|stored|storing)(?:_[a-z0-9]+){0,10}_(ignite|bleed|poison)_damage_(?:you_)?(?:deal|dealt)",
+        r"(?:^|_)(?:store|stores|stored|storing)(?:_[a-z0-9]+){0,10}_(?:"
+        r"(ignite|bleed|poison)_damage_(?:you_)?(?:deal|dealt)"
+        r"|damage_your_(poison)(?:s|_poisons?)?_are_applying)(?:_|$)",
         normalized,
     )
     if stored_damage_requirement:
@@ -1442,7 +1463,7 @@ def parse_text(value: Any, source_kind: str, subject: str) -> list[dict[str, Any
                 subject=subject,
                 source_kind=source_kind,
                 source_value=text,
-                mechanic=stored_damage_requirement.group(1),
+                mechanic=stored_damage_requirement.group(1) or stored_damage_requirement.group(2),
                 confidence="strong",
             )
         )

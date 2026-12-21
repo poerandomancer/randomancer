@@ -25,6 +25,9 @@ const expected = {
     'Unknown / Sceptre', 'Wand / Sceptre', 'Spear / Sceptre', 'Mace / Sceptre',
     'Two Handed Mace / Sceptre', 'Talisman / Sceptre'
   ],
+  Sword: [],
+  Dagger: [],
+  Trap: [],
   Unarmed: []
 };
 
@@ -32,7 +35,6 @@ test('every rollable weapon family has the exact poe.ninja weapon-mode mapping',
   const families = deriveWeaponFamilies(core);
   assert.deepEqual(families.map(({ name }) => name).sort(), Object.keys(expected).sort());
   for (const family of families) {
-    if (family.name !== 'Unarmed') assert.ok(family.poeNinjaModes.length > 0, `${family.name} has no modes`);
     assert.deepEqual(family.poeNinjaModes, expected[family.name]);
     assert.deepEqual(poeNinjaModesByWeaponFamily[family.name], expected[family.name]);
   }
@@ -53,11 +55,19 @@ test('special, Unknown, and full Mace modes remain explicit without ambiguous Un
 });
 
 test('generated URL serializes every selected weapon mode and preserves route, league, and class', () => {
-  const url = new URL(buildPoeNinjaUrl({ weapon: 'One-handed Mace', ascendancyName: 'Warbringer' }, 'rise-of-the-abyssal'));
-  assert.equal(url.origin + url.pathname, 'https://poe.ninja/poe2/builds/rise-of-the-abyssal');
+  const league = 'conquerorsofwraeclast';
+  const url = new URL(buildPoeNinjaUrl({ weapon: 'One-handed Mace', ascendancyName: 'Warbringer' }, league));
+  assert.equal(url.origin + url.pathname, `https://poe.ninja/poe2/builds/${league}`);
   assert.equal(url.searchParams.get('class'), 'Warbringer');
   assert.deepEqual(url.searchParams.get('weaponmode').split(','), expected.Mace);
   assert.match(url.search, /weaponmode=Mace%2CMace\+%2F\+Buckler/);
+  const trap = new URL(buildPoeNinjaUrl({
+    weapon: 'Trap', ascendancy: 'Infiltrator', recommendedSkills: ['Poison Trap']
+  }, league));
+  assert.equal(trap.pathname, `/poe2/builds/${league}`);
+  assert.equal(trap.searchParams.get('class'), 'Infiltrator');
+  assert.equal(trap.searchParams.get('allskills'), 'Poison Trap');
+  assert.equal(trap.searchParams.has('weaponmode'), false);
 });
 
 test('skill collection handles 0, 1, 2, and 3+ names in deterministic snapshot order', () => {
