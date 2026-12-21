@@ -2,6 +2,7 @@
 // same facts and compatibility records as the skill package selector; it deliberately
 // does not attempt to infer a second build model from display text.
 import { isIndependentChaosEvidenceV3, isRecommendationContentAllowedV3 } from './30-recommendation-v3-selector.js';
+import { availabilityById, isUnavailable } from './content-availability.js';
 
 const GENERIC = new Set(['damage', 'hit', 'attack', 'attributes', 'attribute', 'strength', 'dexterity', 'intelligence', 'armour', 'evasion', 'energy_shield', 'life', 'mana', 'defence', 'defenses']);
 const SEASONAL = new Set(['kalguuran', 'prototype', 'inaccessible', 'dnt', 'dnt_unused', 'coming_soon', 'derived_template']);
@@ -58,7 +59,7 @@ function contextMechanics(catalog, snapshot, recommendationPackage) {
     package: new Set(profileMechanics || entities.flatMap(entityMechanics).filter((value) => value && !GENERIC.has(value))),
     recommendationPackage,
     provenOffense: new Set(arr(recommendationPackage?.diagnostics?.offenseCoverage)
-      .filter((entry) => ['active_direct', 'support_assigned'].includes(token(entry?.state)))
+      .filter((entry) => ['active_direct', 'support_assigned', 'unique_assigned'].includes(token(entry?.state)))
       .map((entry) => token(entry?.mechanic || String(entry?.obligationId || '').replace(/^offense:/, ''))))
   };
 }
@@ -206,7 +207,7 @@ function packageSourceMechanics(recommendationPackage) {
 function packageProvesMechanic(recommendationPackage, mechanic) {
   const target = token(mechanic);
   return arr(recommendationPackage?.diagnostics?.offenseCoverage).some((entry) =>
-    ['active_direct', 'support_assigned'].includes(token(entry?.state))
+    ['active_direct', 'support_assigned', 'unique_assigned'].includes(token(entry?.state))
     && token(entry?.mechanic || String(entry?.obligationId || '').replace(/^offense:/, '')) === target);
 }
 
@@ -412,7 +413,10 @@ function selectNonSkillRecommendations(catalog, snapshot = {}, recommendationPac
   const analyzed = arr(catalog?.entities).map((entity) => analyze(entity, snapshot, context)).filter(Boolean);
   const byType = (type) => analyzed.filter((candidate) => candidate.entity.content_type === type);
   const seed = options.selectionSeed ?? recommendationPackage?.selectionSeed ?? '';
-  const requiredUnique = arr(recommendationPackage?.coreProviders)
+  const availability = availabilityById(catalog);
+  const coreProviders = arr(recommendationPackage?.coreProviders).filter((provider) =>
+    !isUnavailable(availability.get(provider?.entityId || `${provider?.providerType === 'unique' ? 'unique' : 'passive'}:${provider?.id}`)));
+  const requiredUnique = coreProviders
     .filter((provider) => provider?.required && provider?.providerType === 'unique')
     .map((provider) => ({
       id: provider.id, entityId: provider.entityId, name: provider.name, itemType: provider.slot || null,
@@ -420,7 +424,7 @@ function selectNonSkillRecommendations(catalog, snapshot = {}, recommendationPac
       recommendationEvidence: { tier: 'BUILD_DEFINING_CAPABILITY', matches: (recommendationPackage.bridgePath || [])
         .filter((edge) => token(edge.provider) === token(provider.name)) }
     }));
-  const requiredKeystones = arr(recommendationPackage?.coreProviders)
+  const requiredKeystones = coreProviders
     .filter((provider) => provider?.required && provider?.providerType === 'keystone')
     .map((provider) => ({ id: provider.id, name: provider.name, required: true,
       coreSolver: true, packageRole: provider.packageRole || 'weapon_access' }));
@@ -455,8 +459,11 @@ function selectNonSkillRecommendations(catalog, snapshot = {}, recommendationPac
 
 function mergeRecommendationUniqueSemanticsV3(catalog, payload) {
   if (!catalog || payload?.schemaVersion !== 'recommendation-unique-semantics-v3.0.0' || !payload.byUniqueId) return catalog;
+  const availability = availabilityById(catalog);
   return { ...catalog, entities: arr(catalog.entities).map((entity) => entity.content_type === 'unique'
-    ? { ...entity, unique_offense_semantics: payload.byUniqueId[entity.source_id] || {} } : entity) };
+    ? { ...entity, unique_offense_semantics: Object.fromEntries(Object.entries(payload.byUniqueId[entity.source_id] || {})
+      .map(([offense, semantics]) => [offense, { ...semantics,
+        facts: arr(semantics.facts).filter((fact) => !isUnavailable(availability.get(fact.e))) }])) } : entity) };
 }
 
 export { selectNonSkillRecommendations, mergeRecommendationUniqueSemanticsV3,

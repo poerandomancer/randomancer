@@ -26,6 +26,7 @@ from lib.recommendation_semantics import (
     semantic_completeness_warnings,
 )
 from lib.tag_normalization import normalize_tag_list
+from lib.content_availability import classify_availability, load_availability
 
 
 HERE = Path(__file__).resolve().parent
@@ -333,6 +334,9 @@ class SourceContext:
         self.ontology = load_json(data / "recommendation_ontology_v3.json")
         self.overrides = load_json(data / "config" / "recommendation_fact_overrides_v3.json")
         self.unique_granted_overrides = load_json(data / "config" / "challenge_unique_granted_skill_overrides.json")
+        self.availability_meta, self.availability_overrides, self.patch_grants = load_availability(data)
+        tree = load_json(data / "datamined" / "Default.json")
+        self.tree_ids = {node.get("id") for node in tree["passives"].values()}
 
         self.stats_by_rid = index_by_rid(load_json(data / "datamined" / "stats.json"))
         self.statsets_by_rid = index_by_rid(load_json(tables / "grantedeffectstatsets.json"))
@@ -717,6 +721,7 @@ def build_granted_skill_access_payload(ctx: SourceContext) -> dict[str, Any]:
     unique_providers = unique_granted_skill_providers(ctx)
     strict_unique_names = strict_unique_granted_skill_names(ctx)
     access_by_entity_id = {}
+    passives_by_id = {node["id"]: node for node in ctx.passives["nodes"]}
 
     for skill in ctx.skills:
         if skill.get("type") == "support":
@@ -724,9 +729,30 @@ def build_granted_skill_access_payload(ctx: SourceContext) -> dict[str, Any]:
         source_id = str(skill.get("id") or "")
         if not source_id:
             continue
+        entity_id = f"skill:{source_id}"
         access = granted_access_for_skill(skill, passive_providers, unique_providers, strict_unique_names)
+        patch_provider = ctx.patch_grants.get(entity_id)
+        if patch_provider:
+            kind, key = patch_provider.split(":", 1)
+            if kind == "passive":
+                passive = passives_by_id[key]
+                provider = {"kind": "ascendancy_passive", "passive_id": key, "passive_name": passive["name"],
+                            "ascendancy": passive["ascendancy"], "source_kind": "patch_notes"}
+            else:
+                provider = next((row for row in unique_providers.get(normalized_phrase(skill["name"]), [])
+                                 if row["unique_id"] == key), None)
+                if not provider:
+                    raise ValueError(f"Missing verified grant in unique cache: {patch_provider} → {entity_id}")
+            access = {"requires_granted_source": True, "granted_sources": [dict(provider)]}
+            if kind == "unique":
+                access["requires_unique_provider"] = True
         if access:
-            access_by_entity_id[f"skill:{source_id}"] = access
+            for provider in access["granted_sources"]:
+                provider_id = (f"unique:{provider['unique_id']}" if provider["kind"] == "unique"
+                               else f"passive:{provider['passive_id']}")
+                if provider_id in ctx.availability_overrides:
+                    provider["availability"] = ctx.availability_overrides[provider_id]
+            access_by_entity_id[entity_id] = access
 
     return {
         "schema_version": GRANTED_ACCESS_SCHEMA_VERSION,
@@ -1138,6 +1164,16 @@ def build_catalog(ctx: SourceContext) -> tuple[dict[str, Any], dict[str, Any], d
         [*skill_entities, *passive_entities, *unique_entities],
         key=lambda entity: (entity.get("content_type", ""), str(entity.get("name") or ""), entity["id"]),
     )
+    entity_ids = {entity["id"] for entity in entities}
+    unused_availability_overrides = sorted(set(ctx.availability_overrides) - entity_ids)
+    skills_by_id = {skill["id"]: skill for skill in ctx.skills if skill.get("id")}
+    for entity in entities:
+        entity["availability"] = ctx.availability_overrides.get(entity["id"]) or classify_availability(
+            entity, skills_by_id, ctx.tree_ids, granted_access["access_by_entity_id"]
+        )
+        replacement = entity["availability"].get("replacement")
+        if replacement and replacement not in entity_ids:
+            raise ValueError(f"{entity['id']} references missing availability replacement {replacement}")
     type_counts = Counter(entity["content_type"] for entity in entities)
     fact_counts = Counter(
         fact.get("relation")
@@ -1167,6 +1203,7 @@ def build_catalog(ctx: SourceContext) -> tuple[dict[str, Any], dict[str, Any], d
 
     meta = {
         "schema_version": SCHEMA_VERSION,
+        "availability": ctx.availability_meta,
         "ontology_version": ctx.ontology.get("schema_version"),
         "entity_count": len(entities),
         "content_type_counts": dict(sorted(type_counts.items())),
@@ -1191,6 +1228,8 @@ def build_catalog(ctx: SourceContext) -> tuple[dict[str, Any], dict[str, Any], d
         "catalog_schema_version": SCHEMA_VERSION,
         "summary": {
             **meta,
+            "availability_status_counts": dict(sorted(Counter(entity["availability"]["status"] for entity in entities).items())),
+            "unused_availability_overrides": unused_availability_overrides,
             "entities_with_facts": sum(1 for entity in entities if entity.get("facts")),
             "entities_without_facts": sum(1 for entity in entities if not entity.get("facts")),
             "semantic_completeness_warning_count": sum(
@@ -1339,7 +1378,7 @@ def compact_entity(entity: dict[str, Any]) -> dict[str, Any]:
     content_type = entity.get("content_type")
     projected = {
         key: entity[key]
-        for key in ("id", "content_type", "source_id", "name", "compatibility", "passive_tree_starts", "required_ascendancy")
+        for key in ("id", "content_type", "source_id", "name", "compatibility", "passive_tree_starts", "required_ascendancy", "availability")
         if key in entity
     }
 

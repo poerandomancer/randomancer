@@ -2,6 +2,147 @@
   "schema_version": "recommendation-fact-overrides-v3.0.0",
   "description": "Curated additions and suppressions for facts that cannot be interpreted safely from source data. Entity keys use the stable IDs emitted by recommendation_catalog_v3.json.",
   "entities": {
+    "unique:Beetlebite||Threaded Shoes": {
+      "reason": "The boots aggravate Bleeding already on enemies, and Beetle Swarm applies Armour Break.",
+      "suppress_facts": [{ "relation": "inflicts", "mechanic": "bleed" }]
+    },
+    "unique:Venopuncture||Iron Ring": {
+      "reason": "The ring scales Bleeding and grants effects against Bleeding targets. It supplies no chance to inflict Bleeding.",
+      "suppress_facts": [{ "relation": "inflicts", "mechanic": "bleed" }]
+    },
+    "skill:Metadata/Items/Gem/SkillGemVineArrow": {
+      "reason": "The plant can receive Poison from another source. Vine Arrow itself deals Chaos damage over time without applying Poison.",
+      "suppress_facts": [{ "relation": "inflicts", "mechanic": "poison" }]
+    },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyPoisonousConcoction": {
+      "reason": "Acidic Concoction needs an already Poisoned target to create its gas cloud in 1.0.",
+      "suppress_facts": [{ "relation": "inflicts", "mechanic": "poison" }]
+    },
+    "skill:Metadata/Items/Gems/SkillGemVipersBite": {
+      "reason": "Viper's Bite needs an already heavily Poisoned target to summon the Poison-applying serpent.",
+      "suppress_facts": [{ "relation": "inflicts", "mechanic": "poison" }]
+    },
+    "skill:Metadata/Items/Gems/SupportGemDeadlyPoison": {
+      "reason": "Increases the potency of existing Poison.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "poison"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SupportGemDeadlyPoisonTwo": {
+      "reason": "Increases the potency of existing Poison.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "poison"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SupportGemComorbidity": {
+      "reason": "Raises the Poison limit without supplying chance to Poison.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "poison"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SupportGemDeepCuts": {
+      "reason": "Increases the potency of Bleeding the supported skill already inflicts.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "bleed"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SupportGemDeepCutsTwo": {
+      "reason": "Increases the potency of Bleeding the supported skill already inflicts.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "bleed"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SupportGemBloodRage": {
+      "reason": "Generates Rage on a target that is already Bleeding.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "bleed"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SupportGemRip": {
+      "reason": "Creates Blood Remnants on killing an already Bleeding target.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "bleed"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SupportGemTear": {
+      "reason": "Repeats on-kill effects on already Bleeding targets.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "bleed"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SupportGemBloodintheEyes": {
+      "reason": "Hobbles targets that are already Bleeding.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "bleed"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SupportGemSeeRed": {
+      "reason": "Changes the duration of Bleeding the skill already applies.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "bleed"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gem/SupportGemMalady": {
+      "reason": "Exchanges existing base chances to Poison and Bleed. It supplies neither ailment without a pre-existing chance.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "bleed"
+        },
+        {
+          "relation": "inflicts",
+          "mechanic": "poison"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemPestilentVolley": {
+      "reason": "Spreads an existing Poison from a target hit by a knife. It cannot create the first Poison.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "poison"
+        }
+      ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemHaemorrhage": {
+      "reason": "Ruptures existing Bleeding and creates explosions against Bleeding targets.",
+      "suppress_facts": [
+        {
+          "relation": "inflicts",
+          "mechanic": "bleed"
+        }
+      ]
+    },
     "skill:Metadata/Items/Gem/SupportGemInnervate": {
       "reason": "Innervate's added Lightning damage is a buff triggered by an existing Shock or Electrocute. It does not apply either ailment, and the Shock stat reduces application chance.",
       "suppress_facts": [

@@ -58,6 +58,18 @@
         }
       ]
     },
+    "skill:Metadata/Items/Gem/SkillGemAscendancyCommandFireDjinnFlameRunes": {
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "ascendancy_passive",
+          "passive_id": "AscendancySorceress3Notable16",
+          "passive_name": "Ruzhan's Gambit",
+          "ascendancy": "Disciple of Varashta",
+          "source_kind": "patch_notes"
+        }
+      ]
+    },
     "skill:Metadata/Items/Gem/SkillGemAscendancyCommandSquireLeapSlam": {
       "ascendancy": "Knight",
       "requires_granted_source": true,
@@ -515,6 +527,32 @@
         }
       ]
     },
+    "skill:Metadata/Items/Gem/SkillGemBlinkSandPlayer": {
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "unique",
+          "unique_name": "Sands of Silk",
+          "unique_id": "Sands of Silk||Shrouded Vest",
+          "slot": "Body Armours",
+          "base": "Shrouded Vest",
+          "requirements": {
+            "level": 16,
+            "str": null,
+            "dex": 28,
+            "int": null
+          },
+          "granted_level": 5,
+          "source_value": "Level 5 Sand Blink",
+          "availability": {
+            "status": "available",
+            "source": "release_notes",
+            "reason": "Current cache records corroborate the renamed item or the granted skill in the 1.0 changes."
+          }
+        }
+      ],
+      "requires_unique_provider": true
+    },
     "skill:Metadata/Items/Gem/SkillGemChaoticInfusion": {
       "requires_unique_provider": true,
       "requires_granted_source": true,
@@ -574,7 +612,12 @@
             "int": null
           },
           "granted_level": 10,
-          "source_value": "Level 10 Bursting Fen Toad"
+          "source_value": "Level 10 Bursting Fen Toad",
+          "availability": {
+            "status": "available",
+            "source": "unique_acquisition",
+            "reason": "Current item pages and the same-patch cache agree on explicit chance to inflict Poison or Bleeding."
+          }
         }
       ]
     },
@@ -619,6 +662,32 @@
           "source_value": "Level 6 Gemini Surge"
         }
       ]
+    },
+    "skill:Metadata/Items/Gem/SkillGemGuillotineDrop": {
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "unique",
+          "unique_name": "Apron of Emiran",
+          "unique_id": "Apron of Emiran||Hermit Garb",
+          "slot": "Body Armours",
+          "base": "Hermit Garb",
+          "requirements": {
+            "level": 1,
+            "str": null,
+            "dex": null,
+            "int": null
+          },
+          "granted_level": 1,
+          "source_value": "Level 1 Guillotine",
+          "availability": {
+            "status": "available",
+            "source": "release_notes",
+            "reason": "Current cache records corroborate the renamed item or the granted skill in the 1.0 changes."
+          }
+        }
+      ],
+      "requires_unique_provider": true
     },
     "skill:Metadata/Items/Gem/SkillGemHeraldOfChayula": {
       "ascendancy": "Acolyte of Chayula",
@@ -1117,6 +1186,32 @@
           "source_value": "Grants Skill: Blood Reservoir"
         }
       ]
+    },
+    "skill:Metadata/Items/Gems/SkillGemSerpentBearer": {
+      "requires_granted_source": true,
+      "granted_sources": [
+        {
+          "kind": "unique",
+          "unique_name": "Quatl's Molt",
+          "unique_id": "Quatl's Molt||Serpentscale Coat",
+          "slot": "Body Armours",
+          "base": "Serpentscale Coat",
+          "requirements": {
+            "level": 36,
+            "str": null,
+            "dex": 59,
+            "int": null
+          },
+          "granted_level": 10,
+          "source_value": "Level 10 Serpent Bearer",
+          "availability": {
+            "status": "available",
+            "source": "release_notes",
+            "reason": "Current cache records corroborate the renamed item or the granted skill in the 1.0 changes."
+          }
+        }
+      ],
+      "requires_unique_provider": true
     },
     "skill:Metadata/Items/Gems/SkillGemShatteringSpite": {
       "requires_unique_provider": true,

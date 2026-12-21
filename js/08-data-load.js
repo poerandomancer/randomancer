@@ -8,6 +8,7 @@ import {
   validateRecommendationCatalogV3
 } from './30-recommendation-v3-selector.js';
 import { mergeRecommendationUniqueSemanticsV3 } from './31-non-skill-recommendation-selector.js';
+import { availabilityById, isUnavailable } from './content-availability.js';
 
 // ---------- async data loader ----------
 async function loadJSON(path) {
@@ -113,7 +114,10 @@ async function loadData() {
       ? skillFamilyLibRaw
       : null;
     
-    const skillFamilyIndex = skillFamilyLib ? buildSkillFamilyIndex(gems, skillFamilyLib) : null;
+    const recommendationCatalogRaw = await recommendationCatalogPromise;
+    const availability = availabilityById(recommendationCatalogRaw);
+    const challengeGems = gems.filter((gem) => !isUnavailable(availability.get(`skill:${gem.id}`)));
+    const skillFamilyIndex = skillFamilyLib ? buildSkillFamilyIndex(challengeGems, skillFamilyLib) : null;
     
     // Pre-resolve family matches for instant pickers/tooltips
     const skillFamilyByName = Object.create(null);
@@ -156,7 +160,6 @@ async function loadData() {
       };
     });
 
-    const recommendationCatalogRaw = await recommendationCatalogPromise;
     const recommendationSkillCraftingRaw = await recommendationSkillCraftingPromise;
     const recommendationCriticalProfilesRaw = await recommendationCriticalProfilesPromise;
     const recommendationGrantedSkillAccessRaw = await recommendationGrantedSkillAccessPromise;

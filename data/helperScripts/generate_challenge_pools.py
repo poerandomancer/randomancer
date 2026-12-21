@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from lib.content_availability import UNAVAILABLE
+
 
 def load_json(path: Path) -> Any:
     with path.open('r', encoding='utf-8') as f:
@@ -111,10 +113,15 @@ def summarize_unique(unique: dict[str, Any], skill_name: str) -> str:
     return ' — '.join([x for x in lines if x])
 
 
-def generate_pools(skills: list[dict[str, Any]], uniques_payload: dict[str, Any], overrides: dict[str, Any]) -> dict[str, Any]:
-    active_skills = [s for s in skills if s.get('type') == 'active' and not is_placeholder_skill(s)]
+def generate_pools(skills: list[dict[str, Any]], uniques_payload: dict[str, Any], overrides: dict[str, Any],
+                   catalog: dict[str, Any]) -> dict[str, Any]:
+    unavailable = {entity['id'] for entity in catalog['entities']
+                   if entity.get('availability', {}).get('status') in UNAVAILABLE}
+    eligible_skills = [skill for skill in skills if f"skill:{skill.get('id')}" not in unavailable]
+    active_skills = [s for s in eligible_skills if s.get('type') == 'active' and not is_placeholder_skill(s)]
 
-    by_skill_name = {display_name(s).lower(): s for s in skills if display_name(s)}
+    by_skill_name = {display_name(s).lower(): s for s in eligible_skills if display_name(s)}
+    blocked_names = {display_name(s).lower() for s in skills if f"skill:{s.get('id')}" in unavailable}
     unique_by_name = build_unique_index(uniques_payload)
 
     strict_rows = []
@@ -129,6 +136,8 @@ def generate_pools(skills: list[dict[str, Any]], uniques_payload: dict[str, Any]
 
         if not unique:
             raise ValueError(f'Challenge override unique not found: {unique_name}')
+        if f"unique:{unique.get('key') or unique_name}" in unavailable or (not skill and skill_name.lower() in blocked_names):
+            continue
 
         granted_names = granted_skill_names(unique)
         granted_keys = {normalize_id(name) for name in granted_names}
@@ -194,6 +203,7 @@ def generate_pools(skills: list[dict[str, Any]], uniques_payload: dict[str, Any]
     return {
         'meta': {
             'generator': 'data/helperScripts/generate_challenge_pools.py',
+            'availabilityPatch': catalog['_meta']['availability']['patch'],
             'strictUniqueCount': len(strict_rows),
             'craftingTypeCount': len(crafting_types),
         },
@@ -207,6 +217,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--skills-enriched', default='data/enriched/skills_enriched.json')
     parser.add_argument('--uniques', default='data/enriched/poe2db_uniques_min.json')
     parser.add_argument('--overrides', default='data/config/challenge_unique_granted_skill_overrides.json')
+    parser.add_argument('--catalog', default='data/enriched/recommendation_catalog_v3.json')
     parser.add_argument('--out', default='data/enriched/challenge_generated_pools.json')
     return parser.parse_args()
 
@@ -216,8 +227,9 @@ def main() -> int:
     skills = load_json(Path(args.skills_enriched))
     uniques = load_json(Path(args.uniques))
     overrides = load_json(Path(args.overrides))
+    catalog = load_json(Path(args.catalog))
 
-    payload = generate_pools(skills if isinstance(skills, list) else [], uniques if isinstance(uniques, dict) else {}, overrides if isinstance(overrides, dict) else {})
+    payload = generate_pools(skills, uniques, overrides, catalog)
     write_json(Path(args.out), payload)
     print(f"[challenge-pools] wrote {args.out}")
     return 0

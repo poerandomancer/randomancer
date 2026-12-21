@@ -180,8 +180,8 @@ test('representative native semantic facts remain strict', () => {
   assert.ok(!analyze('Quarterstaff', 'shock').direct.some((c) => c.entity.name === 'Primal Strikes'));
   assert.ok(analyze('Bow', 'poison').direct.some((c) => c.entity.name === 'Poisonburst Arrow'));
   assert.ok(analyze('Bow', 'electrocute').direct.some((c) => c.entity.name === 'Electrocuting Arrow'));
-  assert.equal(analyze('Mace', 'bleed').classification, 'CARRIER_BRIDGE');
-  assert.equal(analyze('Mace', 'poison').classification, 'CARRIER_BRIDGE');
+  assert.equal(analyze('Mace', 'bleed').classification, 'GAP');
+  assert.equal(analyze('Mace', 'poison').classification, 'GAP');
   assert.equal(analyze('Quarterstaff', 'electrocute').classification, 'CARRIER_BRIDGE');
 });
 
@@ -329,7 +329,7 @@ test('production ailment bridge facts require enemy-targeted offensive applicati
 });
 
 test('one compatible enabling support forms CARRIER_BRIDGE ahead of fallback', () => {
-  const result = selectRecommendationPackageV3(catalog, { weapon: 'Mace', offenseSet: ['bleed'] }, {
+  const result = selectRecommendationPackageV3(catalog, { weapon: 'Quarterstaff', offenseSet: ['electrocute'] }, {
     offenseInventory, selectionSeed: 'bridge-regression'
   });
   assert.equal(result.diagnostics.recommendationTier, 'ONE_BRIDGE');
