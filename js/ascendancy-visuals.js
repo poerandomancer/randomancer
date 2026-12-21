@@ -1,11 +1,13 @@
 const ASCENDANCY_BASE_CLASSES = Object.freeze({
   'titan': 'warrior', 'warbringer': 'warrior', 'smith-of-kitava': 'warrior',
   'tactician': 'mercenary', 'witchhunter': 'mercenary', 'gemling-legionnaire': 'mercenary',
+  'master-at-arms': 'duelist', 'knight': 'duelist',
   'deadeye': 'ranger', 'pathfinder': 'ranger',
   'amazon': 'huntress', 'ritualist': 'huntress', 'spirit-walker': 'huntress',
   'blood-mage': 'witch', 'lich': 'witch', 'infernalist': 'witch', 'abyssal-lich': 'witch',
   'chronomancer': 'sorceress', 'stormweaver': 'sorceress', 'disciple-of-varashta': 'sorceress',
   'invoker': 'monk', 'acolyte-of-chayula': 'monk', 'martial-artist': 'monk',
+  'assassin': 'shadow', 'infiltrator': 'shadow',
   'shaman': 'druid', 'oracle': 'druid'
 });
 
@@ -14,7 +16,7 @@ const ASCENDANCY_BACKGROUND_PATHS = Object.freeze(Object.fromEntries(
 ));
 
 const CLASS_ICON_PATHS = Object.freeze(Object.fromEntries(
-  ['druid', 'huntress', 'mercenary', 'monk', 'ranger', 'sorceress', 'warrior', 'witch']
+  ['druid', 'duelist', 'huntress', 'mercenary', 'monk', 'ranger', 'shadow', 'sorceress', 'warrior', 'witch']
     .map((classSlug) => [classSlug, `/images/classes/${classSlug}.webp`])
 ));
 
