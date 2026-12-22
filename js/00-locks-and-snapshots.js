@@ -21,6 +21,7 @@ import { applyGemBorderFromReqWeights, grantLine, renderSupportCards } from './0
 import { ensureDataPreload } from './08-data-load.js';
 import { renderPassiveRecommendations } from './07-skills-render.js';
 import { updateAscendancyAmbiance } from './ascendancy-visuals.js';
+import { trackAction } from './analytics.js';
 import {
   pickRecommendedAscendancyNodes,
   pickRecommendedKeystones,
@@ -431,7 +432,10 @@ function renderSnapshotToDom(snap){
     } catch { return []; }
   }
   function persistSaved(list){
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, MAX_SAVED))); } catch {}
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, MAX_SAVED)));
+      return true;
+    } catch { return false; }
   }
   function persistSavedChallenges(list){
     try { localStorage.setItem(CHALLENGE_STORAGE_KEY, JSON.stringify(list.slice(0, MAX_SAVED))); } catch {}
@@ -530,8 +534,7 @@ function renderSnapshotToDom(snap){
     }
   }
 
-  function saveCurrentBuild(){
-    const snap = currentSnap();
+  function saveCurrentBuild(snap = currentSnap()){
     if (!snap) return;
     const code = encodeSnapshot(snap);
     if (!code) return;
@@ -549,7 +552,7 @@ function renderSnapshotToDom(snap){
       };
       const existing = list.filter(e => e.code !== code);
       existing.unshift(entry);
-      persistSaved(existing);
+      if (persistSaved(existing)) trackAction('build_favorite', snap);
     }
     renderSavedList();
     updateCodeUI(code);
@@ -603,6 +606,13 @@ function renderSnapshotToDom(snap){
 	  return buildPoeNinjaUrl(snap, SUPPORT.league.poeNinjaSlug);
 	}
 
+  function openBuildPoeNinja(snap = currentSnap()) {
+    if (![snap?.ascendancy, snap?.ascendancyName, snap?.weaponFamily, snap?.weapon, snap?.buildName, snap?.className].some(Boolean)) return;
+    const url = buildPoeNinjaUrlFromSnapshot(snap);
+    if (!url) return;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    trackAction('build_poe_ninja_click', snap);
+  }
 
   function bindUI(){
     const buildViewCardBtn = document.getElementById('build-open-card');
@@ -618,11 +628,7 @@ function renderSnapshotToDom(snap){
       saveCurrentBuild();
       window.RandomancerShowToast?.('Saved locally.');
     });
-    buildPoeBtn?.addEventListener('click', () => {
-      const snap = window.App?.state?.currentDraw;
-      const url = window.RandomancerBuildPoeNinjaUrl?.(snap);
-      if (url) window.open(url, '_blank', 'noopener,noreferrer');
-    });
+    buildPoeBtn?.addEventListener('click', () => openBuildPoeNinja());
     challengeSaveBtn?.addEventListener('click', () => {
       saveCurrentChallenge();
       window.RandomancerShowToast?.('Saved locally.');
@@ -783,6 +789,7 @@ function renderSnapshotToDom(snap){
   window.RandomancerShowToast = showToast;
   window.RandomancerCopyTextToClipboard = copyTextToClipboard;
   window.RandomancerBuildPoeNinjaUrl = buildPoeNinjaUrlFromSnapshot;
+  window.RandomancerOpenBuildPoeNinja = openBuildPoeNinja;
   window.RandomancerEncodeSnapshot = encodeSnapshot;
   window.RandomancerApplyBuildCode = applyBuildCode;
   window.RandomancerGetCurrentBuildSnapshot = () => cloneJsonSafe(currentSnap());

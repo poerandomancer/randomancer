@@ -3,6 +3,7 @@ import { deriveWeaponFamilies } from './06-equipment.js';
 import { ensureDataPreload } from './08-data-load.js';
 import { loadChallengeLibrary } from './15-challenge-engine.js';
 import { resolveRollableOffenseElements } from './26-offense-roll.js';
+import { trackAction } from './analytics.js';
 
 const BIND_FATES_STORAGE_KEY = 'randomancer_bind_fates_v1';
 const CHALLENGE_FATES_STORAGE_KEY = 'randomancer_challenge_fates_v1';
@@ -372,14 +373,16 @@ document.addEventListener('DOMContentLoaded', ()=>{
   };
 
   const openBindFatesModal = async (originBtn) => {
+    if (!modal?.hidden) return;
     const mode = ensureMode();
     const data = await resolveData();
-    if (!modal || !data) return;
-    originButton = originBtn || null;
+    if (!data || !modal.hidden) return;
 
     if (!challengeLibrary.length) {
       challengeLibrary = await loadChallengeLibrary();
     }
+    if (!modal.hidden) return;
+    originButton = originBtn || null;
 
     applyModeLayout(mode);
 
@@ -402,6 +405,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
     modal.hidden = false;
     (modal.querySelector('.bind-option') || modalClose || modal)?.focus?.();
+    trackAction('bind_fates_open');
   };
 
   const closeBindFatesModal = () => {

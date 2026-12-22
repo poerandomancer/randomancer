@@ -9,6 +9,7 @@ import { selectBuildFlavor } from './build-flavor.js';
 import { selectBuildName } from './build-name.js';
 import { buildPresentationContext } from './build-presentation-context.js';
 import { updateAscendancyAmbiance } from './ascendancy-visuals.js';
+import { trackAction } from './analytics.js';
 
 const randomItem = (items, random = Math.random) => items[Math.floor(random() * items.length)] || null;
 const cleanFate = (fate = {}) => ({ oaths: fate.oaths || [], abominations: fate.abominations || [] });
@@ -95,8 +96,9 @@ function drawBuild(dataWrap, { random = Math.random } = {}) {
   } else {
     draw.recommendationError = validation.reason || 'Recommendation catalog is unavailable.';
   }
-  window.App?.replaceCurrentDraw?.(draw);
+  const snapshot = window.App?.replaceCurrentDraw?.(draw) || draw;
   paintDraw(draw, fates);
+  trackAction('build_draw', snapshot);
   document.dispatchEvent(new CustomEvent('randomancer:draw-complete', { detail: { draw } }));
   return { draw, error: null };
 }

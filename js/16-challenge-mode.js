@@ -2,6 +2,7 @@ import { loadChallengeLibrary } from './15-challenge-engine.js';
 import { generateContracts, renewalLabel } from './contracts.js';
 import { getFamilySkillNames, resolveSkillFamily } from './17-skill-family-utils.js';
 import { transitionAmbianceBackground } from './ascendancy-visuals.js';
+import { trackAction } from './analytics.js';
 
 let CHALLENGE_TEMPLATE_BY_ID = Object.create(null);
 
@@ -646,6 +647,7 @@ const MODE_KEY = 'randomancer_mode';
 const STANDARD_LEDE_HTML = '<strong>Draw Your Fate</strong> to randomly select an ascendancy, weapon, and one Offense concept. <strong>Flip the Card</strong> to reveal build ideas and suggestions. <strong>Bind the Fates</strong> to favor or ban certain options.';
 const CODEX_LEDE_TEXT = '<strong>The Archive</strong> is a non-random library for browsing Path of Exile 2 data. Explore <strong>Ascendancy</strong>, <strong>Skills</strong>, <strong>Passives</strong>, and <strong>Gear</strong> with search and tags. <strong>Pin</strong> entries to create a poe.ninja filter to view endgame builds.<br><strong>---</strong><br>Select an entry to inspect full details.';
 let contracts = null;
+let openingContracts = false;
 let activeCadence = 'daily';
 let restoreFocus = null;
 let renewalTimer = null;
@@ -734,7 +736,7 @@ function selectContract(cadence, focus = false) {
 
 async function openContracts() {
   const overlay = document.getElementById('contracts-overlay');
-  if (!overlay || !overlay.hidden) return;
+  if (!overlay?.hidden || openingContracts) return;
   clearTimeout(contractsCloseTimer); contractsCloseTimer = null;
   overlay.classList.remove('is-closing');
   restoreFocus = document.activeElement;
@@ -742,7 +744,11 @@ async function openContracts() {
   previousBackgroundPath = backgroundHost?.classList.contains('show')
     ? (backgroundHost.dataset.ascPath || '')
     : '';
-  if (!contracts) contracts = await generateContracts(new Date());
+  if (!contracts) {
+    openingContracts = true;
+    try { contracts = await generateContracts(new Date()); }
+    finally { openingContracts = false; }
+  }
   contracts.forEach(item => renderContractCard(overlay.querySelector(`.contracts-card[data-cadence="${item.period.cadence}"]`), item));
   selectContract('daily');
   overlay.hidden = false;
@@ -752,6 +758,7 @@ async function openContracts() {
   renewalTimer = setInterval(() => contracts.forEach(item => {
     overlay.querySelector(`.contracts-card[data-cadence="${item.period.cadence}"] .contracts-card__renewal`).textContent = renewalLabel(item.period, new Date());
   }), 60000);
+  trackAction('challenge_open');
 }
 function closeContracts() {
   const overlay = document.getElementById('contracts-overlay');
@@ -777,7 +784,8 @@ async function init() {
     lib.forEach(t => { if (t?.id && t?.template) CHALLENGE_TEMPLATE_BY_ID[t.id] = t.template; });
   } catch {}
   document.getElementById('mode-header-action')?.addEventListener('click', () => {
-    setMode(document.body.dataset.mode === 'codex' ? MODES.STANDARD : MODES.CODEX);
+    const next = document.body.dataset.mode === 'codex' ? MODES.STANDARD : MODES.CODEX;
+    if (setMode(next) === MODES.CODEX) trackAction('archive_open');
   });
   document.getElementById('contracts-button')?.addEventListener('click', openContracts);
   document.querySelector('.contracts-close')?.addEventListener('click', closeContracts);

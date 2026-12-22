@@ -467,7 +467,7 @@ function bindInteractions(root) {
     if (!surface || event.target !== surface) return;
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
-    flip();
+    if (!event.repeat) flip();
   });
 }
 

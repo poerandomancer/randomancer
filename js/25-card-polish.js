@@ -142,18 +142,6 @@ function buildCompactBuildLink(snapshot) {
   }
 }
 
-async function copyCompactBuildLink() {
-  const link = buildCompactBuildLink(currentSnapshot());
-  if (!link) {
-    window.RandomancerShowToast?.('Build link could not be created.');
-    return false;
-  }
-
-  const copied = await window.RandomancerCopyTextToClipboard?.(link);
-  window.RandomancerShowToast?.(copied ? 'Build link copied.' : 'Could not copy build link.');
-  return !!copied;
-}
-
 function normalizeTag(value) {
   return String(value || '')
     .toLowerCase()
@@ -321,17 +309,6 @@ function installSynergyObserver() {
 }
 
 function install() {
-  // Capture the primary-card Copy Link action before the card's existing
-  // bubbling handler. Saved-build encoding remains unchanged; only copied URLs
-  // use this compact current-schema payload.
-  document.addEventListener('click', (event) => {
-    const target = event.target.closest?.('[data-card-action="copy-link"]');
-    if (!target || !target.closest(`#${PRIMARY_STAGE_ID}`)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    copyCompactBuildLink();
-  }, true);
-
   document.addEventListener(SNAPSHOT_EVENT, (event) => {
     scheduleSynergyHydration(event.detail?.snapshot || currentSnapshot());
   });
