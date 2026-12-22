@@ -276,6 +276,9 @@
   --rc-light-str:0;
   --rc-light-dex:0;
   --rc-light-int:0;
+  --rc-glow-str:rgba(200,54,42,var(--rc-light-str));
+  --rc-glow-dex:rgba(48,164,77,var(--rc-light-dex));
+  --rc-glow-int:rgba(54,104,220,var(--rc-light-int));
   --rc-card-surface-top:rgba(43,31,27,.88);
   --rc-card-surface-bottom:rgba(13,11,13,.92);
   --rc-card-border:rgba(224,184,96,.34);
@@ -313,9 +316,18 @@
     0 2px 0 rgba(255,229,169,0.14),
     3px 10px 4px rgba(15,8,7,0.38),
     0 30px 68px rgba(0,0,0,0.46),
-    0 0 64px 7px rgba(200,54,42,var(--rc-light-str)),
-    0 0 68px 7px rgba(48,164,77,var(--rc-light-dex)),
-    0 0 68px 7px rgba(54,104,220,var(--rc-light-int));
+    0 0 64px 7px var(--rc-glow-str),
+    0 0 68px 7px var(--rc-glow-dex),
+    0 0 68px 7px var(--rc-glow-int);
+}
+@supports (color: rgb(from red r g b / .9)){
+  .rc-card--build{
+    /* Let each glow's opacity weight its color, then give the border a clear edge. */
+    border-color: rgb(from color-mix(in srgb,
+      color-mix(in srgb, var(--rc-glow-str), var(--rc-glow-dex)) 66.6667%,
+      var(--rc-glow-int)
+    ) r g b / .9);
+  }
 }
 .rc-card[data-card-flip-surface="1"]{ cursor:pointer; }
 .rc-card[data-card-flip-surface="1"]:focus-visible{
@@ -324,9 +336,9 @@
     inset 1px 1px 0 rgba(255,245,218,0.22),
     inset -2px -3px 0 rgba(30,16,12,0.58),
     0 30px 68px rgba(0,0,0,0.46),
-    0 0 64px 7px rgba(200,54,42,var(--rc-light-str)),
-    0 0 68px 7px rgba(48,164,77,var(--rc-light-dex)),
-    0 0 68px 7px rgba(54,104,220,var(--rc-light-int)),
+    0 0 64px 7px var(--rc-glow-str),
+    0 0 68px 7px var(--rc-glow-dex),
+    0 0 68px 7px var(--rc-glow-int),
     0 0 0 2px rgba(255,225,159,0.28);
 }
 .rc-card::before,
