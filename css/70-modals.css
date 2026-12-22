@@ -198,7 +198,8 @@
 #feedback-text:focus-visible,
 .feedback-features input:focus-visible{ outline: 2px solid #c8a86b; outline-offset: 2px; }
 .feedback-actions{ display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.feedback-submit{
+.feedback-submit,
+.support-link{
   min-height: 40px;
   padding: 8px 18px;
   border: 1px solid rgba(200,168,107,.65);
@@ -208,8 +209,10 @@
   cursor: pointer;
   font: 700 16px "Cormorant Garamond", Georgia, serif;
 }
-.feedback-submit:hover:not(:disabled){ background: rgba(200,168,107,.22); }
-.feedback-submit:focus-visible{ outline: 2px solid #c8a86b; outline-offset: 2px; }
+.feedback-submit:hover:not(:disabled),
+.support-link:hover{ background: rgba(200,168,107,.22); }
+.feedback-submit:focus-visible,
+.support-link:focus-visible{ outline: 2px solid #c8a86b; outline-offset: 2px; }
 .feedback-submit:disabled{ cursor: wait; opacity: .62; }
 .feedback-actions a{
   color: #a7a19a;
@@ -235,6 +238,19 @@
   .feedback-features{ grid-template-columns: 1fr; }
   .feedback-stars label{ font-size: 34px; }
 }
+.support-overlay{ z-index: 130; }
+.support-dialog{ width: min(360px, calc(100% - 24px)); }
+.support-options{ display: grid; gap: 10px; }
+.support-link{
+  display: grid;
+  place-content: center;
+  gap: 3px;
+  text-align: center;
+  text-decoration: none;
+}
+.support-link__caption{ color: #bcb19b; font-size: 13px; font-weight: 400; }
+.support-link--secondary{ background: transparent; border-color: rgba(200,168,107,.35); }
+.support-link--secondary:hover{ background: rgba(200,168,107,.08); }
 .rm-info-head{
   display:flex; align-items:center; justify-content:space-between;
   padding: 12px 14px; border-bottom: 1px solid rgba(202,164,95,.25);

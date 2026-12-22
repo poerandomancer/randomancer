@@ -61,6 +61,12 @@ body[data-mode="challenge"] .rc-header.rc-header--challenge-lede-collapsed .app-
   color:var(--muted);
   text-decoration:none;
 }
+button.header-socials__link{
+  padding:0;
+  border:0;
+  background:none;
+  cursor:pointer;
+}
 
 .header-socials__link:hover,
 .header-socials__link:focus-visible{
