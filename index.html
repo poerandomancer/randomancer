@@ -124,6 +124,19 @@
       <iframe id="feedback-submit-target" name="feedback-submit-target" hidden aria-hidden="true" title="Feedback submission response"></iframe>
     </div>
   </div>
+  <div id="support-overlay" class="rm-info-overlay support-overlay" hidden>
+    <div class="rm-info-backdrop" data-close="1"></div>
+    <div class="rm-info-dialog feedback-dialog support-dialog" role="dialog" aria-modal="true" aria-labelledby="support-title">
+      <div class="rm-info-head">
+        <h3 id="support-title">Support the Randomancer</h3>
+        <button id="support-close" class="rm-info-close" type="button" aria-label="Close support dialog">×</button>
+      </div>
+      <div class="feedback-form-view support-options">
+        <a class="support-link" href="https://buymeacoffee.com/randomancer" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+        <a class="support-link support-link--secondary" href="https://github.com/sponsors/poerandomancer" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
+      </div>
+    </div>
+  </div>
   <!-- Saved Builds Lightbox -->
   <div id="saved-overlay" class="rm-info-overlay saved-overlay" hidden>
     <div class="rm-info-backdrop" data-close="1"></div>
@@ -239,11 +252,11 @@
             <path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.88-6.84L6.08 22H3l7.23-8.25L2.6 2h6.4l4.4 6.17L18.9 2Zm-1.1 18h1.73L8.06 3.9H6.2L17.8 20Z"/>
           </svg>
         </a>
-        <a class="header-socials__link" href="https://github.com/sponsors/poerandomancer" target="_blank" rel="noopener noreferrer" aria-label="Support the Randomancer" title="Support the Randomancer">
+        <button id="support-fab" class="header-socials__link" type="button" aria-label="Support the Randomancer" title="Support the Randomancer" aria-haspopup="dialog" aria-controls="support-overlay">
           <svg class="header-socials__icon header-socials__icon--heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/>
           </svg>
-        </a>
+        </button>
       </div>
 
       <div class="rc-header-topbar">

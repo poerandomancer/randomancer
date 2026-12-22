@@ -1,4 +1,4 @@
-/* === Feedback modal controller (v0.8.2a) === */
+/* === Feedback and support dialogs === */
 (function(){
   // Verified Google Forms integration contract. Keep these opaque field IDs and
   // exact option values together; the poll intentionally submits nothing else.
@@ -13,7 +13,6 @@
     'Better Build Sharing'
   ];
 
-  let feedbackReturnFocus = null;
   let submissionPending = false;
   let submissionComplete = false;
 
@@ -23,33 +22,51 @@
     submissionComplete = false;
   }
 
-  function openFeedback(returnFocus){
-    const overlay = document.getElementById('feedback-overlay');
-    if (!overlay) return;
+  function bindDialog(name, beforeOpen){
+    const trigger = document.getElementById(`${name}-fab`);
+    const overlay = document.getElementById(`${name}-overlay`);
+    const closeButton = document.getElementById(`${name}-close`);
+    if (!trigger || !overlay || !closeButton) return;
 
-    feedbackReturnFocus = returnFocus || document.activeElement;
-    if (submissionComplete) showFeedbackForm();
-    overlay.hidden = false;
-    document.getElementById('feedback-close')?.focus?.();
-  }
-
-  function closeFeedback(){
-    const overlay = document.getElementById('feedback-overlay');
-    if (!overlay || overlay.hidden) return;
-    overlay.hidden = true;
-    feedbackReturnFocus?.focus?.();
-    feedbackReturnFocus = null;
+    const close = () => {
+      overlay.hidden = true;
+      trigger.focus();
+    };
+    trigger.addEventListener('click', () => {
+      beforeOpen?.();
+      overlay.hidden = false;
+      closeButton.focus();
+    });
+    overlay.addEventListener('click', (event) => {
+      if (event.target === closeButton || event.target.matches('.rm-info-backdrop[data-close]')) close();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (overlay.hidden || event.defaultPrevented) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+        return;
+      }
+      if (event.key === 'Tab') {
+        const controls = Array.from(overlay.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled)'))
+          .filter((control) => control.getClientRects().length);
+        const first = controls[0];
+        const last = controls.at(-1);
+        const active = document.activeElement;
+        if (!controls.includes(active) || active === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }
+    }, { capture: true });
   }
 
   function init(){
-    const feedbackFab = document.getElementById('feedback-fab');
-    feedbackFab?.addEventListener('click', () => openFeedback(feedbackFab));
-
-    const feedbackOverlay = document.getElementById('feedback-overlay');
-    const feedbackClose = document.getElementById('feedback-close');
-    feedbackOverlay?.addEventListener('click', (e) => {
-      if (e.target === feedbackClose || e.target?.dataset?.close) closeFeedback();
+    bindDialog('feedback', () => {
+      if (submissionComplete) showFeedbackForm();
     });
+    bindDialog('support');
 
     const feedbackForm = document.getElementById('feedback-form');
     const feedbackSubmit = document.getElementById('feedback-submit');
@@ -112,10 +129,6 @@
         success.focus?.();
       });
     }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && feedbackOverlay && !feedbackOverlay.hidden) closeFeedback();
-    });
   }
 
   if (document.readyState === 'loading') {
