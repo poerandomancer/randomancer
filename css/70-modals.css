@@ -244,11 +244,9 @@
 .support-link{
   display: grid;
   place-content: center;
-  gap: 3px;
   text-align: center;
   text-decoration: none;
 }
-.support-link__caption{ color: #bcb19b; font-size: 13px; font-weight: 400; }
 .support-link--secondary{ background: transparent; border-color: rgba(200,168,107,.35); }
 .support-link--secondary:hover{ background: rgba(200,168,107,.08); }
 .rm-info-head{
