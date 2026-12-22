@@ -11,6 +11,8 @@ import {
   renderChallengeCard
 } from './02-summary-view.js';
 import { getPendingSnapshotReadiness } from './primary-card-roll-freshness.js';
+import { buildCompactBuildLink } from './25-card-polish.js';
+import { trackAction } from './analytics.js';
 
 const STAGE_ID = 'primary-build-card-stage';
 const MOUNT_ID = 'primary-build-card-mount';
@@ -189,15 +191,15 @@ function buildStatelessBuildLink(snapshot) {
   }
 }
 
-async function copyCurrentBuildLink() {
-  const snapshot = getCurrentSnapshot();
-  const url = buildStatelessBuildLink(snapshot);
+async function copyCurrentBuildLink(snapshot = getCurrentSnapshot()) {
+  const url = buildCompactBuildLink(snapshot) || buildStatelessBuildLink(snapshot);
   if (!url) {
     window.RandomancerShowToast?.('Build link could not be created.');
     return false;
   }
 
   const copied = await window.RandomancerCopyTextToClipboard?.(url);
+  if (copied) trackAction('build_link_copy', snapshot);
   window.RandomancerShowToast?.(copied ? 'Build link copied.' : 'Could not copy build link.');
   return !!copied;
 }
@@ -211,18 +213,19 @@ function renderCardActions(snapshot = getCurrentSnapshot()) {
   `;
 }
 
-function handleCardAction(action) {
+function handleCardAction(action, snapshot) {
   if (action === 'poe-ninja') {
-    document.getElementById('build-actions-poe')?.click();
+    window.RandomancerOpenBuildPoeNinja?.(snapshot);
     return;
   }
   if (action === 'save') {
-    document.getElementById('build-actions-save')?.click();
+    window.RandomancerSaveCurrentBuild?.(snapshot);
+    window.RandomancerShowToast?.('Saved locally.');
     requestAnimationFrame(() => renderCurrentBuild({ animate: false }));
     return;
   }
   if (action === 'copy-link') {
-    copyCurrentBuildLink();
+    copyCurrentBuildLink(snapshot);
   }
 }
 
@@ -282,7 +285,10 @@ function renderCurrentBuild({ animate = false, forceFront = false, snapshot = nu
     face,
     animate: false,
     actionsHtml: renderCardActions(current),
-    onAction: handleCardAction
+    onAction: (action) => handleCardAction(action, current),
+    onFaceChange: (face) => {
+      if (face === BUILD_CARD_FACES.BACK) trackAction('build_flip', current);
+    }
   });
 
   if (!suppressDeal && (animate || !hadResult)) {

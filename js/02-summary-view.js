@@ -2,6 +2,7 @@ import { formatWeaponLine } from './01-meta-and-domready.js';
 import { buildGemDictionary, lookupGem } from './gem-utils.js';
 import { getFamilySkillNames, resolveSkillFamily } from './17-skill-family-utils.js';
 import { getClassIconPath } from './ascendancy-visuals.js';
+import { trackAction } from './analytics.js';
 
 const CARD_PARAM = 'card';
 const CARD_TYPE_BUILD = 'build';
@@ -17,6 +18,7 @@ let tooltipHideTimer = null;
 let hoverTrigger = null;
 let hoverPanel = false;
 let lastOpenFocus = null;
+let overlayBuildSnapshot = null;
 let closeOverlayTimer = null;
 let flipCleanupTimer = null;
 let uniqueSourceCache = null;
@@ -47,6 +49,7 @@ function getOverlayMotionMs(overlay, name, fallback) {
 function finalizeOverlayClose(overlay, skipUrl) {
   clearOverlayTimers();
   overlay.hidden = true;
+  overlayBuildSnapshot = null;
   overlay.classList.remove('is-open', 'is-closing');
   document.body.classList.remove('card-overlay-open');
   hideCardTooltip();
@@ -216,8 +219,7 @@ function readSavedList(storageKey) {
   try { return JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch { return []; }
 }
 
-function isSavedBuild() {
-  const snap = window.App?.state?.currentDraw;
+function isSavedBuild(snap = window.App?.state?.currentDraw) {
   const code = window.RandomancerEncodeSnapshot?.(snap);
   return !!(code && readSavedList(BUILD_SAVE_STORAGE_KEY).some((entry) => entry.code === code));
 }
@@ -500,7 +502,6 @@ function renderBuildCard(model, face = 'front', actionsHtml = '', stageClass = '
     <div class="card-stage card-stage--build ${stageClass}">
     <article class="rc-card rc-card--build rc-card--back" data-card-flip-surface="1" tabindex="0" role="button" aria-label="${escapeHtml(flipLabel)}"${style}>
       ${renderCardHeader(actionsHtml, model.title, model.subtitle)}
-      ${renderShareStatus(CARD_TYPE_BUILD)}
       <div class="rc-card__body rc-card__body--back">
         ${model.backSections.filter((section) => section.values?.length).map((section) => `
           <section class="rc-print-block">
@@ -612,7 +613,8 @@ function setOverlayContent({ type, html, error = '', face = '' }) {
 }
 
 function renderBuildCardOverlay(face = 'front', options = {}) {
-  const model = deriveBuildCardModel(window.App?.state?.currentDraw);
+  const snapshot = options.snapshot || window.App?.state?.currentDraw;
+  const model = deriveBuildCardModel(snapshot);
   if (!model) {
     setOverlayContent({ type: CARD_TYPE_BUILD, error: 'Build card could not be loaded.', html: '' });
     return false;
@@ -620,7 +622,9 @@ function renderBuildCardOverlay(face = 'front', options = {}) {
   if (!getUniqueSourceCollection().length && model.backSections.some((section) => section.label === 'Uniques' && section.values?.length)) {
     ensureUniqueSourceCollection().then(() => refreshOpenCardOverlay()).catch(() => {});
   }
-  const actions = renderActionButton({ action: 'save', label: isSavedBuild() ? 'Saved' : 'Save', icon: isSavedBuild() ? '★' : '☆', active: isSavedBuild() });
+  overlayBuildSnapshot = snapshot;
+  const saved = isSavedBuild(snapshot);
+  const actions = renderActionButton({ action: 'save', label: saved ? 'Saved' : 'Save', icon: saved ? '★' : '☆', active: saved });
   setOverlayContent({ type: CARD_TYPE_BUILD, html: renderBuildCard(model, face, actions, options.stageClass || ''), face });
   return true;
 }
@@ -674,6 +678,15 @@ function refreshOpenCardOverlay() {
   else renderBuildCardOverlay(overlay.dataset.cardFace || 'front');
 }
 
+function flipBuildCardOverlay(overlay) {
+  if (overlay.dataset.cardType !== CARD_TYPE_BUILD || !overlayBuildSnapshot) return;
+  const snapshot = overlayBuildSnapshot;
+  const face = overlay.dataset.cardFace === 'back' ? 'front' : 'back';
+  if (!renderBuildCardOverlay(face, { snapshot, stageClass: prefersReducedMotion() ? '' : 'is-flipping' })) return;
+  requestAnimationFrame(triggerBuildCardFlip);
+  if (face === 'back') trackAction('build_flip', snapshot);
+}
+
 function bindCardOverlayUI() {
   const overlay = getCardOverlay();
   if (!overlay || overlay.dataset.bound === '1') return;
@@ -681,22 +694,20 @@ function bindCardOverlayUI() {
   overlay.addEventListener('click', (evt) => {
     const flipSurface = evt.target.closest('[data-card-flip-surface="1"]');
     if (flipSurface && !evt.target.closest('[data-card-action], .has-tip, a, input, button')) {
-      renderBuildCardOverlay(overlay.dataset.cardFace === 'back' ? 'front' : 'back', { stageClass: prefersReducedMotion() ? '' : 'is-flipping' });
-      requestAnimationFrame(triggerBuildCardFlip);
+      flipBuildCardOverlay(overlay);
       return;
     }
     if (evt.target?.dataset?.close) closeCardOverlay();
     const action = evt.target.closest('[data-card-action]')?.dataset.cardAction;
     if (action === 'save') {
       if (overlay.dataset.cardType === CARD_TYPE_CHALLENGE) window.RandomancerSaveCurrentChallenge?.();
-      else window.RandomancerSaveCurrentBuild?.();
+      else if (overlayBuildSnapshot) window.RandomancerSaveCurrentBuild?.(overlayBuildSnapshot);
       refreshOpenCardOverlay();
       window.RandomancerShowToast?.('Saved locally.');
       return;
     }
     if (action === 'flip' || action === 'flip-surface') {
-      renderBuildCardOverlay(overlay.dataset.cardFace === 'back' ? 'front' : 'back', { stageClass: prefersReducedMotion() ? '' : 'is-flipping' });
-      requestAnimationFrame(triggerBuildCardFlip);
+      flipBuildCardOverlay(overlay);
       return;
     }
   });
@@ -705,8 +716,7 @@ function bindCardOverlayUI() {
     if (!flipSurface || evt.target !== flipSurface) return;
     if (evt.key !== 'Enter' && evt.key !== ' ') return;
     evt.preventDefault();
-    renderBuildCardOverlay(overlay.dataset.cardFace === 'back' ? 'front' : 'back', { stageClass: prefersReducedMotion() ? '' : 'is-flipping' });
-    requestAnimationFrame(triggerBuildCardFlip);
+    if (!evt.repeat) flipBuildCardOverlay(overlay);
   });
   document.addEventListener('pointerdown', (evt) => {
     if (!tooltipPinned) return;
