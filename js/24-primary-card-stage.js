@@ -136,6 +136,7 @@ function renderDeck() {
   const mount = getMount();
   if (!stage || !mount) return;
 
+  hideBuildCardTooltip();
   clearTransitionClasses();
   stage.dataset.cardState = 'empty';
   mount.dataset.cardFace = '';
@@ -156,6 +157,7 @@ function renderCurrentChallenge(contract, { animate = false, suppressDeal = fals
   const stage = createStage();
   const mount = getMount();
   if (!stage || !mount || !isChallengeMode() || !contract?.tasks?.length) return;
+  hideBuildCardTooltip();
   const hadResult = stage.dataset.cardState === 'result';
   stage.dataset.cardState = 'result';
   const saved = window.RandomancerIsChallengeSaved?.(contract) === true;
@@ -551,10 +553,7 @@ function syncMode() {
   if (!stage) return;
   const cardMode = isCardMode();
   stage.setAttribute('aria-hidden', cardMode ? 'false' : 'true');
-  if (!cardMode) {
-    hideBuildCardTooltip();
-    return;
-  }
+  if (!cardMode) return;
   if (isChallengeMode()) {
     const contract = window.CURRENT_CHALLENGE_CONTRACT;
     if (contract?.tasks?.length) renderCurrentChallenge(contract);
@@ -633,6 +632,7 @@ function install() {
   });
 
   document.addEventListener('randomancer:mode-change', () => {
+    hideBuildCardTooltip();
     clearPendingRoll();
     requestAnimationFrame(syncMode);
   });

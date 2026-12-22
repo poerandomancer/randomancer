@@ -630,6 +630,15 @@
   overscroll-behavior:contain;
 }
 .rc-tooltip.is-open{ opacity:1; pointer-events:auto; transform: translate(-50%, 0) scale(1); }
+#rc-build-card-tooltip{
+  max-width:calc(100% - 20px);
+  transform:translateX(-50%);
+  transition:opacity .14s ease;
+  visibility:hidden;
+  overflow:hidden;
+}
+#rc-build-card-tooltip.is-open{ visibility:visible; pointer-events:none; }
+#rc-build-card-tooltip.is-open.is-pinned{ pointer-events:auto; overflow-y:auto; touch-action:pan-y; }
 .rc-tooltip__title{ font-weight:700; color:var(--gold); margin-bottom:.45rem; }
 .rc-tooltip__content{ display:grid; gap:.35rem; }
 .rc-tooltip__meta{

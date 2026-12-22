@@ -367,13 +367,47 @@ function ensureTooltip() {
   tooltipEl.className = 'rc-tooltip';
   tooltipEl.setAttribute('role', 'tooltip');
   document.body.appendChild(tooltipEl);
+  window.addEventListener('resize', positionBuildCardTooltip, { passive: true });
+  window.addEventListener('scroll', (event) => {
+    if (event.target !== tooltipEl) positionBuildCardTooltip();
+  }, { capture: true, passive: true });
   return tooltipEl;
 }
 
 function hideBuildCardTooltip() {
-  tooltipEl?.classList.remove('is-open');
+  tooltipEl?.classList.remove('is-open', 'is-pinned');
+  tooltipTarget?.removeAttribute('aria-describedby');
   tooltipTarget = null;
   tooltipPinned = false;
+}
+
+function positionBuildCardTooltip() {
+  if (!tooltipTarget) return;
+  const rect = tooltipTarget.getBoundingClientRect();
+  const { clientWidth: width, clientHeight: height } = document.documentElement;
+  if (!tooltipTarget.isConnected || rect.bottom <= 0 || rect.top >= height) {
+    hideBuildCardTooltip();
+    return;
+  }
+
+  const pad = 10;
+  const gap = 10;
+  const above = rect.top - gap - pad;
+  const below = height - rect.bottom - gap - pad;
+  const fullHeight = tooltipEl.scrollHeight + tooltipEl.offsetHeight - tooltipEl.clientHeight;
+  const placeAbove = fullHeight <= above || above >= below;
+  const available = placeAbove ? above : below;
+  tooltipEl.style.maxHeight = `${Math.max(0, available)}px`;
+  const tip = tooltipEl.getBoundingClientRect();
+  if (tip.height > available) {
+    hideBuildCardTooltip();
+    return;
+  }
+
+  const halfWidth = tip.width / 2;
+  const left = Math.max(pad + halfWidth, Math.min(width - pad - halfWidth, rect.left + rect.width / 2));
+  tooltipEl.style.left = `${left}px`;
+  tooltipEl.style.top = `${placeAbove ? rect.top - gap - tip.height : rect.bottom + gap}px`;
 }
 
 function showBuildCardTooltip(target, pinned = false) {
@@ -399,48 +433,42 @@ function showBuildCardTooltip(target, pinned = false) {
     ${modifiers.length ? `<div class="rc-tooltip__separator"></div><div class="rc-tooltip__modifiers">${modifiers.map((line) => `<div>${escapeHtml(line)}</div>`).join('')}</div>` : ''}
     ${payload.lines?.length ? `<div class="rc-tooltip__lines">${renderedLines}</div>` : ''}
   ` : `<div class="rc-tooltip__lines">${renderedLines}</div>`;
-  tooltip.innerHTML = `<div class="rc-tooltip__title">${escapeHtml(payload?.title || title)}</div><div class="rc-tooltip__content">${structured}</div><div class="rc-tooltip__hint">Tap to pin</div>`;
+  tooltip.innerHTML = `<div class="rc-tooltip__title">${escapeHtml(payload?.title || title)}</div><div class="rc-tooltip__content">${structured}</div>${pinned ? '' : '<div class="rc-tooltip__hint">Tap to pin</div>'}`;
+  tooltip.scrollTop = 0;
+  if (tooltipTarget !== target) tooltipTarget?.removeAttribute('aria-describedby');
   tooltipTarget = target;
   tooltipPinned = pinned;
+  target.setAttribute('aria-describedby', tooltip.id);
   tooltip.classList.add('is-open');
-  const rect = target.getBoundingClientRect();
-  const tipRect = tooltip.getBoundingClientRect();
-  const pad = 10;
-  let left = rect.left + rect.width / 2;
-  left = Math.max(pad + tipRect.width / 2, Math.min(window.innerWidth - pad - tipRect.width / 2, left));
-  let top = rect.top - tipRect.height - 10;
-  if (top < pad) top = rect.bottom + 10;
-  tooltip.style.left = `${Math.round(left)}px`;
-  tooltip.style.top = `${Math.round(Math.max(pad, Math.min(window.innerHeight - tipRect.height - pad, top)))}px`;
+  tooltip.classList.toggle('is-pinned', pinned);
+  positionBuildCardTooltip();
+}
+
+function toggleBuildCardTooltip(target) {
+  if (tooltipPinned && tooltipTarget === target) hideBuildCardTooltip();
+  else showBuildCardTooltip(target, true);
 }
 
 function bindInteractions(root) {
   if (!root || root.dataset.buildCardBound === '1') return;
   root.dataset.buildCardBound = '1';
 
-  root.addEventListener('mouseover', (event) => {
-    if (tooltipPinned) return;
+  root.addEventListener('pointerover', (event) => {
+    if (tooltipPinned || event.pointerType === 'touch') return;
     const target = event.target.closest('.has-tip');
-    if (target && root.contains(target)) showBuildCardTooltip(target, false);
+    if (target && target !== tooltipTarget) showBuildCardTooltip(target);
   });
-  root.addEventListener('mouseout', (event) => {
-    const target = event.target.closest('.has-tip');
-    if (target && root.contains(target) && !tooltipPinned) hideBuildCardTooltip();
+  root.addEventListener('pointerout', (event) => {
+    if (tooltipPinned || event.pointerType === 'touch' || !tooltipTarget?.contains(event.target)) return;
+    if (!tooltipTarget.contains(event.relatedTarget) && !tooltipTarget.matches(':focus-visible')) hideBuildCardTooltip();
   });
   root.addEventListener('focusin', (event) => {
     const target = event.target.closest('.has-tip');
-    if (target && root.contains(target)) showBuildCardTooltip(target, false);
+    if (!tooltipPinned && target && target !== tooltipTarget) showBuildCardTooltip(target);
   });
   root.addEventListener('focusout', (event) => {
-    const target = event.target.closest('.has-tip');
-    if (target && root.contains(target) && !tooltipPinned) hideBuildCardTooltip();
-  });
-  root.addEventListener('pointerdown', (event) => {
-    const target = event.target.closest('.has-tip');
-    if (!target || !root.contains(target) || event.pointerType === 'mouse') return;
-    event.preventDefault();
-    if (tooltipPinned && tooltipTarget === target) hideBuildCardTooltip();
-    else showBuildCardTooltip(target, true);
+    if (tooltipPinned || !tooltipTarget?.contains(event.target)) return;
+    if (!tooltipTarget.contains(event.relatedTarget) && !tooltipTarget.matches(':hover')) hideBuildCardTooltip();
   });
 
   const flip = () => {
@@ -452,6 +480,8 @@ function bindInteractions(root) {
   };
 
   root.addEventListener('click', (event) => {
+    const target = event.target.closest('.has-tip');
+    if (target && root.contains(target)) return toggleBuildCardTooltip(target);
     const actionEl = event.target.closest('[data-card-action]');
     if (actionEl && root.contains(actionEl)) {
       const action = actionEl.dataset.cardAction || '';
@@ -459,15 +489,18 @@ function bindInteractions(root) {
       return mountedCards.get(root)?.options?.onAction?.(action, actionEl, event);
     }
     const surface = event.target.closest('[data-card-flip-surface="1"]');
-    if (!surface || !root.contains(surface) || event.target.closest('.has-tip, a, input, button')) return;
+    if (!surface || !root.contains(surface) || event.target.closest('a, input, button')) return;
     flip();
   });
   root.addEventListener('keydown', (event) => {
-    const surface = event.target.closest('[data-card-flip-surface="1"]');
-    if (!surface || event.target !== surface) return;
     if (event.key !== 'Enter' && event.key !== ' ') return;
+    const target = event.target.closest('.has-tip');
+    const surface = event.target.closest('[data-card-flip-surface="1"]');
+    if (!target && event.target !== surface) return;
     event.preventDefault();
-    if (!event.repeat) flip();
+    if (event.repeat) return;
+    if (target) toggleBuildCardTooltip(target);
+    else flip();
   });
 }
 
@@ -478,6 +511,7 @@ function mountBuildCard(root, model, options = {}) {
   const storedOptions = { ...options, face, animate: false };
   mountedCards.set(root, { model, face, options: storedOptions });
   root.dataset.cardFace = face;
+  if (tooltipTarget && root.contains(tooltipTarget)) hideBuildCardTooltip();
   root.innerHTML = renderBuildCard(model, { ...options, face, stageClass: animate ? 'is-flipping' : (options.stageClass || '') });
   bindInteractions(root);
   if (animate) window.setTimeout(() => root.querySelector('.card-stage--build')?.classList.remove('is-flipping'), 340);
@@ -508,11 +542,15 @@ if (typeof window !== 'undefined') {
     summaryText: getBuildCardSummaryText
   });
   document.addEventListener('pointerdown', (event) => {
-    if (!tooltipPinned) return;
-    const tooltip = ensureTooltip();
-    if (tooltip.contains(event.target) || tooltipTarget?.contains?.(event.target)) return;
+    if (!tooltipTarget || tooltipTarget.contains(event.target) || tooltipEl.contains(event.target)) return;
     hideBuildCardTooltip();
   });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !tooltipTarget) return;
+    event.preventDefault();
+    event.stopPropagation();
+    hideBuildCardTooltip();
+  }, true);
 }
 
 export {
